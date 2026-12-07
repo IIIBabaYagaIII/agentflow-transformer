@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In AGENT output_head_010, the definition of concessive connective resolution failed to prevent the executor from confusing explanatory obstacles with concessive counter-expectations. When an outcome is a failure (e.g., 'X could not defeat Y'), an obstacle (being sick) belonging to the agent (X) causally explains the failure, whereas an obstacle or disadvantage belonging to the opponent/patient (Y being sick) normally favors success and therefore forms the true concessive condition ('although Y was disadvantaged, X still failed'). The current rule leaves room for misinterpreting the role of obstacles versus facilitating factors under failure predicates."
+  ],
+  "edits": [
+    {
+      "old": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (a condition that would normally facilitate or predict the opposite of the main clause outcome, rather than an obstacle explaining the failure).",
+      "new": "         * Concessive connectives (\"although\", \"even though\") contrast an outcome with a condition that should have made that outcome less likely: for a negative outcome or failure by agent X against patient Y (e.g. 'X could not defeat Y'), an impairment or weakness (e.g. 'sick', 'tired') belongs to patient Y (making X's failure surprising/unexpected), whereas an impairment of agent X would be a causal reason ('because'), not a concession."
+    }
+  ],
+  "revision_note": "Clarified concessive connective semantics in output_head_010 (abstract definition -> explicit role/outcome mapping for failure predicates), addressing concessive misattributions like h03, ensuring correct identification of the counter-expectational referent and well-calibrated confidence."
+}

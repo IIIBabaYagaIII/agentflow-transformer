@@ -1,0 +1,1 @@
+Process an input sentence the way a Transformer does: build contextual representations of every token through multi-head self-attention over several layers, and use them to resolve what each pronoun refers to.

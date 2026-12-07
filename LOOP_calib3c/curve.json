@@ -1,0 +1,47 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 0.9333333333333332,
+    "val": 0.9125,
+    "candidate": 1,
+    "candidate_val": 0.8875,
+    "decision": "reject (validation dropped) -> rollback"
+  },
+  {
+    "iteration": 1,
+    "version": 0,
+    "train": 0.9333333333333332,
+    "val": 0.9125,
+    "candidate": 2,
+    "candidate_val": 0.875,
+    "decision": "reject (validation dropped) -> rollback"
+  },
+  {
+    "iteration": 2,
+    "version": 0,
+    "train": 0.9333333333333332,
+    "val": 0.9125,
+    "candidate": 3,
+    "candidate_val": 0.875,
+    "decision": "reject (validation dropped) -> rollback"
+  },
+  {
+    "iteration": 3,
+    "version": 0,
+    "train": 0.9333333333333332,
+    "val": 0.9125,
+    "candidate": 4,
+    "candidate_val": 0.875,
+    "decision": "reject (validation dropped) -> rollback"
+  },
+  {
+    "iteration": 4,
+    "version": 0,
+    "train": 0.9333333333333332,
+    "val": 0.9125,
+    "candidate": 5,
+    "candidate_val": 0.875,
+    "decision": "reject (validation dropped) -> rollback"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In Example u02a, AGENT output_head_010 (LOGIC step 2) correctly recognized the transactional affordance that the entity with surplus is the source who lends, but failed to ground candidates in their grammatical case and syntactic roles (nominative subject vs dative indirect object). Consequently, it erroneously assigned the source/lender role to the recipient object instead of the subject. The participant role requirement rule needs to explicitly mandate mapping grammatical case and syntactic roles (subject vs object/dative) to thematic roles (source vs recipient)."
+  ],
+  "edits": [
+    {
+      "old": "       - Apply selectional restrictions and physical/thematic affordances: verify physical plausibility (e.g. containment failure: an entity does not fit if the contained object is too large or the container is too small) and participant role requirements (e.g. transactional actions: source/initiator possesses surplus, recipient possesses need).",
+      "new": "       - Apply selectional restrictions and physical/thematic affordances: verify physical plausibility (e.g. containment failure: an entity does not fit if the contained object is too large or the container is too small) and participant role requirements: map grammatical cases and syntactic roles to thematic roles (e.g. in transactional or transfer actions, determine which candidate is the source/giver possessing surplus and which is the recipient/goal possessing need based on subject vs object/dative case marking)."
+    }
+  ],
+  "revision_note": "changed output_head_010 step 2 participant role requirement (abstract surplus/need pairing -> explicit syntactic and case mapping to thematic roles), addressed transactional referent misassignment (Example u02a), expected effect: prevents confusing subject and dative/object referents when resolving causal clauses involving transfer verbs."
+}

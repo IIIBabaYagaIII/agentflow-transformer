@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In AGENT output_head_010 (Step 2, connective semantics), the concessive rule specifies selecting the candidate creating a counter-expectation, but lacks explicit operational framing for competitive/oppositional predicates with negative outcomes. The executor inverted the concessive relation by treating an agent's handicap as a counter-expectation to failure rather than an explanation, failing to recognize that an opponent's handicap normally facilitates success and thus serves as the true concessive condition when failure occurs."
+  ],
+  "edits": [
+    {
+      "old": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (a condition that would normally facilitate or predict the opposite of the main clause outcome, rather than an obstacle explaining the failure).",
+      "new": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation: when the main clause describes an agent's failure or inability, an adverse condition or handicap must be attributed to the opposing entity/patient (whose weakness would normally facilitate the agent's success, making failure unexpected), whereas an agent's own handicap functions causally (\"because\"), not concessively."
+    }
+  ],
+  "revision_note": "Clarified concessive connective semantics in output_head_010 step 2 (abstract counter-expectation -> explicit role attribution for adverse conditions in failure outcomes), addressing concessive role inversion errors (e.g., h03) to ensure correct resolution of pronouns under concessive connectives."
+}

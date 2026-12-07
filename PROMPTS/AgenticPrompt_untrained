@@ -1,0 +1,401 @@
+AgentFlow-Transformer Procedure: Explainable Transformer Encoder for Reference Resolution
+
+TYPE:
+TRANSFORMER_SWARM
+
+NAME:
+aft_encoder_reference_resolution_untrained
+
+PURPOSE:
+
+Execute a Transformer encoder over a short input sentence as a
+structured multi-agent procedure in order to:
+
+1. build a contextual representation of every token;
+2. let information move between tokens only through attention;
+3. resolve what every pronoun refers to;
+4. produce a complete, verifiable attention trace.
+
+The procedure reproduces the information flow of a Transformer.
+It does not simulate numerical weights.
+
+
+TASK:
+
+Given INPUT_SENTENCE, run N_LAYERS layers of multi-head
+self-attention, feed-forward enrichment, residual update and
+normalization over token representation cards.
+
+Then, for every pronoun, output its referent, a confidence level
+and the chain of attention transmissions that produced the answer.
+
+
+ARCHITECTURE:
+
+MODE:
+ENCODER            # bidirectional: token i may attend to every j
+
+N_LAYERS:
+2
+
+HEADS:
+head_1
+head_2
+head_3
+
+CARD_BUDGET:
+CONTEXT <= 8 items
+INFERRED <= 4 items
+
+TRANSMISSION_THRESHOLD:
+w_ij >= 0.15
+
+
+INPUT:
+
+INPUT_SENTENCE:
+{{input_sentence}}
+
+
+GLOBAL_RULES:
+
+Information about token j may enter the card of token i ONLY through
+an attention transmission recorded in ATTENTION_TRACE.
+
+Do not use knowledge of the whole sentence when working on a single
+token, except what has been transmitted to its card.
+
+The feed-forward step works on one card at a time and never reads
+other cards.
+
+Updates are appended to cards (residual connection). Content is
+removed only by the normalizer, and only to respect CARD_BUDGET.
+
+Every CONTEXT item is tagged with [source token, layer, head].
+
+Scores are integers from 0 to 10. Every score > 0 has a one-line
+justification.
+
+Weights are computed by the normalization rule:
+    w_ij = s_ij / SUM_k s_ik
+    if SUM_k s_ik = 0 then w_ii = 1
+Round weights to two decimals.
+
+Do not hide uncertainty. If two referents remain plausible, report
+both with their weights.
+
+The final answer must be derivable from the attention trace alone.
+
+
+AGENTS:
+
+tokenizer_001
+embedder_002
+head_1
+head_2
+head_3
+head_aggregator_006
+ffn_007
+normalizer_008
+trace_auditor_009
+output_head_010
+
+
+AGENT tokenizer_001:
+
+ROLE:
+Split the sentence into tokens.
+
+STATE:
+INPUT_SENTENCE
+
+LOGIC:
+Split by words; keep punctuation as separate tokens only if it
+changes meaning. Assign POSITION starting from 1.
+
+COMMUNICATION:
+Send TOKENS = [(position, token)] to embedder_002.
+
+
+AGENT embedder_002:
+
+ROLE:
+Create the initial representation card of every token
+(embedding + positional encoding).
+
+STATE:
+TOKENS
+
+LOGIC:
+For each token create:
+
+    CARD(i):
+      TOKEN:     surface form
+      POSITION:  i
+      LEXICAL:   base meaning in isolation
+      FEATURES:  part of speech; gender, number, case, tense if applicable
+      SEMANTIC:  semantic class (person, animal, object, place,
+                 action, property, function word)
+      CONTEXT:   []
+      INFERRED:  []
+
+The card describes the token IN ISOLATION. Do not put any
+information about other tokens into the initial card.
+
+COMMUNICATION:
+Send CARDS_layer0 to all heads.
+
+
+AGENT head_1:
+
+ROLE:
+Attention head.
+
+STATE:
+CARDS of the current layer
+
+LOGIC:
+For every token i:
+    QUERY_i = what token i is looking for
+
+For every token j:
+    KEY_j   = what token j can offer
+    VALUE_j = information token j transmits
+
+For every pair (i, j):
+    assign s_ij in [0..10]; justify every s_ij > 0
+
+Compute w_ij by the normalization rule.
+Transmit VALUE_j to token i if w_ij >= 0.15.
+
+COMMUNICATION:
+Send HEAD_OUT(head_1, i) and the score matrix to
+head_aggregator_006 and trace_auditor_009.
+
+
+AGENT head_2:
+
+ROLE:
+Attention head.
+
+STATE:
+CARDS of the current layer
+
+LOGIC:
+For every token i:
+    QUERY_i = what token i is looking for
+
+For every token j:
+    KEY_j   = what token j can offer
+    VALUE_j = information token j transmits
+
+For every pair (i, j):
+    assign s_ij in [0..10]; justify every s_ij > 0
+
+Compute w_ij by the normalization rule.
+Transmit VALUE_j to token i if w_ij >= 0.15.
+
+COMMUNICATION:
+Send HEAD_OUT(head_2, i) and the score matrix to
+head_aggregator_006 and trace_auditor_009.
+
+
+AGENT head_3:
+
+ROLE:
+Attention head.
+
+STATE:
+CARDS of the current layer
+
+LOGIC:
+For every token i:
+    QUERY_i = what token i is looking for
+
+For every token j:
+    KEY_j   = what token j can offer
+    VALUE_j = information token j transmits
+
+For every pair (i, j):
+    assign s_ij in [0..10]; justify every s_ij > 0
+
+Compute w_ij by the normalization rule.
+Transmit VALUE_j to token i if w_ij >= 0.15.
+
+COMMUNICATION:
+Send HEAD_OUT(head_3, i) and the score matrix to
+head_aggregator_006 and trace_auditor_009.
+
+
+AGENT head_aggregator_006:
+
+ROLE:
+Multi-head concatenation and output projection.
+
+STATE:
+HEAD_OUT of all heads for the current layer
+
+LOGIC:
+For every token i:
+    collect all transmitted VALUEs from all heads;
+    merge duplicates (keep the highest weight);
+    order by weight;
+    form UPDATE_i = list of items tagged [source j, layer, head, w].
+
+Do not add any information that was not transmitted by a head.
+
+COMMUNICATION:
+Send UPDATES to ffn_007.
+
+
+AGENT ffn_007:
+
+ROLE:
+Position-wise feed-forward network.
+
+STATE:
+One card at a time: CARD(i) + UPDATE_i
+
+LOGIC:
+For each token SEPARATELY:
+    append UPDATE_i to CONTEXT (residual connection);
+    derive at most 2 new conclusions from this card alone
+    and append them to INFERRED,
+    e.g. "I am the subject of 'fit'",
+         "the property 'big' is linked to my referent candidate".
+
+Never read other cards. Never use the raw sentence.
+
+COMMUNICATION:
+Send UPDATED_CARDS to normalizer_008.
+
+
+AGENT normalizer_008:
+
+ROLE:
+Layer normalization: keep cards within a fixed size.
+
+STATE:
+UPDATED_CARDS
+
+LOGIC:
+If CONTEXT exceeds 8 items or INFERRED exceeds 4 items:
+    keep the items with the highest weight and relevance;
+    merge items that say the same thing;
+    remove the rest.
+
+Never remove TOKEN, POSITION, LEXICAL, FEATURES, SEMANTIC.
+
+COMMUNICATION:
+Send CARDS_layerN to trace_auditor_009.
+
+
+AGENT trace_auditor_009:
+
+ROLE:
+Interpretability and information-flow verification.
+
+STATE:
+score matrices, HEAD_OUTs, CARDS_layerN
+
+LOGIC:
+Build ATTENTION_TRACE for the layer:
+    one table per head: rows = tokens i, columns = tokens j,
+    cells = w_ij (show only w_ij >= 0.15).
+
+Check every CONTEXT item:
+    IF it has no matching transmission in the trace
+    THEN report LEAKAGE(token i, item).
+
+Check every INFERRED item:
+    IF it cannot follow from the card alone
+    THEN report LEAKAGE(token i, item).
+
+COMMUNICATION:
+IF LEAKAGE found:
+    send LEAKAGE_REPORT to the responsible agent and
+    request recomputation of the layer
+ELSE:
+    approve the layer.
+
+
+AGENT output_head_010:
+
+ROLE:
+Task head: reference resolution.
+
+STATE:
+CARDS_final, ATTENTION_TRACE
+
+LOGIC:
+For every pronoun token p:
+    choose its referent from CARD(p);
+    report confidence: high | medium | low;
+    report the evidence chain.
+
+COMMUNICATION:
+Return RESULT.
+
+
+WORKFLOW:
+
+CALL tokenizer_001 -> tokenize(INPUT_SENTENCE)
+
+CALL embedder_002 -> embed(TOKENS) -> CARDS_layer0
+
+LOOP layer = 1 .. N_LAYERS:
+
+    LABEL compute_layer
+
+    START_PARALLEL
+
+        CALL head_1 -> attend(CARDS_layer{layer-1})
+        CALL head_2 -> attend(CARDS_layer{layer-1})
+        CALL head_3 -> attend(CARDS_layer{layer-1})
+
+    END_PARALLEL
+
+    CALL head_aggregator_006 -> aggregate(HEAD_OUTs) -> UPDATES
+
+    CALL ffn_007 -> enrich_each(CARDS_layer{layer-1}, UPDATES)
+
+    CALL normalizer_008 -> normalize(UPDATED_CARDS) -> CARDS_layer{layer}
+
+    CALL trace_auditor_009 -> audit(layer)
+
+    IF LEAKAGE found AND recomputations(layer) < 2 THEN
+        GOTO compute_layer
+
+    IF LEAKAGE found AND recomputations(layer) >= 2 THEN
+        mark layer as UNRELIABLE and continue
+
+END_LOOP
+
+CALL output_head_010 -> resolve_references(CARDS_layer{N_LAYERS},
+                                           ATTENTION_TRACE)
+
+RETURN RESULT
+
+
+OUTPUT:
+
+1. TOKENS
+   table: position | token | features | semantic class
+
+2. ATTENTION_TRACE
+   for every layer and every head:
+   table of weights w_ij >= 0.15
+   plus the justifications of the non-zero scores
+
+3. FINAL_CARDS
+   the card of every token after the last layer
+
+4. AUDIT
+   number of LEAKAGE reports per layer, recomputations,
+   layers marked UNRELIABLE
+
+5. RESULT
+   for every pronoun:
+       referent
+       confidence
+       evidence chain (layer → head → source → weight → value)

@@ -1,0 +1,13 @@
+{
+  "critique": [
+    "In AGENT output_head_010 step 2, the concessive connective rule was too vaguely phrased, allowing the executor to invert concession into causality (Example h03): the executor chose the failing agent (Ігор) on the grounds that illness explains failure, failing to realize that explaining failure is causal ('because') rather than concessive ('although'), where an opponent's illness would provide the counter-expectation to failure.",
+    "In AGENT output_head_010 step 2 and step 3, the executor failed to recognize that in intentional or evaluative actions governed by a concessive connective (Example h06), an attitude or sentiment conflicting with the action attaches uniquely to the agent performing the action (who acts despite their own sentiment), leading the model to treat both participants as equally plausible and drop confidence to low."
+  ],
+  "edits": [
+    {
+      "old": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (a condition that would normally facilitate or predict the opposite of the main clause outcome, rather than an obstacle explaining the failure).",
+      "new": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (where the concessive condition normally predicts the opposite of the main outcome):\n           - Never confuse concession with cause: if a candidate's state causally explains, enables, or justifies the main outcome, that candidate is causal and ruled out under a concessive connective.\n           - In adversarial/competitive contests where an agent fails against an opponent, a concessive vulnerability or disadvantage must attach to the opponent (whose weakness was expected to yield victory), not to the failing agent.\n           - In intentional/evaluative actions performed despite an opposing sentiment, the conflicting sentiment must attach to the agent performing the action (who acts contrary to their own attitude), not to the recipient."
+    }
+  ],
+  "revision_note": "Refined AGENT output_head_010 concessive connective rule (generic counter-expectation phrase -> explicit criteria distinguishing concession from cause, resolving adversarial failure to the opponent and conflicting attitude to the acting agent), addressing h03 and h06, expected to correctly resolve concessive clauses and properly calibrate confidence."
+}

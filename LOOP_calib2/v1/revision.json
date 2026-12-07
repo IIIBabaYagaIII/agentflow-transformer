@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In Examples h05 and h06, the referent was correctly identified, but the evaluation failed with confidence=none (reward=0.0). This was caused by AGENT output_head_010 step 4, which lacked strict output formatting instructions for the confidence field. As a result, the executor emitted markdown bolding ('- **Confidence:** **high**') and trailing commentary, as well as a 'FINAL_ANSWER' line without confidence, preventing automated extraction of the confidence score."
+  ],
+  "edits": [
+    {
+      "old": "    4. Output the referent(s), confidence, and evidence chain.",
+      "new": "    4. Output the referent(s), confidence, and evidence chain using exact plain text lines without markdown bolding or commentary on the confidence line:\n       referent: <referent>\n       confidence: <high|medium|low>\n       evidence chain: <chain>\n       FINAL_ANSWER: <pronoun> -> <referent> (<confidence>)"
+    }
+  ],
+  "revision_note": "output_head_010 step 4 (unconstrained output formatting -> strict plain-text key-value format without markdown bolding or commentary, including confidence in FINAL_ANSWER); addresses unparsed confidence scores (confidence=none); ensures evaluator correctly extracts confidence to award full calibration points for correct resolutions."
+}

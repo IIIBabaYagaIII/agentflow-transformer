@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In AGENT output_head_010 (step 2), the concessive connective rule is misinterpreted during execution: models confuse the expected outcome predicted by the concessive clause with the actual observed outcome of the main clause. In concessive structures ('P, although Q'), Q must favor or predict the opposite of P (e.g. if the main clause is a failure, the concessive clause must provide an advantage or favoring condition that would normally predict success), rather than aligning with the observed failure."
+  ],
+  "edits": [
+    {
+      "old": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (a condition that would normally facilitate or predict the opposite of the main clause outcome, rather than an obstacle explaining the failure).",
+      "new": "         * Concessive connectives (\"although\", \"even though\") express that the main clause outcome occurred DESPITE the subordinate clause: the subordinate condition must logically favor or predict the OPPOSITE of the main clause result (e.g., if the main clause expresses failure/defeat, the concessive property must be an advantage facilitating success, not a handicap explaining failure)."
+    }
+  ],
+  "revision_note": "Clarified concessive connective semantics in output_head_010 (clarifying that the concessive clause provides a favoring condition predicting the opposite outcome of the main clause failure -> addressed inverted reasoning in concessive sentences like h03 -> ensures correct assignment to the referent providing the counter-expectation advantage)."
+}

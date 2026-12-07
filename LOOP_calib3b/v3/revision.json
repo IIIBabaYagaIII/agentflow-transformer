@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "AGENT output_head_010, Step 3: When evaluating ambiguous sentences with perception verbs and simultaneous/durative temporal clauses (e.g. 'while' / 'поки'), the agent recognized that either participant could perform the subordinate action but used its self-generated attention trace weights (w=0.85) and recency to select a single referent and assign 'high' confidence. Attention traces are internal hypotheses, not evidence. Step 3 failed to explicitly include simultaneous temporal connectives ('while', 'as') and failed to strictly mandate 'confidence = low' against trace-weight overrides."
+  ],
+  "edits": [
+    {
+      "old": "       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral temporal clauses like \"when\", \"after\", \"before\", or perception verbs where either candidate could act), do NOT use recency, linear order, or trace weights to break ties: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent.",
+      "new": "       - Attention trace weights are hypotheses, not evidence: never use attention weights, recency, or linear proximity to break semantic ties or justify high confidence.\n       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral or simultaneous temporal clauses like \"while\", \"when\", \"as\", \"after\", \"before\", or perception/observation verbs where either participant could perform the subordinate state/action): the sentence is genuinely ambiguous. Set confidence = low (or report both referents); NEVER assign high confidence.\n       - ELSE IF one candidate is uniquely supported by hard selectional restrictions, physical affordances, or connective constraints:\n           confidence = high (or medium if evidence rests on a single soft cue); report that referent."
+    }
+  ],
+  "revision_note": "output_head_010 step 3 (trace weights as tie-breakers -> trace weights strictly hypotheses, ambiguous temporal/perception contexts force confidence = low), addresses overconfident resolution of ambiguous temporal clauses, ensures miscalibrated high confidence is replaced with low confidence on ambiguous sentences."
+}

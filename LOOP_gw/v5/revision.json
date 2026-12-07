@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "In AGENT output_head_010 (Step 2, selectional restrictions and thematic affordances), the rule for transactional actions states 'source/initiator possesses surplus, recipient possesses need' but fails to specify how syntactic roles and case markings map onto these participant roles. In transfer/transaction verbs (such as lending vs. borrowing), the model misattributed the role of source to the dative indirect object instead of the grammatical subject/agent of lending, leading to selecting the wrong referent."
+  ],
+  "edits": [
+    {
+      "old": "and participant role requirements (e.g. transactional actions: source/initiator possesses surplus, recipient possesses need).",
+      "new": "and participant role requirements (e.g. transactional actions: map participant roles from syntactic relations and case markings—the subject/agent of giving/lending is the source possessing surplus and the dative/indirect object is the recipient possessing need, whereas for borrowing/asking the subject is the recipient possessing need)."
+    }
+  ],
+  "revision_note": "changed transactional participant role policy in output_head_010 (generic source/recipient role description -> explicit mapping from syntactic roles/case markings to lender/borrower roles), addressing transactional verb reference errors, expected to correctly resolve pronoun referents in lending/borrowing sentences based on subject vs. dative argument alignment"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 0.875,
+    "val": 0.75,
+    "candidate": 1,
+    "candidate_val": 0.875,
+    "decision": "accept"
+  },
+  {
+    "iteration": 1,
+    "version": 1,
+    "train": 1.0,
+    "val": 0.875,
+    "decision": "stop: no train errors"
+  }
+]

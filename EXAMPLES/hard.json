@@ -1,0 +1,8 @@
+[
+  {"id": "h01", "lang": "uk", "sentence": "Піаністка не змогла грати на арфі, бо вона була розладнана.", "pronoun": "вона", "gold": "арфа", "gold_any": ["арф"], "split": "train", "note": "lexical: 'розладнана' = out of tune, applies to an instrument"},
+  {"id": "h02", "lang": "ru", "sentence": "Сестра подруги, которая жила в Париже, вчера приехала, и она привезла всем сыр.", "pronoun": "она", "gold": "сестра", "gold_any": ["сестр"], "split": "train", "note": "subject continuity across coordination"},
+  {"id": "h03", "lang": "uk", "sentence": "Ігор не зміг перемогти Віктора, хоча він був хворий.", "pronoun": "він", "gold": "Віктор", "gold_any": ["віктор"], "split": "train", "note": "concessive 'хоча' reverses the causal reading"},
+  {"id": "h04", "lang": "ru", "sentence": "Андрей не смог догнать Сергея, хотя он бежал изо всех сил.", "pronoun": "он", "gold": "Андрей", "gold_any": ["андре"], "split": "validation", "note": "concessive 'хотя'"},
+  {"id": "h05", "lang": "uk", "sentence": "Скрипалька довго не могла почати концерт, бо скрипка була розладнана, і вона нервувала.", "pronoun": "вона", "gold": "скрипалька", "gold_any": ["скрипальк"], "split": "validation", "note": "two feminine candidates; 'нервувала' requires a person"},
+  {"id": "h06", "lang": "ru", "sentence": "Директор поблагодарил бухгалтера за отчёт, хотя он был недоволен цифрами.", "pronoun": "он", "gold": "директор", "gold_any": ["директор"], "split": "validation", "note": "concessive 'хотя'"}
+]

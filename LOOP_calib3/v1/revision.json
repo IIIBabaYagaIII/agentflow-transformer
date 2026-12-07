@@ -1,0 +1,13 @@
+{
+  "critique": [
+    "In output_head_010 (Step 3), tie-breaking prohibitions only mention recency/linear order and 'when', failing to prevent the model from treating early attention weights as evidence or using proximity in other neutral temporal clauses (e.g., 'while'), causing false high-confidence resolutions on ambiguous inputs (Example a06).",
+    "In output_head_010 (Step 4), there is no explicit mandate to emit the single standard FINAL_CONFIDENCE line, causing confident/correct resolutions to score zero due to missing confidence ratings (Examples h05, h06)."
+  ],
+  "edits": [
+    {
+      "old": "    3. Calibrate confidence and determine referent:\n       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral temporal clauses like \"when\" or perception verbs where either candidate could act), do NOT use recency or linear order to break ties: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent.\n    4. Output the referent(s), confidence, and evidence chain.",
+      "new": "    3. Calibrate confidence and determine referent:\n       - The attention trace is a hypothesis, not proof: attention weights or syntactic proximity must NEVER break ties or override semantic/causal ambiguity.\n       - IF multiple candidates remain plausible under the predicate and connective (e.g. neutral temporal clauses like \"when\", \"while\", or perception verbs), do NOT break ties: set confidence = low and report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           set confidence = high (or medium if evidence is partial); report that referent.\n    4. Output the referent(s), confidence, and evidence chain, concluding strictly with two dedicated lines:\n       FINAL_ANSWER: <pronoun> -> <referent>\n       FINAL_CONFIDENCE: <high|medium|low>"
+    }
+  ],
+  "revision_note": "output_head_010 Steps 3-4 (vague tie-breaking & unformatted output -> explicit prohibition on attention-based tie-breaking in neutral temporal clauses plus mandatory FINAL_CONFIDENCE line), addressing miscalibrated ambiguity (a06) and missing confidence evaluations (h05, h06), ensuring correctly calibrated low-confidence outputs on ambiguities and reliable parsing of final confidence."
+}

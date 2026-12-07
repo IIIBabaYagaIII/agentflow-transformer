@@ -1,0 +1,18 @@
+[
+ {"id": "t01a", "pair": "t01", "lang": "en", "sentence": "The drone could not lift the parcel because it was too heavy.", "pronoun": "it", "gold": "parcel", "gold_any": ["parcel"], "split": "test"},
+ {"id": "t01b", "pair": "t01", "lang": "en", "sentence": "The drone could not lift the parcel because it was too weak.", "pronoun": "it", "gold": "drone", "gold_any": ["drone"], "split": "test"},
+ {"id": "t02a", "pair": "t02", "lang": "en", "sentence": "Mark called Paul because he needed advice.", "pronoun": "he", "gold": "Mark", "gold_any": ["mark"], "split": "test"},
+ {"id": "t02b", "pair": "t02", "lang": "en", "sentence": "Mark called Paul because he always gives good advice.", "pronoun": "he", "gold": "Paul", "gold_any": ["paul"], "split": "test"},
+ {"id": "t03a", "pair": "t03", "lang": "uk", "sentence": "Чашка не влізла в шухляду, бо вона була надто широка.", "pronoun": "вона", "gold": "чашка", "gold_any": ["чашк"], "split": "test"},
+ {"id": "t03b", "pair": "t03", "lang": "uk", "sentence": "Чашка не влізла в шухляду, бо вона була надто вузька.", "pronoun": "вона", "gold": "шухляда", "gold_any": ["шухляд"], "split": "test"},
+ {"id": "t04a", "pair": "t04", "lang": "uk", "sentence": "Тренер похвалив гравця, бо він забив два голи.", "pronoun": "він", "gold": "гравець", "gold_any": ["гравц", "гравець"], "split": "test"},
+ {"id": "t04b", "pair": "t04", "lang": "uk", "sentence": "Тренер похвалив гравця, бо він був задоволений грою команди.", "pronoun": "він", "gold": "тренер", "gold_any": ["тренер"], "split": "test"},
+ {"id": "t05a", "pair": "t05", "lang": "ru", "sentence": "Автобус обогнал грузовик, потому что он ехал быстрее.", "pronoun": "он", "gold": "автобус", "gold_any": ["автобус"], "split": "test"},
+ {"id": "t05b", "pair": "t05", "lang": "ru", "sentence": "Автобус обогнал грузовик, потому что он ехал слишком медленно.", "pronoun": "он", "gold": "грузовик", "gold_any": ["грузовик"], "split": "test"},
+ {"id": "t06a", "pair": "t06", "lang": "ru", "sentence": "Учительница отругала ученицу, потому что она опоздала на урок.", "pronoun": "она", "gold": "ученица", "gold_any": ["учениц"], "split": "test"},
+ {"id": "t06b", "pair": "t06", "lang": "ru", "sentence": "Учительница отругала ученицу, потому что она была очень строгой.", "pronoun": "она", "gold": "учительница", "gold_any": ["учительниц"], "split": "test"},
+ {"id": "c01", "lang": "en", "sentence": "John told Bill that he had won the lottery.", "pronoun": "he", "gold": "AMBIGUOUS", "candidates": ["john", "bill"], "ambiguous": true, "split": "test"},
+ {"id": "c02", "lang": "uk", "sentence": "Оксана зустріла Ірину, коли вона поверталася з роботи.", "pronoun": "вона", "gold": "AMBIGUOUS", "candidates": ["оксан", "ірин"], "ambiguous": true, "split": "test"},
+ {"id": "c03", "lang": "ru", "sentence": "Отец сказал сыну, что он должен больше отдыхать.", "pronoun": "он", "gold": "AMBIGUOUS", "candidates": ["отец", "сын"], "ambiguous": true, "split": "test"},
+ {"id": "c04", "lang": "en", "sentence": "The cat chased the dog until it got tired.", "pronoun": "it", "gold": "AMBIGUOUS", "candidates": ["cat", "dog"], "ambiguous": true, "split": "test"}
+]

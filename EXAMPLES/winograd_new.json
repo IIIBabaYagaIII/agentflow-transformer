@@ -1,0 +1,14 @@
+[
+  {"id": "u01a", "pair": "u01", "lang": "uk", "sentence": "Ноутбук не влазив у рюкзак, бо він був завеликий.", "pronoun": "він", "gold": "ноутбук", "gold_any": ["ноутбук"], "split": "train"},
+  {"id": "u01b", "pair": "u01", "lang": "uk", "sentence": "Ноутбук не влазив у рюкзак, бо він був замалий.", "pronoun": "він", "gold": "рюкзак", "gold_any": ["рюкзак"], "split": "train"},
+  {"id": "u02a", "pair": "u02", "lang": "uk", "sentence": "Олена позичила Марії гроші, бо вона мала їх забагато.", "pronoun": "вона", "gold": "Олена", "gold_any": ["олен"], "split": "train"},
+  {"id": "u02b", "pair": "u02", "lang": "uk", "sentence": "Олена позичила Марії гроші, бо вона мала їх замало.", "pronoun": "вона", "gold": "Марія", "gold_any": ["марі", "мари"], "split": "train"},
+  {"id": "r01a", "pair": "r01", "lang": "ru", "sentence": "Чемпион легко обыграл новичка, потому что он был опытнее.", "pronoun": "он", "gold": "чемпион", "gold_any": ["чемпион"], "split": "train"},
+  {"id": "r01b", "pair": "r01", "lang": "ru", "sentence": "Чемпион легко обыграл новичка, потому что он нервничал.", "pronoun": "он", "gold": "новичок", "gold_any": ["нович"], "split": "train"},
+  {"id": "u03a", "pair": "u03", "lang": "uk", "sentence": "Кіт зловив щура, бо він був швидший.", "pronoun": "він", "gold": "кіт", "gold_any": ["кіт", "кот", "cat"], "split": "validation"},
+  {"id": "u03b", "pair": "u03", "lang": "uk", "sentence": "Кіт зловив щура, бо він був повільніший.", "pronoun": "він", "gold": "щур", "gold_any": ["щур", "rat"], "split": "validation"},
+  {"id": "r02a", "pair": "r02", "lang": "ru", "sentence": "Мама не пустила дочку гулять, потому что она была очень строгой.", "pronoun": "она", "gold": "мама", "gold_any": ["мам"], "split": "validation"},
+  {"id": "r02b", "pair": "r02", "lang": "ru", "sentence": "Мама не пустила дочку гулять, потому что она сильно кашляла.", "pronoun": "она", "gold": "дочка", "gold_any": ["доч"], "split": "validation"},
+  {"id": "r03a", "pair": "r03", "lang": "ru", "sentence": "Полку не удалось повесить на стену, потому что она была слишком тяжёлой.", "pronoun": "она", "gold": "полка", "gold_any": ["полк"], "split": "validation"},
+  {"id": "r03b", "pair": "r03", "lang": "ru", "sentence": "Полку не удалось повесить на стену, потому что она была слишком тонкой.", "pronoun": "она", "gold": "стена", "gold_any": ["стен"], "split": "validation"}
+]

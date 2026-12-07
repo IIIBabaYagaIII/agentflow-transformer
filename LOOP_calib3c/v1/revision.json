@@ -1,0 +1,13 @@
+{
+  "critique": [
+    "In AGENT output_head_010 (step 2, connective semantics), the concessive rule states that 'although' requires a candidate creating counter-expectation, but interpreters misapply this by rejecting the correct referent on the grounds that its condition contradicts the main clause outcome. They mistake the inherent tension of concession (where an expected outcome is contradicted) for a semantic impossibility, erroneously assigning the referent to the entity whose condition causally explains the main clause outcome.",
+    "In AGENT output_head_010 (step 3), confidence calibration lacks explicit guidance distinguishing causal versus concessive attribution under counter-expectation, leading to overconfident (high) erroneous selections."
+  ],
+  "edits": [
+    {
+      "old": "         * Concessive connectives (\"although\", \"even though\") require the candidate that creates a true counter-expectation (a condition that would normally facilitate or predict the opposite of the main clause outcome, rather than an obstacle explaining the failure).",
+      "new": "         * Concessive connectives (\"although\", \"even though\") establish tension with the main clause: the subordinate clause must describe a condition that normally predicts the opposite of the main outcome. Thus, if the main clause denotes failure, the referent must be the entity whose condition should have facilitated success (the tension with the failure is required), NOT the entity whose condition explains or causes the failure."
+    }
+  ],
+  "revision_note": "Clarified concessive connective semantics in output_head_010 step 2 (distinguishing expected tension from causal explanation), addressing error h03 to ensure concessive clauses correctly identify the candidate that should have facilitated the opposite outcome."
+}

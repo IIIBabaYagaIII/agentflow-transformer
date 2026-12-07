@@ -1,0 +1,14 @@
+{
+  "critique": [
+    "In u02a, output_head_010 lacks resolution criteria for discourse and causal coherence (e.g. clause connectives and thematic roles), causing it to resolve the pronoun to the nearest grammatical match rather than the causally coherent antecedent.",
+    "In a01, output_head_010 lacks explicit calibration logic for genuinely ambiguous sentences; when two candidates are equally plausible without distinguishing semantic or discourse constraints, it arbitrarily picks one with medium confidence instead of reporting both with low confidence.",
+    "In h01, output_head_010 lacks guidance on grammatical gender versus animacy and fails to prioritize predicate selectional restrictions (properties applicable only to specific semantic types), resulting in false ambiguity and an underconfident split decision."
+  ],
+  "edits": [
+    {
+      "old": "LOGIC:\nFor every pronoun token p:\n    choose its referent from CARD(p);\n    report confidence: high | medium | low;\n    report the evidence chain.",
+      "new": "LOGIC:\nFor every pronoun token p:\n    1. Identify candidate referents in CARD(p) that match grammatical gender and number (noting that 3rd-person pronouns reflect grammatical gender, not strictly animacy/personhood).\n    2. Evaluate candidates against the pronoun's governing predicate and context:\n       - Apply selectional restrictions: favor candidates whose semantic type fits the predicate's properties and affordances.\n       - Apply discourse and causal coherence: align candidates with clause connectives and thematic/causal motivations.\n    3. Calibrate confidence and determine referent:\n       - IF multiple candidates remain equally plausible and no selectional restriction or causal constraint distinguishes them:\n           confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions or causal coherence:\n           confidence = high (or medium if evidence is partial); report that referent.\n    4. Output the referent(s), confidence, and evidence chain."
+    }
+  ],
+  "revision_note": "Updated AGENT output_head_010 LOGIC from generic selection to a 4-step decision procedure (candidate filtering by grammatical agreement, evaluation via selectional restrictions and discourse/causal coherence, and strict calibration rule for genuine ambiguity). Addresses error groups u02a, a01, and h01 by ensuring ambiguous contexts produce low confidence with both referents, while selectional restrictions and causal relations properly disambiguate referents with high confidence."
+}

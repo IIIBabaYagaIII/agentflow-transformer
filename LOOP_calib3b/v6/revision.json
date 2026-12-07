@@ -1,0 +1,12 @@
+{
+  "critique": [
+    "AGENT output_head_010 step 3 failed on ambiguous simultaneous temporal clauses with perception verbs (Example a04). The agent recognized that both the observer and the observed entity were plausible referents for the action in the temporal clause ('while he was lying'), but broke the tie and inflated confidence to 'high' by treating Layer 2 attention weights and linear proximity as evidence. Attention traces are hypotheses rather than evidence, and simultaneous temporal connectives ('while', 'as') in perception contexts are genuinely ambiguous and must yield confidence = low."
+  ],
+  "edits": [
+    {
+      "old": "    3. Calibrate confidence and determine referent:\n       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral temporal clauses like \"when\", \"after\", \"before\", or perception verbs where either candidate could act), do NOT use recency, linear order, or trace weights to break ties: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent.",
+      "new": "    3. Calibrate confidence and determine referent:\n       - The attention trace is a hypothesis, not evidence: never use attention weights, recency, or syntactic proximity as proof to break ties or override semantic analysis.\n       - IF multiple candidates are plausible under the predicate and connective (e.g. neutral or simultaneous temporal clauses like \"while\", \"when\", \"as\", \"after\", \"before\", or perception verbs where either candidate could perform the action/state), the sentence is genuinely ambiguous: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent."
+    }
+  ],
+  "revision_note": "AGENT output_head_010 step 3 updated: prohibited treating attention trace weights and proximity as proof to break semantic ties, and added simultaneous temporal clauses ('while', 'as') to ambiguous contexts; addresses overconfident resolution in neutral/simultaneous temporal sentences, correctly producing confidence = low with both referents."
+}

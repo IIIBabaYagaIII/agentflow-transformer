@@ -1,0 +1,9 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 1.0,
+    "val": 0.8333333333333334,
+    "decision": "stop: no train errors"
+  }
+]

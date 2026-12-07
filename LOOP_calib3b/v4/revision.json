@@ -1,0 +1,13 @@
+{
+  "critique": [
+    "In output_head_010 (Step 3), the agent mistook high attention weights in the generated trace and linear recency as decisive proof to break an ambiguous reference under a neutral temporal clause, overriding semantic plausibility.",
+    "The rule did not sufficiently emphasize that the attention trace is merely an explanatory hypothesis rather than evidence, nor did it explicitly include simultaneous temporal clauses (e.g., 'while', 'as') among ambiguous contexts where ties must not be broken."
+  ],
+  "edits": [
+    {
+      "old": "    3. Calibrate confidence and determine referent:\n       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral temporal clauses like \"when\", \"after\", \"before\", or perception verbs where either candidate could act), do NOT use recency, linear order, or trace weights to break ties: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent.",
+      "new": "    3. Calibrate confidence and determine referent:\n       - Attention trace weights are a hypothesis, not evidence: never treat the trace as proof, and never use attention weights, recency, or surface order to override semantic analysis or break ties. If trace weights contradict semantic/causal analysis, follow semantics and set confidence to at most low.\n       - IF multiple candidates are equally plausible under the predicate and connective (e.g. neutral temporal clauses expressing simultaneity or sequence like \"while\", \"as\", \"when\", \"after\", \"before\", or perception verbs where either candidate could act or be in the described state), do NOT break ties: confidence = low; report both referents.\n       - ELSE IF one candidate is uniquely supported by selectional restrictions, thematic affordances, or connective constraints:\n           confidence = high (or medium if evidence is partial); report that referent."
+    }
+  ],
+  "revision_note": "output_head_010 Step 3 (treat trace weights as hypothesis and forbid using them to break ties; add simultaneous temporal clauses to ambiguous contexts) -> fixes confident misresolution of ambiguous temporal clauses -> calibrated low confidence and reporting of both referents"
+}

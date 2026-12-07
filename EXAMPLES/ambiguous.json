@@ -1,0 +1,8 @@
+[
+  {"id": "a01", "lang": "uk", "sentence": "Андрій побачив Олега, коли він виходив з магазину.", "pronoun": "він", "gold": "AMBIGUOUS", "candidates": ["андрі", "олег"], "ambiguous": true, "split": "train"},
+  {"id": "a02", "lang": "ru", "sentence": "Мама позвонила бабушке, когда она вернулась домой.", "pronoun": "она", "gold": "AMBIGUOUS", "candidates": ["мам", "бабушк"], "ambiguous": true, "split": "train"},
+  {"id": "a03", "lang": "en", "sentence": "The lawyer called the client after he returned from lunch.", "pronoun": "he", "gold": "AMBIGUOUS", "candidates": ["lawyer", "client"], "ambiguous": true, "split": "train"},
+  {"id": "a04", "lang": "uk", "sentence": "Кіт довго дивився на пса, поки він лежав біля дверей.", "pronoun": "він", "gold": "AMBIGUOUS", "candidates": ["кіт", "кот", "пс", "пес"], "ambiguous": true, "split": "validation"},
+  {"id": "a05", "lang": "ru", "sentence": "Учительница встретила директрису, когда она шла по коридору.", "pronoun": "она", "gold": "AMBIGUOUS", "candidates": ["учительниц", "директрис"], "ambiguous": true, "split": "validation"},
+  {"id": "a06", "lang": "en", "sentence": "The manager met the engineer while he was waiting for the elevator.", "pronoun": "he", "gold": "AMBIGUOUS", "candidates": ["manager", "engineer"], "ambiguous": true, "split": "validation"}
+]

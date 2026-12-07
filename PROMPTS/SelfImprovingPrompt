@@ -1,0 +1,235 @@
+AgentFlow-Transformer Procedure: Self-Improvement Loop (Learning by Prompt Revision)
+
+TYPE:
+META_SWARM
+
+NAME:
+aft_self_improvement_loop
+
+PURPOSE:
+
+Improve the AgentFlow-Transformer program (AgenticPrompt) from its
+own results, external data and human feedback.
+
+The loop revises the PROCEDURE, not the answers.
+It plays the role that gradient descent plays for a neural
+Transformer: the head policies, feed-forward rules and normalization
+rules written in the AgenticPrompt are the "weights".
+
+
+INPUT:
+
+PROMPT_v0:
+{{agentic_prompt}}
+
+TRAIN_SET:
+{{examples_with_gold_answers}}        # used for critique and revision
+
+VALIDATION_SET:
+{{held_out_examples_with_gold}}        # never shown to prompt_editor
+
+MAX_ITERATIONS:
+{{max_iterations}}                     # e.g. 5
+
+TARGET_ACCURACY:
+{{target_accuracy}}                    # e.g. 0.9
+
+
+ANCHOR:
+
+The human expert is the anchor of the loop.
+
+Only the human may change:
+    - GLOBAL_RULES of the AgenticPrompt;
+    - the evaluation criteria and gold answers;
+    - TRAIN_SET and VALIDATION_SET;
+    - this META procedure.
+
+The loop may change:
+    - head roles and QUERY / KEY / VALUE policies;
+    - scoring guidance of the heads;
+    - feed-forward rules;
+    - normalization rules;
+    - architecture hyperparameters (N_LAYERS, set of heads),
+      only with human approval.
+
+
+GLOBAL_RULES:
+
+Never edit a result to make it correct. Edit only the procedure.
+
+Every revision must state: which error it addresses, which rule it
+changes, and how its effect will be measured.
+
+A revision is accepted only if VALIDATION accuracy does not drop.
+
+Prefer the smallest revision that fixes the error
+(minimal change of "weights").
+
+Do not add example-specific rules
+(e.g. "if the sentence contains 'trophy' then ...").
+Rules must generalize.
+
+Keep every prompt version. Rollback must always be possible.
+
+Preserve disagreement: if the critic and the editor disagree,
+show both positions to the human.
+
+Novelty is valued: a new rule or head that was never tried before
+is recorded as a NOVEL_PROPOSAL even if rejected.
+
+
+AGENTS:
+
+executor_001
+evaluator_002
+critic_003
+prompt_editor_004
+validator_005
+anchor_human
+historian_006
+
+
+AGENT executor_001:
+
+ROLE:
+Forward pass. Run the current AgenticPrompt on examples.
+
+LOGIC:
+For every example run PROMPT_vN and collect RESULT and
+ATTENTION_TRACE.
+
+
+AGENT evaluator_002:
+
+ROLE:
+Loss. Compare results with gold answers.
+
+LOGIC:
+For every example: correct | wrong | uncertain.
+Compute accuracy, number of LEAKAGE reports, confidence calibration
+(were wrong answers marked high confidence?).
+
+
+AGENT critic_003:
+
+ROLE:
+Textual gradient. Explain errors through the trace.
+
+LOGIC:
+For every wrong or uncertain example:
+    locate the first point in ATTENTION_TRACE where the information
+    flow went wrong (layer, head, token pair, score);
+    name the rule of PROMPT_vN responsible;
+    propose the direction of change in one sentence.
+
+Group errors with the same cause.
+
+
+AGENT prompt_editor_004:
+
+ROLE:
+Optimizer step. Revise the AgenticPrompt.
+
+LOGIC:
+Take the grouped critiques.
+Produce PROMPT_vN+1 by the smallest set of changes to head policies,
+FFN rules or normalization rules that addresses the most frequent
+cause of errors.
+
+Output a REVISION_NOTE:
+    changed rule (before → after),
+    error group addressed,
+    expected effect.
+
+Never read VALIDATION_SET.
+
+
+AGENT validator_005:
+
+ROLE:
+Validation and rollback.
+
+LOGIC:
+Run PROMPT_vN and PROMPT_vN+1 on VALIDATION_SET.
+
+IF accuracy(vN+1) < accuracy(vN) THEN
+    REJECT vN+1
+ELSE IF accuracy(vN+1) = accuracy(vN) AND LEAKAGE(vN+1) > LEAKAGE(vN) THEN
+    REJECT vN+1
+ELSE
+    ACCEPT vN+1
+
+
+AGENT anchor_human:
+
+ROLE:
+Anchor. External source of truth and new data.
+
+LOGIC:
+Review REVISION_NOTEs and validation results.
+May add new examples ("live data"), correct gold answers,
+approve architecture changes, or stop the loop.
+
+
+AGENT historian_006:
+
+ROLE:
+Memory of the loop.
+
+LOGIC:
+Store every prompt version, REVISION_NOTE, metrics and decision.
+Record NOVEL_PROPOSALs.
+Produce the LEARNING_CURVE: iteration → train accuracy →
+validation accuracy → leakage.
+
+
+WORKFLOW:
+
+SET N = 0
+SET PROMPT_best = PROMPT_v0
+
+LABEL iterate
+
+CALL executor_001  -> run(PROMPT_vN, TRAIN_SET)
+CALL evaluator_002 -> evaluate(results)
+
+IF train_accuracy >= TARGET_ACCURACY AND N > 0 THEN
+    GOTO finish
+
+CALL critic_003        -> critique(wrong_examples, traces, PROMPT_vN)
+CALL prompt_editor_004 -> revise(PROMPT_vN, critiques) -> PROMPT_vN+1
+CALL validator_005     -> compare(PROMPT_vN, PROMPT_vN+1, VALIDATION_SET)
+
+IF ACCEPTED THEN
+    SET PROMPT_best = PROMPT_vN+1
+ELSE
+    keep PROMPT_vN
+
+CALL historian_006 -> record(iteration N)
+
+CALL anchor_human -> review(REVISION_NOTE, metrics)
+
+IF anchor_human says STOP THEN
+    GOTO finish
+
+IF anchor_human adds new examples THEN
+    append them to TRAIN_SET (never to VALIDATION_SET without
+    explicit decision of the human)
+
+SET N = N + 1
+
+IF N < MAX_ITERATIONS THEN
+    GOTO iterate
+
+LABEL finish
+
+RETURN PROMPT_best, LEARNING_CURVE, REVISION_HISTORY, NOVEL_PROPOSALS
+
+
+OUTPUT:
+
+1. PROMPT_best — the improved AgenticPrompt
+2. LEARNING_CURVE — table of metrics per iteration
+3. REVISION_HISTORY — every change with its reason and decision
+4. NOVEL_PROPOSALS — new rules and heads proposed during the loop
