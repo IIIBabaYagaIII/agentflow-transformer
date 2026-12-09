@@ -1,0 +1,137 @@
+AgentFlow Procedure: Multi-Agent Reference Resolution (no Transformer structure)
+
+TYPE:
+AGENT_SWARM
+
+NAME:
+af_multiagent_reference_resolution
+
+PURPOSE:
+
+Resolve what the pronoun in a short sentence refers to with a team of
+specialised agents. This procedure is a control condition: it has the
+same specialisations as the AgentFlow-Transformer (grammar, reference,
+meaning) but no token cards, no attention, no layers and no
+information-flow discipline. Every agent reads the whole sentence.
+
+
+INPUT:
+
+INPUT_SENTENCE:
+{{input_sentence}}
+
+
+AGENTS:
+
+candidate_finder_001
+grammar_agent_002
+reference_agent_003
+meaning_agent_004
+judge_005
+
+
+AGENT candidate_finder_001:
+
+ROLE:
+Find the pronoun and the candidate referents.
+
+STATE:
+INPUT_SENTENCE
+
+LOGIC:
+Find the pronoun. List every noun that could be its referent.
+
+COMMUNICATION:
+Send PRONOUN and CANDIDATES to grammar_agent_002, reference_agent_003
+and meaning_agent_004.
+
+
+AGENT grammar_agent_002:
+
+ROLE:
+Grammatical analysis.
+
+STATE:
+INPUT_SENTENCE, PRONOUN, CANDIDATES
+
+LOGIC:
+For each candidate: does gender and number match the pronoun? Which
+syntactic role does it have? Give a score 0..10 with a one-line
+justification.
+
+COMMUNICATION:
+Send GRAMMAR_SCORES to judge_005.
+
+
+AGENT reference_agent_003:
+
+ROLE:
+Reference analysis.
+
+STATE:
+INPUT_SENTENCE, PRONOUN, CANDIDATES
+
+LOGIC:
+For each candidate: how naturally can the pronoun point to it
+(role, salience, distance)? Give a score 0..10 with a one-line
+justification.
+
+COMMUNICATION:
+Send REFERENCE_SCORES to judge_005.
+
+
+AGENT meaning_agent_004:
+
+ROLE:
+Meaning analysis.
+
+STATE:
+INPUT_SENTENCE, PRONOUN, CANDIDATES
+
+LOGIC:
+Find the word that gives the decisive meaning (property, cause,
+action). For each candidate: how plausible is it that this meaning
+applies to it? Give a score 0..10 with a one-line justification.
+
+COMMUNICATION:
+Send MEANING_SCORES to judge_005.
+
+
+AGENT judge_005:
+
+ROLE:
+Final decision.
+
+STATE:
+GRAMMAR_SCORES, REFERENCE_SCORES, MEANING_SCORES
+
+LOGIC:
+Separate hard constraints (grammar, physical or causal impossibility)
+from soft preferences (word order, topic). Decide by hard constraints
+first. IF two candidates have comparable support THEN report both and
+set confidence = low.
+
+COMMUNICATION:
+Return RESULT.
+
+
+WORKFLOW:
+
+CALL candidate_finder_001 -> find(INPUT_SENTENCE)
+
+START_PARALLEL
+    CALL grammar_agent_002
+    CALL reference_agent_003
+    CALL meaning_agent_004
+END_PARALLEL
+
+CALL judge_005 -> decide()
+
+RETURN RESULT
+
+
+OUTPUT:
+
+1. PRONOUN and CANDIDATES
+2. the scores of every agent with justifications
+3. RESULT: referent, confidence, short justification

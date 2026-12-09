@@ -4,6 +4,8 @@
 
 *Author: Denis Goncharov (Денис Гончаров). Individual assignment for D. V. Lande: "write a Transformer in no-code programming".*
 
+> **Control experiments (December 2026):** see [EXPERIMENTS.md](EXPERIMENTS.md) — AFT vs baselines, causal effect of the attention trace, self-improvement on unseen examples, head and depth ablations.
+
 **AgentFlow-Transformer (AFT)** expresses the Transformer neural architecture — tokens, embeddings, positional encoding, multi-head self-attention, feed-forward transformation, residual connections, normalization and stacked layers — as a **structured no-code multi-agent procedure** in the AgentFlow style. The procedure is executed by a Large Language Model acting as its interpreter.
 
 AFT does not reproduce the numbers of a neural network. It reproduces its **information flow**, and makes every step readable:

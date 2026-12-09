@@ -1,0 +1,8 @@
+Sentence:
+{{input_sentence}}
+
+What does the pronoun in this sentence refer to?
+
+Answer with exactly two lines and nothing else:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>
