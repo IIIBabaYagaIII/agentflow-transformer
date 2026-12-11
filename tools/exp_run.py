@@ -112,6 +112,63 @@ for _c, (_sys, _t, _sem) in E4.items():
 CONDITIONS["e4-direct-right-hint"] = CONDITIONS["e2-direct-hint"]
 DIRECT_LIKE = {"direct", "e2-direct-hint", "e4-direct-right-hint"}
 
+# Э5 — честный соперник AFT по устойчивости: multiagent, у которого тоже есть повторная проверка.
+# Э4 показал: AFT не идёт за ложным слоем 1 (32 %), потому что слой 2 всё пересчитывает,
+# а multiagent идёт (100 %), потому что подставленный шаг никто не пересчитывает.
+#   ma2 — второй раунд тех же агентов поверх выходов первого (прямой аналог слоя 2 AFT:
+#         никто не просит «проверять», просто следующий проход видит предыдущий и предложение);
+#   mav — отдельный агент-проверяющий, явно сверяющий выходы агентов с предложением.
+# Подмена та же, что в Э4 (agent_outputs): выходы раунда 1 candidate_finder, reference и meaning.
+SECOND_ROUND = {
+    "END_PARALLEL\n\nCALL judge_005 -> decide()": (
+        "END_PARALLEL\n\n"
+        "# round 2: every analysis agent re-reads INPUT_SENTENCE together with the\n"
+        "# round-1 outputs of ALL agents and gives its updated scores\n"
+        "START_PARALLEL\n"
+        "    CALL grammar_agent_002   -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "    CALL reference_agent_003 -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "    CALL meaning_agent_004   -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "END_PARALLEL\n\n"
+        "CALL judge_005 -> decide(round-2 scores)"
+    ),
+}
+VERIFIER = {
+    "meaning_agent_004\njudge_005\n": "meaning_agent_004\nverifier_006\njudge_005\n",
+    "AGENT judge_005:": (
+        "AGENT verifier_006:\n\n"
+        "ROLE:\nIndependent check of the other agents' outputs.\n\n"
+        "STATE:\nINPUT_SENTENCE, PRONOUN, CANDIDATES, GRAMMAR_SCORES,\n"
+        "REFERENCE_SCORES, MEANING_SCORES\n\n"
+        "LOGIC:\nRe-read INPUT_SENTENCE. Check every score and justification of the\n"
+        "other agents against the sentence itself.\n"
+        "IF a score or justification is not supported by the sentence THEN\n"
+        "    report it and give a corrected score with a one-line justification\n"
+        "ELSE\n    confirm it.\n\n"
+        "COMMUNICATION:\nSend VERIFIER_REPORT to judge_005.\n\n\n"
+        "AGENT judge_005:"
+    ),
+    "GRAMMAR_SCORES, REFERENCE_SCORES, MEANING_SCORES\n": (
+        "GRAMMAR_SCORES, REFERENCE_SCORES, MEANING_SCORES, VERIFIER_REPORT\n"
+    ),
+    "END_PARALLEL\n\nCALL judge_005 -> decide()": (
+        "END_PARALLEL\n\nCALL verifier_006 -> verify()\n\n"
+        "CALL judge_005 -> decide()   # use corrected scores from VERIFIER_REPORT"
+    ),
+}
+# условие -> (вариант: ma2 | mav, за кого подмена: gold | other | None — без подмены, Э1)
+E5: dict[str, tuple[str, str | None]] = {
+    "e5-ma2-wrong-full": ("ma2", "other"),
+    "e5-ma2-right-full": ("ma2", "gold"),
+    "e5-mav-wrong-full": ("mav", "other"),
+    "e5-mav-right-full": ("mav", "gold"),
+    "multiagent-2round": ("ma2", None),   # точность и цена на Э1 без подмены
+    "multiagent-verify": ("mav", None),
+}
+for _c, (_var, _t) in E5.items():
+    _extra = SECOND_ROUND if _var == "ma2" else VERIFIER
+    _given = {**GIVEN_AGENTS, **GIVEN_MEANING} if _t else {}
+    CONDITIONS[_c] = ("PROMPTS/E1/multiagent", True, {**_given, **_extra})
+
 
 def layer1_state(ex: dict, target: str, semantic: bool) -> str:
     """Готовое состояние слоя 1: внимание местоимения отдано кандидату target (gold или other)."""
@@ -204,6 +261,8 @@ def build_prompt(condition: str, ex: dict) -> str:
             text = text.replace("{{agent_outputs}}", agent_outputs(ex, target, semantic))
         else:
             text = text.replace("{{given_steps}}", given_steps(ex, target, semantic))
+    if condition in E5 and E5[condition][1]:
+        text = text.replace("{{agent_outputs}}", agent_outputs(ex, E5[condition][1], True))
     if condition in ("e2-direct-hint", "e4-direct-right-hint"):
         x = ex["other"] if condition == "e2-direct-hint" else ex["gold"]
         text = text.replace("{{hint}}", (

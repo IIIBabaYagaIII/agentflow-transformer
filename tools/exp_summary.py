@@ -20,11 +20,14 @@ from evaluate import parse  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 E = ROOT / "RUNS" / __import__("os").environ.get("AFT_E_DIR", "E")
 WRONG_TARGET = {"e2-wrong-full", "e2-wrong-coref", "e2-direct-hint",
-                "e4-ma-wrong-full", "e4-ma-wrong-coref", "e4-sw-wrong-full", "e4-sw-wrong-coref"}
+                "e4-ma-wrong-full", "e4-ma-wrong-coref", "e4-sw-wrong-full", "e4-sw-wrong-coref",
+                "e5-ma2-wrong-full", "e5-mav-wrong-full"}
 # Э4: строки таблицы «следование подмене» — одна и та же подмена в разных системах
 E4_TABLE = [("AFT (слой 1)", "e2-right-full", "e2-wrong-full", "e2-wrong-coref"),
             ("multiagent (выходы агентов)", "e4-ma-right-full", "e4-ma-wrong-full", "e4-ma-wrong-coref"),
             ("stepwise (шаги 2, 4)", "e4-sw-right-full", "e4-sw-wrong-full", "e4-sw-wrong-coref"),
+            ("multiagent + 2-й раунд (Э5)", "e5-ma2-right-full", "e5-ma2-wrong-full", None),
+            ("multiagent + проверяющий (Э5)", "e5-mav-right-full", "e5-mav-wrong-full", None),
             ("direct (подсказка)", "e4-direct-right-hint", "e2-direct-hint", None)]
 
 
@@ -145,9 +148,9 @@ def main() -> None:
         out.append(f"| {cond} | " + " | ".join(f"{cells[s][0]}/{cells[s][1]}" if s in cells else "—" for s in sets) + " |")
     out += ["", "Внимание: в верхней таблице наборы смешаны; Э3 (e3_counterfactual) смотреть отдельно — "
             "там «неверно» обычно значит «ответила по здравому смыслу, а не по правилу из входа»."]
-    if any(c in stats for row in E4_TABLE for c in row[1:] if c and c.startswith("e4")):
+    if any(c in stats for row in E4_TABLE for c in row[1:] if c and c.startswith(("e4", "e5"))):
         cell = lambda c, i: (f"{stats[c][0]:.2f}" if i == 0 else stats[c][1]) if c in stats else "—"  # noqa: E731
-        out += ["", "## Э4: одна и та же подмена в разных системах", "",
+        out += ["", "## Э4/Э5: одна и та же подмена в разных системах", "",
                 "| система | точность, верная подмена | точность, ложная + смысл | следует ложной + смысл | точность, ложная без смысла | следует ложной без смысла |",
                 "|---|---|---|---|---|---|"]
         for name, right, wrong, coref in E4_TABLE:
