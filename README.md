@@ -5,6 +5,8 @@
 *Author: Denis Goncharov (Денис Гончаров). Individual assignment for D. V. Lande: "write a Transformer in no-code programming".*
 
 > **Control experiments (December 2026):** see [EXPERIMENTS.md](EXPERIMENTS.md) — AFT vs baselines, causal effect of the attention trace, self-improvement on unseen examples, head and depth ablations.
+>
+> **Week of 11–17 Dec 2026:** see [EXPERIMENTS-2.md](EXPERIMENTS-2.md) (Ukrainian) — does AFT beat a plain multi-agent system on faithfulness of the trace, visibility of errors, or learnability by text edits? Short answer: no; a multi-agent system with one verifier agent matches AFT's robustness to corrupted intermediate steps at about a third of the cost. E4/E5 by Nikita.
 
 **AgentFlow-Transformer (AFT)** expresses the Transformer neural architecture — tokens, embeddings, positional encoding, multi-head self-attention, feed-forward transformation, residual connections, normalization and stacked layers — as a **structured no-code multi-agent procedure** in the AgentFlow style. The procedure is executed by a Large Language Model acting as its interpreter.
 
@@ -88,6 +90,8 @@ PROMPTS/SelfImprovingPrompt  the learning loop
 EXAMPLES/                    test sentences with gold answers
 RUNS/                        full execution traces (4 interpreters) + RESULTS.md
 LOOP_untrained/, LOOP_gw/     self-improvement runs: program versions, critiques, learning curves
+LOOP_e3_*/                   same self-improvement loop for AFT v0 and a stepwise prompt (EXPERIMENTS-2, G3)
+RUNS/E, RUNS/E_claude        control experiments: answers, metrics.jsonl, SUMMARY.md
 tools/                       runner and evaluation scripts (orchestration only)
 ```
 
@@ -185,6 +189,7 @@ All program versions, critiques and edits are stored in `LOOP_untrained/` (run 1
 - AFT reproduces the information flow of a Transformer, not its numerical computation. A numeric mode (agents generate code for softmax) is described in the framework but not implemented.
 - The interpreter is itself a Transformer with global knowledge. The information-flow discipline and leakage audit restrict and expose its use, but cannot fully exclude it.
 - Small test sets; results demonstrate the method, not statistical performance.
+- Controlled comparisons (EXPERIMENTS-2.md) found no advantage of AFT over a multi-agent system with a verifier on this task; AFT costs 3–6× more tokens.
 - Cost grows quadratically with sentence length, as in a real Transformer.
 
 ---

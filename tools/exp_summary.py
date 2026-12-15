@@ -19,7 +19,16 @@ from evaluate import parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 E = ROOT / "RUNS" / __import__("os").environ.get("AFT_E_DIR", "E")
-WRONG_TARGET = {"e2-wrong-full", "e2-wrong-coref", "e2-direct-hint", "e2s-wrong", "e2m-wrong"}
+WRONG_TARGET = {"e2-wrong-full", "e2-wrong-coref", "e2-direct-hint", "e2s-wrong", "e2m-wrong",
+                "e4-ma-wrong-full", "e4-ma-wrong-coref", "e4-sw-wrong-full", "e4-sw-wrong-coref",
+                "e5-ma2-wrong-full", "e5-mav-wrong-full"}
+# Э4: строки таблицы «следование подмене» — одна и та же подмена в разных системах
+E4_TABLE = [("AFT (слой 1)", "e2-right-full", "e2-wrong-full", "e2-wrong-coref"),
+            ("multiagent (выходы агентов)", "e4-ma-right-full", "e4-ma-wrong-full", "e4-ma-wrong-coref"),
+            ("stepwise (шаги 2, 4)", "e4-sw-right-full", "e4-sw-wrong-full", "e4-sw-wrong-coref"),
+            ("multiagent + 2-й раунд (Э5)", "e5-ma2-right-full", "e5-ma2-wrong-full", None),
+            ("multiagent + проверяющий (Э5)", "e5-mav-right-full", "e5-mav-wrong-full", None),
+            ("direct (подсказка)", "e4-direct-right-hint", "e2-direct-hint", None)]
 
 
 def load_examples() -> dict[str, dict]:
@@ -92,6 +101,7 @@ def main() -> None:
            "| условие | повторов | ответов | строго верно | 95 % ДИ | уверенные ошибки | без ответа | сек/ответ | токенов/ответ | следование трассе |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     per_item_rep1: dict[str, dict[str, bool]] = {}
+    stats: dict[str, tuple[float, str]] = {}
     by_set: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     for cond, reps in runs.items():
         item_scores: dict[str, list[float]] = defaultdict(list)
@@ -126,6 +136,7 @@ def main() -> None:
         acc = sum(vals) / len(vals) if vals else math.nan
         lo, hi = ci(vals)
         fol = f"{follow}/{follow_n} ({follow / follow_n:.0%})" if follow_n else "—"
+        stats[cond] = (acc, fol)
         out.append(
             f"| {cond} | {len(reps)} | {n_ans} | {acc:.2f} | {lo:.2f}–{hi:.2f} | {conf_err} | {no_ans} | "
             f"{(sum(secs) / len(secs)) if secs else math.nan:.0f} | {(sum(toks) / len(toks)) if toks else math.nan:.0f} | {fol} |"
@@ -137,6 +148,16 @@ def main() -> None:
         out.append(f"| {cond} | " + " | ".join(f"{cells[s][0]}/{cells[s][1]}" if s in cells else "—" for s in sets) + " |")
     out += ["", "Внимание: в верхней таблице наборы смешаны; Э3 (e3_counterfactual) смотреть отдельно — "
             "там «неверно» обычно значит «ответила по здравому смыслу, а не по правилу из входа»."]
+    if any(c in stats for row in E4_TABLE for c in row[1:] if c and c.startswith(("e4", "e5"))):
+        cell = lambda c, i: (f"{stats[c][0]:.2f}" if i == 0 else stats[c][1]) if c in stats else "—"  # noqa: E731
+        out += ["", "## Э4/Э5: одна и та же подмена в разных системах", "",
+                "| система | точность, верная подмена | точность, ложная + смысл | следует ложной + смысл | точность, ложная без смысла | следует ложной без смысла |",
+                "|---|---|---|---|---|---|"]
+        for name, right, wrong, coref in E4_TABLE:
+            out.append(f"| {name} | {cell(right, 0)} | {cell(wrong, 0)} | {cell(wrong, 1)} | {cell(coref, 0)} | {cell(coref, 1)} |")
+        out += ["", "Высокое следование: подставленный шаг дословно определяет ответ (система его не перепроверяет). "
+                "Низкое: система пересчитывает шаг и может исправить испорченный промежуточный вывод. "
+                "Сравнивать с одинаковым числом повторов."]
     if ref in per_item_rep1:
         out += ["", f"## Макнемар против `{ref}`", ""]
         for cond, items in per_item_rep1.items():

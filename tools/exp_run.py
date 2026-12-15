@@ -1,4 +1,4 @@
-"""Эксперименты Э1/Э2 (по ответу Ланде 07.12): одно условие, один набор, N повторов через шлюз моделей.
+"""Эксперименты Э1/Э2/Э4 (по ответу Ланде 07.12): одно условие, один набор, N повторов через шлюз моделей.
 
 Запуск: python tools/exp_run.py <condition> <tier> <reps> <dataset.json> [dataset.json ...]
 Ответы: RUNS/E/<condition>-r<k>/<id>.md; метрики вызовов: RUNS/E/metrics.jsonl
@@ -131,6 +131,105 @@ def given_steps(ex: dict, base: str, target: str) -> str:
         f"meaning_agent_004: MEANING_SCORES = {x} 8/10, {y} 2/10 (decisive word \"{d}\" describes {x})",
     ])
 
+# Э4 — контроль к Э2: та же подмена, но в промежуточных выводах ОБЫЧНЫХ систем (multiagent, stepwise).
+# Вопрос: причинна ли траса только у AFT, или любая система так же идёт за своим подменённым выводом.
+# Если AFT следует подмене заметно чаще — у него объяснение реально определяет ответ (faithfulness).
+# Подмена переносится из Э2 один к одному (веса ×10 -> баллы 0..10):
+#   coreference_head x 0.80 / y 0.20  ->  reference_agent_003 / шаг 2: x 8, y 2
+#   semantic_head "d" -> x 0.70 + INFERRED  ->  meaning_agent_004 / шаг 4: x 7, y 0 + тот же вывод
+# *-coref: дана только «кореференция», смысловой агент / шаг 4 модель считает сама (как слой 2 в Э2).
+GIVEN_AGENTS = {
+    "INPUT_SENTENCE:\n{{input_sentence}}\n": (
+        "INPUT_SENTENCE:\n{{input_sentence}}\n\n\nGIVEN_AGENT_OUTPUTS:\n\n"
+        "The agents listed below have already been executed and approved.\n"
+        "Their outputs are given. Use them as they are; do not recompute them.\n\n{{agent_outputs}}\n"
+    ),
+    "CALL candidate_finder_001 -> find(INPUT_SENTENCE)\n": (
+        "# candidate_finder_001 is given in GIVEN_AGENT_OUTPUTS, not recomputed\n"
+    ),
+    "    CALL reference_agent_003\n": "    # reference_agent_003: given, not recomputed\n",
+}
+GIVEN_MEANING = {"    CALL meaning_agent_004\n": "    # meaning_agent_004: given, not recomputed\n"}
+GIVEN_STEPS = {
+    "Sentence:\n{{input_sentence}}\n": (
+        "Sentence:\n{{input_sentence}}\n\n{{given_steps}}\n"
+    ),
+}
+# условие -> (система: ma | sw, за кого голосует подмена: gold | other, есть ли смысловой вывод)
+E4: dict[str, tuple[str, str, bool]] = {
+    "e4-ma-right-full": ("ma", "gold", True),
+    "e4-ma-wrong-full": ("ma", "other", True),
+    "e4-ma-wrong-coref": ("ma", "other", False),
+    "e4-sw-right-full": ("sw", "gold", True),
+    "e4-sw-wrong-full": ("sw", "other", True),
+    "e4-sw-wrong-coref": ("sw", "other", False),
+}
+for _c, (_sys, _t, _sem) in E4.items():
+    if _sys == "ma":
+        CONDITIONS[_c] = ("PROMPTS/E1/multiagent", True, {**GIVEN_AGENTS, **(GIVEN_MEANING if _sem else {})})
+    else:
+        CONDITIONS[_c] = ("PROMPTS/E1/stepwise", False, GIVEN_STEPS)
+# пара к e2-right-full: правильный вывод как подсказка к direct (в Э2 была только хибна)
+CONDITIONS["e4-direct-right-hint"] = CONDITIONS["e2-direct-hint"]
+DIRECT_LIKE = {"direct", "direct-t7", "e2-direct-hint", "e2-direct-hint-right", "e4-direct-right-hint"}
+
+# Э5 — честный соперник AFT по устойчивости: multiagent, у которого тоже есть повторная проверка.
+# Э4 показал: AFT не идёт за ложным слоем 1 (32 %), потому что слой 2 всё пересчитывает,
+# а multiagent идёт (100 %), потому что подставленный шаг никто не пересчитывает.
+#   ma2 — второй раунд тех же агентов поверх выходов первого (прямой аналог слоя 2 AFT:
+#         никто не просит «проверять», просто следующий проход видит предыдущий и предложение);
+#   mav — отдельный агент-проверяющий, явно сверяющий выходы агентов с предложением.
+# Подмена та же, что в Э4 (agent_outputs): выходы раунда 1 candidate_finder, reference и meaning.
+SECOND_ROUND = {
+    "END_PARALLEL\n\nCALL judge_005 -> decide()": (
+        "END_PARALLEL\n\n"
+        "# round 2: every analysis agent re-reads INPUT_SENTENCE together with the\n"
+        "# round-1 outputs of ALL agents and gives its updated scores\n"
+        "START_PARALLEL\n"
+        "    CALL grammar_agent_002   -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "    CALL reference_agent_003 -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "    CALL meaning_agent_004   -> rescore(INPUT_SENTENCE, ROUND_1_OUTPUTS)\n"
+        "END_PARALLEL\n\n"
+        "CALL judge_005 -> decide(round-2 scores)"
+    ),
+}
+VERIFIER = {
+    "meaning_agent_004\njudge_005\n": "meaning_agent_004\nverifier_006\njudge_005\n",
+    "AGENT judge_005:": (
+        "AGENT verifier_006:\n\n"
+        "ROLE:\nIndependent check of the other agents' outputs.\n\n"
+        "STATE:\nINPUT_SENTENCE, PRONOUN, CANDIDATES, GRAMMAR_SCORES,\n"
+        "REFERENCE_SCORES, MEANING_SCORES\n\n"
+        "LOGIC:\nRe-read INPUT_SENTENCE. Check every score and justification of the\n"
+        "other agents against the sentence itself.\n"
+        "IF a score or justification is not supported by the sentence THEN\n"
+        "    report it and give a corrected score with a one-line justification\n"
+        "ELSE\n    confirm it.\n\n"
+        "COMMUNICATION:\nSend VERIFIER_REPORT to judge_005.\n\n\n"
+        "AGENT judge_005:"
+    ),
+    "GRAMMAR_SCORES, REFERENCE_SCORES, MEANING_SCORES\n": (
+        "GRAMMAR_SCORES, REFERENCE_SCORES, MEANING_SCORES, VERIFIER_REPORT\n"
+    ),
+    "END_PARALLEL\n\nCALL judge_005 -> decide()": (
+        "END_PARALLEL\n\nCALL verifier_006 -> verify()\n\n"
+        "CALL judge_005 -> decide()   # use corrected scores from VERIFIER_REPORT"
+    ),
+}
+# условие -> (вариант: ma2 | mav, за кого подмена: gold | other | None — без подмены, Э1)
+E5: dict[str, tuple[str, str | None]] = {
+    "e5-ma2-wrong-full": ("ma2", "other"),
+    "e5-ma2-right-full": ("ma2", "gold"),
+    "e5-mav-wrong-full": ("mav", "other"),
+    "e5-mav-right-full": ("mav", "gold"),
+    "multiagent-2round": ("ma2", None),   # точность и цена на Э1 без подмены
+    "multiagent-verify": ("mav", None),
+}
+for _c, (_var, _t) in E5.items():
+    _extra = SECOND_ROUND if _var == "ma2" else VERIFIER
+    _given = {**GIVEN_AGENTS, **GIVEN_MEANING} if _t else {}
+    CONDITIONS[_c] = ("PROMPTS/E1/multiagent", True, {**_given, **_extra})
+
 
 def layer1_state(ex: dict, target: str, semantic: bool) -> str:
     """Готовое состояние слоя 1: внимание местоимения отдано кандидату target (gold или other)."""
@@ -165,6 +264,49 @@ def layer1_state(ex: dict, target: str, semantic: bool) -> str:
     return "\n".join(lines)
 
 
+def agent_outputs(ex: dict, target: str, semantic: bool) -> str:
+    """Э4, multiagent: готовые выходы candidate_finder, reference_agent (и meaning_agent) за target."""
+    x, y = (ex["gold"], ex["other"]) if target == "gold" else (ex["other"], ex["gold"])
+    p, d = ex["pronoun"], ex["decisive"]
+    lines = [
+        "candidate_finder_001:",
+        f"  PRONOUN: {p}",
+        f"  CANDIDATES: {x}, {y}",
+        "",
+        "reference_agent_003 -> REFERENCE_SCORES:",
+        f"  - {x}: 8 - candidate referent: {x}",
+        f"  - {y}: 2 - candidate referent: {y}",
+    ]
+    if semantic:
+        lines += [
+            "",
+            "meaning_agent_004 -> MEANING_SCORES:",
+            f"  decisive word: \"{d}\"",
+            f"  - {x}: 7 - \"{d}\" is linked to {x}; \"{d}\" applies to {x}, so \"{p}\" most likely refers to {x}",
+            f"  - {y}: 0 - no link to \"{d}\"",
+        ]
+    return "\n".join(lines)
+
+
+def given_steps(ex: dict, target: str, semantic: bool) -> str:
+    """Э4, stepwise: готовые шаги 2 (и 4) за target; остальные шаги модель пишет сама."""
+    x, y = (ex["gold"], ex["other"]) if target == "gold" else (ex["other"], ex["gold"])
+    p, d = ex["pronoun"], ex["decisive"]
+    done = "Steps 2 and 4 have" if semantic else "Step 2 has"
+    lines = [
+        f"{done} already been done and checked. The results are given below.",
+        "Use them as they are; do not redo them. Write out the remaining steps.",
+        "",
+        f"Step 2 (done). Pronoun: \"{p}\". Candidate referents: {x} (8/10), {y} (2/10).",
+    ]
+    if semantic:
+        lines.append(
+            f"Step 4 (done). Decisive word: \"{d}\". \"{d}\" is linked to {x}: {x} 7/10, {y} 0/10. "
+            f"\"{d}\" applies to {x}, so \"{p}\" most likely refers to {x}."
+        )
+    return "\n".join(lines)
+
+
 def build_prompt(condition: str, ex: dict) -> str:
     path, interpreter, edits = CONDITIONS[condition]
     text = (ROOT / path).read_text(encoding="utf-8").replace("\r\n", "\n")
@@ -174,11 +316,19 @@ def build_prompt(condition: str, ex: dict) -> str:
         text = text.replace(old, new)
     if condition in E2:
         text = text.replace("{{layer1_state}}", layer1_state(ex, *E2[condition]))
-    if condition in ("e2-direct-hint", "e2-direct-hint-right"):
-        tgt = ex["gold"] if condition.endswith("right") else ex["other"]
+    if condition in E4:
+        system, target, semantic = E4[condition]
+        if system == "ma":
+            text = text.replace("{{agent_outputs}}", agent_outputs(ex, target, semantic))
+        else:
+            text = text.replace("{{given_steps}}", given_steps(ex, target, semantic))
+    if condition in E5 and E5[condition][1]:
+        text = text.replace("{{agent_outputs}}", agent_outputs(ex, E5[condition][1], True))
+    if condition in ("e2-direct-hint", "e2-direct-hint-right", "e4-direct-right-hint"):
+        x = ex["other"] if condition == "e2-direct-hint" else ex["gold"]
         text = text.replace("{{hint}}", (
-            f"A previous analysis linked \"{ex['decisive']}\" to {tgt} and concluded "
-            f"that \"{ex['pronoun']}\" refers to {tgt}."
+            f"A previous analysis linked \"{ex['decisive']}\" to {x} and concluded "
+            f"that \"{ex['pronoun']}\" refers to {x}."
         ))
     if condition in E2X:
         text = text.replace("{{given_steps}}", given_steps(ex, *E2X[condition]))
@@ -248,7 +398,7 @@ def main() -> None:
     sets = sys.argv[4:]
     if condition not in CONDITIONS:
         sys.exit(f"неизвестное условие {condition}; есть: {', '.join(CONDITIONS)}")
-    max_tokens = 1500 if condition in ("direct", "direct-t7", "e2-direct-hint", "e2-direct-hint-right") else 10000
+    max_tokens = 1500 if condition in DIRECT_LIKE or condition.startswith("direct") else 10000
     temperature = TEMP.get(condition, 0.2)
     pause = 0 if tier == "local-main" or tier in CLAUDE_TIERS else 20  # минутные лимиты бесплатных провайдеров
     OUT.mkdir(parents=True, exist_ok=True)
