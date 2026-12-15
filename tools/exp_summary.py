@@ -19,7 +19,7 @@ from evaluate import parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 E = ROOT / "RUNS" / __import__("os").environ.get("AFT_E_DIR", "E")
-WRONG_TARGET = {"e2-wrong-full", "e2-wrong-coref", "e2-direct-hint"}
+WRONG_TARGET = {"e2-wrong-full", "e2-wrong-coref", "e2-direct-hint", "e2s-wrong", "e2m-wrong"}
 
 
 def load_examples() -> dict[str, dict]:

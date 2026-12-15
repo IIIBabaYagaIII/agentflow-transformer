@@ -1,0 +1,40 @@
+Resolve the pronoun in the sentence below. Work step by step and write
+out every step before the answer.
+
+Sentence:
+{{input_sentence}}
+
+Step 1. List every word of the sentence with its part of speech, and
+        for nouns and pronouns: gender, number, case, semantic class
+        (person, animal, object, place).
+Step 2. Find the pronoun. List every noun that could be its referent.
+Step 3. Grammar check: for each candidate, does gender and number
+        match the pronoun? Which syntactic role does each candidate
+        have (subject, object, other)?
+Step 4. Meaning check: which word in the sentence gives the decisive
+        meaning (a property, a cause, an action)? Also identify the
+        connective (because, although, after, but, etc.) and state its
+        logic: does it introduce a cause/reason, or a concession/contrast
+        (a fact that makes the main outcome less expected)? Then
+        substitute each candidate for the pronoun and check whether the
+        whole sentence is coherent with that connective logic. Rate each
+        candidate from 0 to 10 and justify. Rate only on what the
+        sentence says or logically requires, not on what is merely
+        typical or stylistically common. If a candidate is fully
+        coherent, rate it high even if the other is also coherent.
+Step 5. Separate hard constraints (grammar, physical or causal
+        impossibility) from soft preferences (word order, topic).
+        Decide by hard constraints first. Subject position or word order is
+        only a weak tie-breaker: it must never override the connective
+        logic from Step 4, and it never justifies high confidence.
+Step 6. If no word in the sentence makes one candidate impossible or
+        clearly less coherent (i.e. both substitutions give a sensible
+        sentence and the preference for one rests only on typicality,
+        word order, or world knowledge about usual behavior), the
+        sentence is ambiguous: report both candidates and set confidence
+        to low. Use high only when the other candidate is clearly
+        incoherent.
+
+At the very end add exactly these two lines:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>

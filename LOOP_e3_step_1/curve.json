@@ -1,0 +1,104 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 1,
+    "candidate_val": 0.8333333333333334,
+    "decision": "reject (validation dropped) -> rollback",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 917
+  },
+  {
+    "iteration": 1,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 2,
+    "candidate_val": 0.6666666666666666,
+    "decision": "reject (validation dropped) -> rollback",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 625
+  },
+  {
+    "iteration": 2,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 3,
+    "candidate_val": 0.75,
+    "decision": "reject (validation dropped) -> rollback",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 990
+  },
+  {
+    "iteration": 3,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 4,
+    "candidate_val": 0.8333333333333334,
+    "decision": "reject (validation dropped) -> rollback",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 794
+  },
+  {
+    "iteration": 4,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 5,
+    "candidate_val": 0.8333333333333334,
+    "decision": "reject (validation dropped) -> rollback",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 918
+  },
+  {
+    "iteration": 5,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.9166666666666666,
+    "candidate": 6,
+    "candidate_val": 0.9166666666666666,
+    "decision": "accept",
+    "edits_applied": 3,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 4.",
+      "Step 5.",
+      "Step 6."
+    ],
+    "chars_changed": 1027
+  }
+]

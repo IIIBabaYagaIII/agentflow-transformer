@@ -1,0 +1,39 @@
+Resolve the pronoun in the sentence below. Work step by step and write
+out every step before the answer.
+
+Sentence:
+{{input_sentence}}
+
+Step 1. List every word of the sentence with its part of speech, and
+        for nouns and pronouns: gender, number, case, semantic class
+        (person, animal, object, place).
+Step 2. Find the pronoun. List every noun that could be its referent.
+Step 3. Grammar check: for each candidate, does gender and number
+        match the pronoun? Which syntactic role does each candidate
+        have (subject, object, other)?
+Step 4. Meaning check: which word in the sentence gives the decisive
+        meaning (a property, a cause, an action)? Identify the type of
+        connective (cause, concession/contrast, time, purpose) and state
+        what logical relation it requires between the two clauses.
+        Substitute each candidate for the pronoun and test whether that
+        relation is coherent: a concessive connective introduces
+        something that works AGAINST the main outcome; a causal one
+        introduces something that explains it. Rate each candidate from
+        0 to 10 and justify using only what the sentence states, not
+        typical real-world scenarios you imagine.
+Step 5. Separate hard constraints (grammar, physical or causal
+        impossibility) from soft preferences (word order, topic).
+        Decide by hard constraints first. Soft preferences (subject bias,
+        word order, typical scenarios) may only break a tie in wording
+        style; they must never be the sole reason for a choice. If no
+        word in the sentence makes one candidate clearly more coherent
+        than the other, treat them as equally plausible.
+Step 6. If two candidates remain comparably plausible, or if the
+        choice rests only on soft preferences, report both and set
+        confidence to low. Use high only when one candidate is
+        clearly excluded by grammar or by the logical relation of the
+        connective; otherwise use medium at most.
+
+At the very end add exactly these two lines:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>

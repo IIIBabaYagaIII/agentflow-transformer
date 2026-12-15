@@ -1,0 +1,28 @@
+{
+  "critique": [
+    "u02a (wrong, high): head_3 and the final judgment reversed the direction of the causal link. The cause clause was scored as a state of the participant who received something, rather than asking which participant's state would explain the main-clause event. Fix: require identifying the main-clause event first, then asking which participant's state or motive in the cause clause would explain why that event happened.",
+    "h03 (ambiguous instead of resolved): the concessive 'although' was treated as interchangeable with a causal link. A concessive clause must run against the expectation created by the main clause. A candidate whose state would be an ordinary explanation for the main-clause outcome fits a causal link, not a concession. Fix: add an explicit concession test to the substitution judgment.",
+    "h01 (right referent, low confidence): output_head's rule 'weights differ by < 0.3 or trace weights must agree' forced low confidence even when the substitution judgment clearly favoured one candidate. The upstream heads' weights were split because head_1 favoured the subject. Fix: the substitution judgment decides confidence, and the weight-gap rule applies only when substitution does not separate the candidates.",
+    "h02 (low instead of high): the rule that a possessor/modifier candidate is weak was overridden by the weight-gap rule, and head_3 gave equal scores to the head noun and the possessor. Fix: the weak-candidate rule takes precedence, and head_3 should score a possessor lower than the head noun when there is no semantic cue."
+  ],
+  "edits": [
+    {
+      "old": "or the top two weights differ by less than 0.3,",
+      "new": "or (only when substitution does not clearly separate the candidates) the top two weights differ by less than 0.3,"
+    },
+    {
+      "old": "plausible and the trace weights agree; if more than one candidate",
+      "new": "plausible by the substitution judgment (split trace weights alone must not lower confidence); if more than one candidate"
+    },
+    {
+      "old": "if this substitution judgment disagrees with the trace weights, the substitution judgment wins and the weights must not be cited as support;",
+      "new": "if this substitution judgment disagrees with the trace weights, the substitution judgment wins and the weights must not be cited as support; first state the main-clause event, then ask which candidate's state or motive would explain it (causal) or would run against the expectation it creates (concessive: a candidate whose state would be an ordinary explanation of the main-clause outcome fits a causal link, not a concession); do not reverse the direction of the link; a predicate that describes a property only an object or only a person can have selects that candidate;",
+      "note": "applies to the weak-candidate rule below, which takes precedence over the weight-gap rule"
+    },
+    {
+      "old": "do not invent a reason to favor one.",
+      "new": "do not invent a reason to favor one. But if one candidate is only a possessor/modifier inside a noun phrase and no semantic cue favors it, score it lower than the head noun. For a causal or concessive connective, first identify the main-clause event and score which candidate's state would explain it (causal) or contrast with the expected outcome (concessive)."
+    }
+  ],
+  "revision_note": "Made confidence follow the substitution judgment instead of the weight-gap rule, added a main-event-first causal/concessive test, and made head_3 score possessor/modifier candidates lower when no cue favors them. Targets the wrong-high result (u02a), the ambiguity on a concessive (h03), and the over-hedging cases (h01, h02). Expected to fix more unambiguous cases without making genuinely ambiguous ones overconfident."
+}

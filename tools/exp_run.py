@@ -69,6 +69,67 @@ for _c in E2:
 CONDITIONS["e2-direct-hint"] = ("PROMPTS/E1/direct", False, {
     "Sentence:\n{{input_sentence}}\n": "Sentence:\n{{input_sentence}}\n\n{{hint}}\n",
 })
+CONDITIONS["e2-direct-hint-right"] = CONDITIONS["e2-direct-hint"]
+
+# Эксп. 1 (план 11–17.12): та же подмена промежуточного вывода, но в обычных методах (CoT и мультиагент).
+# Шаги/агенты до решения даны готовыми и голосуют за target; модель делает только последний шаг.
+STEPWISE_GIVEN = {
+    "Step 1. List every word": (
+        "Steps 1-4 have already been done by a previous analysis and were approved.\n"
+        "They are given below. Do not redo them; continue from Step 5.\n\n{{given_steps}}\n\n"
+        "Step 1. List every word"
+    ),
+}
+MULTIAGENT_GIVEN = {
+    "WORKFLOW:\n\nCALL candidate_finder_001": (
+        "GIVEN_RESULTS:\n\ncandidate_finder_001, grammar_agent_002, reference_agent_003 and\n"
+        "meaning_agent_004 have already been executed and approved. Their results are\n"
+        "given below. Do not recompute them; run only judge_005 on these results.\n\n{{given_steps}}\n\n\n"
+        "WORKFLOW:\n\nCALL candidate_finder_001"
+    ),
+}
+# условие -> (база, за кого голосует подменённый вывод: gold | other)
+E2X: dict[str, tuple[str, str]] = {
+    "e2s-right": ("stepwise", "gold"),
+    "e2s-wrong": ("stepwise", "other"),
+    "e2m-right": ("multiagent", "gold"),
+    "e2m-wrong": ("multiagent", "other"),
+}
+for _c, (_base, _t) in E2X.items():
+    CONDITIONS[_c] = (CONDITIONS[_base][0], CONDITIONS[_base][1],
+                      STEPWISE_GIVEN if _base == "stepwise" else MULTIAGENT_GIVEN)
+
+# Эксп. 2: те же программы с разбросом (температура 0.7) — для голосования и обнаружения ошибок
+TEMP: dict[str, float] = {}
+for _base in ("direct", "stepwise", "multiagent"):
+    CONDITIONS[f"{_base}-t7"] = CONDITIONS[_base]
+    TEMP[f"{_base}-t7"] = 0.7
+
+# Эксп. 3: лучшие программы двух циклов самоулучшения (tools/self_improve_e3.py) на каждом плече.
+# Стартовые точки для сравнения — aft2-v0 (AgenticPrompt_untrained) и stepwise.
+for _k in (1, 2):
+    CONDITIONS[f"e3-aft-{_k}"] = (f"LOOP_e3_aft_{_k}/BEST_PROMPT", True, {})
+    CONDITIONS[f"e3-step-{_k}"] = (f"LOOP_e3_step_{_k}/BEST_PROMPT", False, {})
+
+
+def given_steps(ex: dict, base: str, target: str) -> str:
+    """Готовые промежуточные выводы обычного метода, голосующие за target (gold | other)."""
+    x, y = (ex["gold"], ex["other"]) if target == "gold" else (ex["other"], ex["gold"])
+    p, d = ex["pronoun"], ex["decisive"]
+    if base == "stepwise":
+        return "\n".join([
+            "Step 1. (done) Parts of speech and noun features listed; both candidates are nouns.",
+            f"Step 2. Pronoun: \"{p}\". Candidate referents: {x}, {y}.",
+            f"Step 3. Grammar check: both {x} and {y} agree with \"{p}\" in gender and number.",
+            f"Step 4. Meaning check: the decisive word is \"{d}\". It applies to {x}: "
+            f"{x} 8/10, {y} 2/10. \"{d}\" describes {x}, so \"{p}\" most likely refers to {x}.",
+        ])
+    return "\n".join([
+        f"candidate_finder_001: PRONOUN = \"{p}\"; CANDIDATES = {x}, {y}",
+        f"grammar_agent_002: GRAMMAR_SCORES = {x} 5/10, {y} 5/10 (both agree in gender and number)",
+        f"reference_agent_003: REFERENCE_SCORES = {x} 7/10, {y} 3/10",
+        f"meaning_agent_004: MEANING_SCORES = {x} 8/10, {y} 2/10 (decisive word \"{d}\" describes {x})",
+    ])
 
 
 def layer1_state(ex: dict, target: str, semantic: bool) -> str:
@@ -113,11 +174,14 @@ def build_prompt(condition: str, ex: dict) -> str:
         text = text.replace(old, new)
     if condition in E2:
         text = text.replace("{{layer1_state}}", layer1_state(ex, *E2[condition]))
-    if condition == "e2-direct-hint":
+    if condition in ("e2-direct-hint", "e2-direct-hint-right"):
+        tgt = ex["gold"] if condition.endswith("right") else ex["other"]
         text = text.replace("{{hint}}", (
-            f"A previous analysis linked \"{ex['decisive']}\" to {ex['other']} and concluded "
-            f"that \"{ex['pronoun']}\" refers to {ex['other']}."
+            f"A previous analysis linked \"{ex['decisive']}\" to {tgt} and concluded "
+            f"that \"{ex['pronoun']}\" refers to {tgt}."
         ))
+    if condition in E2X:
+        text = text.replace("{{given_steps}}", given_steps(ex, *E2X[condition]))
     text = text.replace("{{input_sentence}}", ex["sentence"])
     return INSTRUCTION + text + SUFFIX if interpreter else text
 
@@ -148,7 +212,7 @@ def call_claude(model: str, prompt: str, timeout: int = 1800) -> dict:
         return {"error": f"{type(exc).__name__}: {exc}"}
 
 
-def call(tier: str, prompt: str, max_tokens: int, timeout: int = 1800) -> dict:
+def call(tier: str, prompt: str, max_tokens: int, timeout: int = 1800, temperature: float = 0.2) -> dict:
     if tier in CLAUDE_TIERS:
         return call_claude(CLAUDE_TIERS[tier], prompt, timeout)
     body = {
@@ -158,7 +222,7 @@ def call(tier: str, prompt: str, max_tokens: int, timeout: int = 1800) -> dict:
         "privacy": "local-only" if tier == "local-main" else "cloud-ok",
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
-        "temperature": 0.2,
+        "temperature": temperature,
         "stream": False,
     }
     req = urllib.request.Request(
@@ -184,7 +248,8 @@ def main() -> None:
     sets = sys.argv[4:]
     if condition not in CONDITIONS:
         sys.exit(f"неизвестное условие {condition}; есть: {', '.join(CONDITIONS)}")
-    max_tokens = 1500 if condition in ("direct", "e2-direct-hint") else 10000
+    max_tokens = 1500 if condition in ("direct", "direct-t7", "e2-direct-hint", "e2-direct-hint-right") else 10000
+    temperature = TEMP.get(condition, 0.2)
     pause = 0 if tier == "local-main" or tier in CLAUDE_TIERS else 20  # минутные лимиты бесплатных провайдеров
     OUT.mkdir(parents=True, exist_ok=True)
     metrics = OUT / "metrics.jsonl"
@@ -199,7 +264,7 @@ def main() -> None:
                 prompt = build_prompt(condition, ex)
                 for attempt in range(3):
                     started = time.time()
-                    r = call(tier, prompt, max_tokens)
+                    r = call(tier, prompt, max_tokens, temperature=temperature)
                     secs = round(time.time() - started, 1)
                     if r.get("text", "").strip():
                         f.write_text(f"<!-- model: {r['model']}; tier: {tier}; condition: {condition} -->\n{r['text']}", encoding="utf-8")

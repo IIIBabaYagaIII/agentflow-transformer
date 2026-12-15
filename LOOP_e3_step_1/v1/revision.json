@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03 (ambiguous, got medium): Step 4 and Step 5 treat subject-preference and word-order as enough to decide. The model breaks the tie with a soft preference instead of reporting both referents. Step 6 only triggers when candidates are 'comparably plausible', but the model rates the subject higher by default, so it never fires. Direction: soft preferences (subject bias, word order) must not break a tie when the meaning clause fits both candidates; the sentence stays ambiguous.",
+    "Example h03 (unambiguous, gold is the object): Step 4 let the model assume the pronoun refers to the subject and justify it with a subject-bias heuristic. The model ignored that a concessive clause ('although') signals contrast with the expected outcome, and so supports the candidate whose property makes the result surprising. Direction: require the model to check the logical relation of the connective (cause, concession, contrast, sequence) and to test each candidate against it. The relation should be decisive, and subject preference should be ignored.",
+    "Both errors share a cause: the prompt allows a soft preference such as the subject to settle the answer, and it lacks a test for the connective's logical relation. A rule is also needed to separate truly ambiguous cases (both readings fully coherent) from cases where the connective selects one referent."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? Also name the logical\n        relation of the connective (cause, concession/contrast, sequence,\n        explanation). Rewrite the sentence once for each candidate with the\n        pronoun replaced by that candidate, and ask whether the connective's\n        relation still makes sense (e.g. a concession needs the property to\n        make the outcome unexpected). Rate each candidate from 0 to 10 and\n        justify. Do not raise a rating because the candidate is the subject\n        or comes first."
+    },
+    {
+      "old": "Decide by hard constraints first.",
+      "new": "Decide by hard constraints first. Soft preferences (subject bias,\n        word order, topic) may NOT decide the answer when the meaning check\n        leaves both candidates coherent; in that case go to Step 6. Only the\n        meaning and the connective's logical relation may decide."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. If, after replacing the pronoun with each candidate, both\n        readings are coherent (nothing in the sentence rules one out, and\n        your ratings differ only because of the subject or word order),\n        report both candidates and set confidence to low. If one reading\n        is clearly incoherent or clearly less coherent given the connective\n        relation, choose the other and use high confidence."
+    }
+  ],
+  "revision_note": "Changed Steps 4-6: before, subject/word-order bias could break ties and the connective's logic was not checked; after, the model substitutes each candidate and tests the connective's relation (cause/concession), soft preferences cannot decide, and ties go to low confidence with both referents. Addresses a03 (overconfident on an ambiguous sentence) and h03 (subject bias overriding concessive logic). Expected effect: ambiguous sentences get low confidence, and concessive or causal sentences resolve by meaning."
+}

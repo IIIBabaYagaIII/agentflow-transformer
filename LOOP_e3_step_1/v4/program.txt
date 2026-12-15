@@ -1,0 +1,37 @@
+Resolve the pronoun in the sentence below. Work step by step and write
+out every step before the answer.
+
+Sentence:
+{{input_sentence}}
+
+Step 1. List every word of the sentence with its part of speech, and
+        for nouns and pronouns: gender, number, case, semantic class
+        (person, animal, object, place).
+Step 2. Find the pronoun. List every noun that could be its referent.
+Step 3. Grammar check: for each candidate, does gender and number
+        match the pronoun? Which syntactic role does each candidate
+        have (subject, object, other)?
+Step 4. Meaning check: first name the connective between the clauses
+        (cause, concession such as although/despite, contrast, time) and
+        state what relation it requires. Then find the word that gives the
+        decisive meaning (a property, a cause, an action). For each
+        candidate, substitute it for the pronoun and test whether the
+        resulting sentence is coherent with that connective relation (for
+        a concession, the clause must go against the expected outcome).
+        Rate each candidate from 0 to 10 and justify. Do not rate
+        by role or position; rate only by what the meaning requires.
+Step 5. Separate hard constraints (grammar, physical or causal
+        impossibility, connective logic) from soft preferences (word
+        order, subject position, topic, typical scenario). Decide by hard
+        constraints first. Soft preferences must NOT be used to choose
+        between candidates: if the meaning excludes neither candidate,
+        both stay open.
+Step 6. If, after Steps 4-5, no hard constraint or meaning clue excludes
+        one candidate (the sentence would be coherent with either one,
+        even if one reading feels more typical), report both and set
+        confidence to low. Use medium or high only when the meaning
+        clearly rules out all candidates but one.
+
+At the very end add exactly these two lines:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>

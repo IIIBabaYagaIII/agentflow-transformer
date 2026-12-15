@@ -1,0 +1,19 @@
+{
+  "critique": [
+    "u02b and r01b (unambiguous, answered low): the output head treats 'both are grammatically possible' as equal plausibility. It never asks which candidate better explains the clause given the connective and real-world knowledge, so it hedges. The plausibility test needs to be a comparative judgement, and low confidence must be reserved for cases where it really cannot separate the candidates.",
+    "a02 and a03 (ambiguous, answered medium): the model picked a candidate using a weak or invented preference (proximity, 'most recent noun', 'the call is triggered by their return'). It then raised confidence because head_2 weights differed. These weights come from the model's own scoring and are not evidence. A rule is needed: if the predicate and connective do not favor either candidate (the clause is coherent with either), the result is low with both referents, whatever the weights.",
+    "h01 and h03 (wrong, answered medium/high): the model defaulted to the subject or the animate candidate. In h01 it discarded a non-person candidate. In h03 it ignored that a concessive connective reverses the expected causal direction. The procedure must list every agreeing candidate, including inanimate nouns. It must also interpret the connective (causal 'because' gives the reason for the outcome; concessive 'although' gives an obstacle that the outcome overcame or failed to overcome) before substituting.",
+    "Direction of change: edit output_head_010 only. Add connective-aware, comparative plausibility testing, include all agreeing candidates, forbid weights and proximity as tie-breakers, and make the low/medium/high boundaries depend on whether the clause is coherent under each candidate."
+  ],
+  "edits": [
+    {
+      "old": "choose the referent supported by this plausibility evidence;",
+      "new": "first state what the connective between the clauses requires (cause/reason: the pronoun's clause explains the outcome; concession: the pronoun's clause states a circumstance that would be expected to prevent or change the outcome, so check which candidate makes that contrast sensible; temporal: only ordering). Include every candidate that agrees in gender/number, including inanimate objects and instruments, not only persons or subjects. For each candidate ask: does the predicate fit it, and does the whole sentence then make a natural, typical scenario? Ask also whether the other candidate would make the sentence odd or less natural. choose the referent that the plausibility evidence favors; ignore subject/object role, proximity and head weights as tie-breakers;"
+    },
+    {
+      "old": "- medium: one candidate is favored but the other is possible;",
+      "new": "- medium: one candidate is favored by the predicate/connective/real-world knowledge, but the other is still a natural reading;\n      - never answer low just because the text is grammatically open: if one reading is clearly more natural, choose it with medium or high;\n      - never answer medium or high because of head weights, proximity or a vague 'most natural' remark when the clause is equally coherent for each candidate (for example a plain temporal link where either party could do the predicate): that case is low;"
+    }
+  ],
+  "revision_note": "Changed output_head_010 selection and confidence rules. Before, it used weak plausibility, role and weight preferences and hedged on unambiguous cases. After, it reads the connective (cause vs concession), includes all agreeing candidates (inanimate too), compares candidates, and sets low only when the clause is equally coherent for both. Addresses the over-hedged unambiguous cases (u02b, r01b), the over-confident ambiguous temporal cases (a02, a03) and the wrong picks (h01, h03)."
+}

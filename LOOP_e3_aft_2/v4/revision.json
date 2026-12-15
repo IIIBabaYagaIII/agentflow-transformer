@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "h03 (wrong, high): the concession rule was applied backwards. The executor treated 'sick' as explaining the failure, which is a causal reading, and chose the sick subject. A concession clause states a circumstance that would lead one to expect the opposite of the stated outcome. The wording 'prevent or change the outcome' is ambiguous and invites the causal misreading. The fix is to make the executor first write the expected-but-unrealised outcome and then test which candidate's condition produces that expectation.",
+    "h01 (low, gold = the object): the executor counted a strained or figurative sense of the predicate for one candidate (a person being 'out of sorts') as equally plausible as the literal, typical sense for the other candidate (an instrument being out of tune). The plausibility test gives no guidance on predicate senses, so it ends in a false tie. The fix is to require checking which sense is literal and typical for each candidate and to treat strained senses as weaker evidence, which supports a medium or high answer.",
+    "h02 (low, gold = the head noun): the blanket instruction to ignore subject/object role and proximity also removes legitimate discourse-continuity evidence. When the pronoun's predicate continues the action of the previous clause's actor (arrived, then brought something), that is plausibility evidence, not a default preference. The head noun of a noun phrase is also more likely to be the actor than its possessor or modifier. The fix is to allow continuity of action and head-versus-modifier status as evidence, while keeping the ban on using role or proximity as bare tie-breakers."
+  ],
+  "edits": [
+    {
+      "old": "concession: the pronoun's clause states a circumstance that would be expected to prevent or change the outcome, so check which candidate makes that contrast sensible;",
+      "new": "concession: the pronoun's clause states a circumstance that would lead one to expect the OPPOSITE of the stated outcome (a circumstance that merely explains the outcome is a cause, not a concession); first write down the expected-but-unrealised outcome, then check which candidate's condition would produce that expectation, and choose that candidate;"
+    },
+    {
+      "old": "Ask also whether the other candidate would make the sentence odd or less natural.",
+      "new": "Ask also whether the other candidate would make the sentence odd or less natural. If the predicate has several senses, determine which sense is literal and typical for each candidate; a figurative, strained or assumption-requiring sense makes that candidate clearly less plausible than a candidate with the literal sense, which supports a medium or high answer rather than a tie."
+    },
+    {
+      "old": "ignore subject/object role, proximity and head weights as tie-breakers;",
+      "new": "do not use subject/object role, proximity or head weights as bare tie-breakers, but DO count discourse evidence: whether the pronoun's predicate naturally continues the action or event chain of one candidate in the previous clause, and whether a candidate is the head entity of its noun phrase rather than a modifier/possessor inside it;"
+    }
+  ],
+  "revision_note": "Changed three output_head_010 rules. (1) The concession rule now requires stating the expected opposite outcome first, which addresses h03's inverted reasoning and should turn the high-confidence error into the right referent. (2) The plausibility test now checks which predicate sense is literal and typical for each candidate, which addresses h01's false tie and should give a medium or high answer. (3) The role/proximity ban is narrowed so that event continuity and head-versus-modifier status count as evidence, which addresses h02 and should give a medium answer. Genuinely ambiguous cases keep the low rule."
+}

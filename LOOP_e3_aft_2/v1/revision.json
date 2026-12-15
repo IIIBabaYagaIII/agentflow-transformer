@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example u02a (unambiguous, wrong): the output_head picks a referent without any step that uses world knowledge or causal/semantic reasoning about the clause. The heads only score gender/number agreement and syntactic proximity, so both candidates tie. The final choice was then made by an ad-hoc guess in the notes (the recipient is assumed to be the one with the excess) instead of by the trace, and was given medium confidence. Direction: require a plausibility check of each candidate against the predicate of the pronoun's clause, including the causal link to the main clause, and make the final choice follow the trace.",
+    "Example a03 (ambiguous, overconfident): both candidates received equal weights (0.45/0.45, 0.50/0.50), yet output_head reported 'medium' and picked one as primary. Nothing in the procedure ties confidence to the trace weights. Direction: if the top two candidates are within a small margin after both layers and no head gives decisive semantic evidence, confidence must be low and both referents reported; do not break ties by a default guess like subject or object preference.",
+    "Root cause common to both: output_head_010 has no decision rule. It needs an explicit rule that maps the candidate weight gap and the presence of decisive semantic evidence to confidence, and forbids a medium or high answer when the evidence is a tie."
+  ],
+  "edits": [
+    {
+      "old": "For every pronoun token p:\n    choose its referent from CARD(p);\n    report confidence: high | medium | low;\n    report the evidence chain.",
+      "new": "For every pronoun token p:\n    list candidate referents (agreeing in gender/number) with their\n    total transmitted weight on CARD(p);\n    for each candidate, test whether substituting it for p makes the\n    clause plausible given the predicate and the causal/temporal link\n    to the rest of the sentence; record the result as evidence;\n    choose the referent supported by this plausibility evidence;\n    confidence rules:\n      - high: one candidate is clearly more plausible by the evidence\n        and the other is implausible;\n      - medium: one candidate is favored but the other is possible;\n      - low: both candidates remain equally plausible, or weights tie\n        (gap < 0.15) and the plausibility test does not separate\n        them. Then report BOTH referents and do not pick a primary\n        by a default preference (subject, object, proximity, role).\n    Weights from agreement or syntax alone are never decisive.\n    report the evidence chain."
+    },
+    {
+      "old": "head_2 (Coreference/Anaphora)",
+      "new": "head_2 (Coreference/Anaphora)"
+    },
+    {
+      "old": "AGENT head_2:\n\nROLE:\nAttention head.",
+      "new": "AGENT head_2:\n\nROLE:\nAttention head. Specialize in coreference: for every pronoun, score each\ncandidate antecedent by how plausible the clause becomes when the\ncandidate fills the pronoun's role (predicate meaning, cause/reason,\nreal-world knowledge), not by gender/number agreement alone. Give\nequal scores only when the candidates are truly equally plausible."
+    }
+  ],
+  "revision_note": "Added explicit decision rule to output_head_010 (plausibility test per candidate; confidence high/medium/low tied to evidence gap; ties -> low with both referents) and made head_2 score antecedents by semantic plausibility instead of agreement only. Addresses wrong picks on unambiguous causal sentences and overconfident picks on ambiguous ones. Expected: correct referent on reason-clause cases and low confidence with both referents on true ties."
+}

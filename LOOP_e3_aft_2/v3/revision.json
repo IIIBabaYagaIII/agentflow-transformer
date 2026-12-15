@@ -1,0 +1,18 @@
+{
+  "critique": [
+    "h03 (wrong referent, high confidence): the concession instruction only says to 'check which candidate makes the contrast sensible'. The executor read 'although' as a cause or explanation, so it picked the candidate whose state explains the failure. A concession needs a circumstance that would normally produce the OPPOSITE outcome. The instruction must require testing each candidate against that expectation and rule out candidates whose state merely explains the outcome.",
+    "h01 (low instead of medium/high): the executor treated a strained or rare sense of the predicate as equally plausible to its typical sense, so it called the sentence ambiguous. The prompt needs a word-sense typicality check. If the predicate has a typical sense for one candidate and only a stretched sense for the other, the typical sense wins and the answer is medium or high.",
+    "h02 (low instead of medium/high): the executor gave equal plausibility to a candidate that is only a modifier inside a noun phrase (possessor or relative clause) and to the head of the main subject. Because the rules ban any syntactic tie-breaker, it defaulted to low. A narrow rule is needed: a pronoun in a following clause that continues the same sequence of events normally refers to the head of the noun phrase, not to a modifier embedded in it. This should give a medium-confidence preference, not a tie."
+  ],
+  "edits": [
+    {
+      "old": "so check which candidate makes that contrast sensible;",
+      "new": "so test each candidate by asking: would this candidate's state NORMALLY lead to the OPPOSITE of the stated outcome (e.g. a handicap of the party being acted upon normally makes the action easier, so a failure despite it is a sensible contrast; a handicap of the actor normally explains failure, so it fits a cause connective, not a concession)? A state that merely explains the outcome does not fit a concession; prefer the candidate for whom the contrast is genuine;"
+    },
+    {
+      "old": "choose the referent that the plausibility evidence favors; ignore subject/object role, proximity and head weights as tie-breakers;",
+      "new": "choose the referent that the plausibility evidence favors; ignore subject/object role, proximity and head weights as tie-breakers. Also check word-sense typicality: if the predicate has a typical, literal sense for one candidate and only a strained, rare or metaphorical sense for the other, do not count the strained reading as equally plausible; choose the typical one with medium or high confidence. Also check noun-phrase structure: a candidate that is only a modifier inside another noun phrase (possessor, attribute, relative clause) is a weaker antecedent for a later clause that continues the same event sequence than the head of that phrase; if the predicate fits both, favor the head with medium confidence rather than declaring a tie;"
+    }
+  ],
+  "revision_note": "output_head_010: (1) concession test changed from vague 'contrast sensible' to an explicit opposite-outcome expectation test (fixes h03 wrong-high); (2) added word-sense typicality check (fixes h01 false-low); (3) added noun-phrase head vs embedded modifier preference giving medium confidence (fixes h02 false-low). Expected: concession sentences resolve correctly, and sentences with a clear typical reading are no longer reported as low."
+}

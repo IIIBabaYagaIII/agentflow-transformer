@@ -4,3 +4,9 @@ NOTES/
 tools/night_chain.sh
 LOOP/
 __pycache__/
+
+# пробные прогоны
+LOOP_e3_smoke/
+RUNS/E_smoke*/
+EXAMPLES/_smoke.json
+*.out

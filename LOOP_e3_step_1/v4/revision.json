@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03 (ambiguous, got medium): Step 4 and Step 5 let soft preferences (subject bias, 'usual' structure) break ties, and Step 6 only triggers low confidence when plausibility is 'comparable'. The model gave 9 vs 6 using a stylistic prior, though nothing in the sentence's meaning actually favors either referent. Direction: soft preferences such as subject bias or word order must not be used to separate candidates; if the decisive meaning word fits both equally well, confidence must be low and both referents reported.",
+    "Example h03 (unambiguous, answer wrong): The model assumed that an explanatory clause about a cause must apply to the subject, and ignored that the concessive connective ('although') signals a contrast between the clause and the main outcome. Under a concessive, the property in the subordinate clause would be expected to lead to the opposite outcome. A property that would make the main event less likely, if it applied to the subject, is unexpected. A property that makes the event more likely, if it applied to the other party, is a contrast. Direction: Step 4 must explicitly analyze the connective type (cause, concession, contrast, temporal) and test, for each candidate, whether the clause is coherent with that connective, before rating.",
+    "Both errors stem from Step 5 and Step 6 not forcing a systematic check of how the connective relates the clauses, and from using soft preferences as tie-breakers. The model also invents justification such as 'standard linguistic interpretation' for the subject preference."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: first name the connective between the clauses\n        (cause, concession such as although/despite, contrast, time) and\n        state what relation it requires. Then find the word that gives the\n        decisive meaning (a property, a cause, an action). For each\n        candidate, substitute it for the pronoun and test whether the\n        resulting sentence is coherent with that connective relation (for\n        a concession, the clause must go against the expected outcome).\n        Rate each candidate from 0 to 10 and justify. Do not rate\n        by role or position; rate only by what the meaning requires."
+    },
+    {
+      "old": "Step 5. Separate hard constraints (grammar, physical or causal\n        impossibility) from soft preferences (word order, topic).\n        Decide by hard constraints first.",
+      "new": "Step 5. Separate hard constraints (grammar, physical or causal\n        impossibility, connective logic) from soft preferences (word\n        order, subject position, topic, typical scenario). Decide by hard\n        constraints first. Soft preferences must NOT be used to choose\n        between candidates: if the meaning excludes neither candidate,\n        both stay open."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. If, after Steps 4-5, no hard constraint or meaning clue excludes\n        one candidate (the sentence would be coherent with either one,\n        even if one reading feels more typical), report both and set\n        confidence to low. Use medium or high only when the meaning\n        clearly rules out all candidates but one."
+    }
+  ],
+  "revision_note": "Step 4 now requires identifying the connective and testing coherence of each substitution; Step 5 forbids soft preferences (subject bias, typical scenario) as tie-breakers; Step 6 sets low confidence whenever meaning does not exclude a candidate, and reserves medium/high for clear exclusion. Addresses a03 (overconfident on ambiguous sentence) and h03 (concession logic ignored). Expected: ambiguous sentences get low confidence with both referents, and concessive clauses are resolved by contrast logic."
+}

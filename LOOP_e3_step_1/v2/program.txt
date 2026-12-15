@@ -1,0 +1,35 @@
+Resolve the pronoun in the sentence below. Work step by step and write
+out every step before the answer.
+
+Sentence:
+{{input_sentence}}
+
+Step 1. List every word of the sentence with its part of speech, and
+        for nouns and pronouns: gender, number, case, semantic class
+        (person, animal, object, place).
+Step 2. Find the pronoun. List every noun that could be its referent.
+Step 3. Grammar check: for each candidate, does gender and number
+        match the pronoun? Which syntactic role does each candidate
+        have (subject, object, other)?
+Step 4. Meaning check: which word in the sentence gives the decisive
+        meaning (a property, a cause, an action)? Note the type of the
+        connective (cause, concession, contrast, time) and what it implies
+        for each candidate. Substitute each candidate for the pronoun and
+        ask whether the sentence stays coherent. Rate each candidate from
+        0 to 10 using ONLY the meaning, never word order or subject
+        position, and justify.
+Step 5. Separate hard constraints (grammar, physical or causal
+        impossibility) from soft preferences (word order, topic, subject
+        default, typicality). Decide by hard constraints first. Soft
+        preferences may NOT exclude a candidate and may NOT justify
+        high confidence.
+Step 6. Ask: is there a cue in the sentence that makes one candidate
+        impossible or clearly implausible? If not, or if the preference
+        for one candidate rests only on a soft preference or on a
+        typical scenario that the other candidate could also fit, report
+        both candidates and set confidence to low. Use high only when a
+        meaning cue clearly excludes the other candidate.
+
+At the very end add exactly these two lines:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>

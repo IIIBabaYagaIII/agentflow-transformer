@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03 (ambiguous, got medium): Step 4 lets the model treat a subject-bias/word-order preference as a tie-breaker, and Step 5 explicitly lists word order as a soft preference. In Step 6 it admits no semantic marker rules out the other candidate, yet still answers medium. The prompt never says that a missing decisive cue (the action or property fits both candidates equally) means low confidence. Direction: require that when the meaning word fits both candidates, soft preferences cannot raise confidence above low.",
+    "Example h03 (unambiguous, got Igor/high, gold Viktor): The model assumed that a concessive connective is compatible with the subject's illness, and invented a 'subject-of-main-clause' preference. It never tested the logical function of the connective. A concessive clause ('although') states a fact that would make the main outcome less expected. Illness of the subject explains failure and fits a causal connective, not a concessive one. Direction: add a step that substitutes each candidate into the clause and checks whether the connective (cause, concession, contrast, time) is logically coherent. Also, soft preferences must never override such a check.",
+    "Step 5 currently invites subject bias as a decider. The prompt should say that subject preference is the weakest cue and may only break ties when the meaning check clearly favors one candidate, never to produce confidence above low when the meaning check is symmetric."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? Also identify the\n        connective between the clauses (cause, concession, contrast,\n        time) and state what logical relation it requires. For each\n        candidate, substitute it for the pronoun and test: does the\n        clause then stand in that relation to the main clause (e.g. a\n        concessive connective needs a fact that would make the main\n        outcome less expected; a causal one needs a fact that explains\n        it)? Rate each candidate from 0 to 10 and justify. Do not\n        assume the subject is the referent; test both candidates with\n        the same standard."
+    },
+    {
+      "old": "Decide by hard constraints first.",
+      "new": "Decide by hard constraints first, then by the connective/meaning\n        test of Step 4. Word order and subject preference are the\n        weakest cues: use them only to break a tie, never to override\n        the meaning test, and never as the reason for medium or high\n        confidence."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. Check symmetry: if the meaning test would be satisfied equally\n        well by either candidate (the property, cause or action is\n        plausible for both, and only word order or subject preference\n        separates them), the sentence is ambiguous: report both\n        candidates and set confidence to low. Use high only when one\n        candidate clearly passes the meaning test and the other clearly\n        fails it."
+    }
+  ],
+  "revision_note": "Changed Step 4 (add connective-logic test applied equally to both candidates), Step 5 (soft cues demoted to tie-break only), Step 6 (symmetry check: if only subject bias separates candidates -> low with both referents; high only when one clearly fails). Addresses a03 (ambiguous answered medium) and h03 (concessive connective misread, subject bias overriding meaning). Expected: fewer overconfident answers on symmetric sentences and better resolution of concessive/contrast cases."
+}

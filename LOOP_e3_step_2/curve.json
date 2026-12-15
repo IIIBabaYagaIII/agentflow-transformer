@@ -1,0 +1,25 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 0.9166666666666666,
+    "val": 0.9166666666666666,
+    "candidate": 1,
+    "candidate_val": 0.9166666666666666,
+    "decision": "accept",
+    "edits_applied": 2,
+    "edits_rejected": 0,
+    "touched": [
+      "Step 5.",
+      "Step 5."
+    ],
+    "chars_changed": 628
+  },
+  {
+    "iteration": 1,
+    "version": 1,
+    "train": 1.0,
+    "val": 0.9166666666666666,
+    "decision": "stop: no train errors"
+  }
+]

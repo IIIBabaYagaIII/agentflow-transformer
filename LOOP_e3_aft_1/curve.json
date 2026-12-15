@@ -1,0 +1,91 @@
+[
+  {
+    "iteration": 0,
+    "version": 0,
+    "train": 0.8333333333333334,
+    "val": 0.75,
+    "candidate": 2,
+    "candidate_val": 0.75,
+    "decision": "accept",
+    "edits_applied": 2,
+    "edits_rejected": 0,
+    "touched": [
+      "AGENT output_head_010",
+      "AGENT head_3"
+    ],
+    "chars_changed": 907
+  },
+  {
+    "iteration": 1,
+    "version": 2,
+    "train": 0.75,
+    "val": 0.75,
+    "candidate": 3,
+    "candidate_val": 0.9166666666666666,
+    "decision": "accept",
+    "edits_applied": 2,
+    "edits_rejected": 0,
+    "touched": [
+      "AGENT output_head_010",
+      "AGENT head_3"
+    ],
+    "chars_changed": 1052
+  },
+  {
+    "iteration": 2,
+    "version": 3,
+    "train": 0.6666666666666666,
+    "val": 0.9166666666666666,
+    "candidate": 4,
+    "candidate_val": 1.0,
+    "decision": "accept",
+    "edits_applied": 4,
+    "edits_rejected": 0,
+    "touched": [
+      "AGENT output_head_010",
+      "AGENT output_head_010",
+      "AGENT output_head_010",
+      "AGENT head_3"
+    ],
+    "chars_changed": 879
+  },
+  {
+    "iteration": 3,
+    "version": 4,
+    "train": 0.8333333333333334,
+    "val": 1.0,
+    "candidate": 5,
+    "candidate_val": 1.0,
+    "decision": "accept",
+    "edits_applied": 2,
+    "edits_rejected": 0,
+    "touched": [
+      "AGENT output_head_010",
+      "AGENT output_head_010"
+    ],
+    "chars_changed": 665
+  },
+  {
+    "iteration": 4,
+    "version": 5,
+    "train": 0.8333333333333334,
+    "val": 1.0,
+    "candidate": 6,
+    "candidate_val": 1.0,
+    "decision": "accept",
+    "edits_applied": 2,
+    "edits_rejected": 0,
+    "touched": [
+      "AGENT output_head_010",
+      "AGENT output_head_010"
+    ],
+    "chars_changed": 719
+  },
+  {
+    "iteration": 5,
+    "version": 6,
+    "train": 1.0,
+    "val": 1.0,
+    "decision": "stop: no train errors"
+  }
+]

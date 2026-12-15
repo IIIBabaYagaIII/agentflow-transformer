@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03: the executor saw that both candidates were grammatically fine and that no word in the sentence decides the matter, but it still chose the subject and gave medium confidence. Step 4 asks for 0-10 ratings, and the model inflated the subject's score with a pragmatic guess (a typical-scenario assumption). Step 5 treats subject bias as a soft preference that can break the tie. Step 6 only triggers on 'comparably plausible', which the model avoided by rating the subject higher on weak grounds. Direction: when the decisive clause is compatible with both candidates and no causal/semantic link favors one, soft preferences must not break the tie; the result should be low confidence with both candidates reported.",
+    "Example h03: the executor misread the concessive connective. A concessive clause ('although X') presents a property that works against the main outcome. A property (such as being weak or sick) of the subject that explains a failure would be introduced by a causal connective, not a concessive one. Here the concessive reading makes the property apply to the opponent, since it would make the outcome more surprising. The model applied causal logic to a concessive connective and then used subject preference to confirm it, ending with high confidence. Direction: Step 4 must require identifying the connective type (cause vs. concession vs. time) and checking which candidate makes the connective's logical relation coherent, with the relation tested explicitly for each candidate.",
+    "Common cause: Step 5 lets word-order/subject preference decide, and Step 6 lacks a strict criterion. Confidence is inflated when the choice rests on soft preferences only. Direction: soft preferences may never raise confidence above medium, and a choice resting only on them without a semantic decider should be low with both referents."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? Identify the type of\n        connective (cause, concession/contrast, time, purpose) and state\n        what logical relation it requires between the two clauses.\n        Substitute each candidate for the pronoun and test whether that\n        relation is coherent: a concessive connective introduces\n        something that works AGAINST the main outcome; a causal one\n        introduces something that explains it. Rate each candidate from\n        0 to 10 and justify using only what the sentence states, not\n        typical real-world scenarios you imagine."
+    },
+    {
+      "old": "Decide by hard constraints first.",
+      "new": "Decide by hard constraints first. Soft preferences (subject bias,\n        word order, typical scenarios) may only break a tie in wording\n        style; they must never be the sole reason for a choice. If no\n        word in the sentence makes one candidate clearly more coherent\n        than the other, treat them as equally plausible."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. If two candidates remain comparably plausible, or if the\n        choice rests only on soft preferences, report both and set\n        confidence to low. Use high only when one candidate is\n        clearly excluded by grammar or by the logical relation of the\n        connective; otherwise use medium at most."
+    }
+  ],
+  "revision_note": "Step 4 now requires classifying the connective (cause/concession/time) and testing the logical relation for each candidate, with no imagined scenarios; Step 5 forbids soft preferences from being the sole decider; Step 6 sets low when only soft preferences decide and reserves high for clear exclusion. Addresses a03 (overconfident subject choice for a truly ambiguous sentence) and h03 (concessive connective misread as causal). Expected effect: ambiguous sentences get low confidence with both referents, and concessive constructions resolve to the candidate that makes the contrast coherent."
+}

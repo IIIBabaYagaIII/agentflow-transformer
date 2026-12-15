@@ -1,0 +1,17 @@
+{
+  "critique": [
+    "u02a (causal 'because', wrong answer with high confidence): head_3 and output_head_010 reversed the direction of the causal link. The model argued that the candidate with the surplus state is the one who receives, so the state became a 'reason' for the event via the wrong participant. The output_head causal check says to ask whose state explains the main event, but it never says to test the state against the participant's ROLE in that event (the one who performs or initiates versus the one who is affected). Direction of change: add an explicit role-based motive test for causal connectives.",
+    "h02 (additive 'and', answered 'low' with both candidates, gold is the head noun): output_head_010 contains two conflicting rules. One says a possessor/modifier candidate is weak, so the head noun of the subject phrase is the single clear candidate with possibly high confidence. The other says that with 'and' and no cue, report low with both candidates. The model applied the low-confidence rule and treated the genitive modifier as a full candidate. Direction of change: make the weak-candidate rule take precedence over the low-confidence rule, and make high confidence the required outcome in that case."
+  ],
+  "edits": [
+    {
+      "old": "do not reverse the direction of the link;",
+      "new": "do not reverse the direction of the link; for a causal connective, test each candidate by its ROLE in the main-clause event: write 'the event happened because <candidate> <stated state>' and check that this state is a normal motive or enabling condition for the participant in THAT role (the one who initiates or performs versus the one who is affected or receives); a state that would make the event unnecessary or pointless for that role does not explain it, so reject that candidate;"
+    },
+    {
+      "old": "the head noun of the main-clause subject phrase is the single clearly plausible candidate (confidence may be high);",
+      "new": "the head noun of the main-clause subject phrase is the single clearly plausible candidate and confidence must be high; this precedence holds even with an additive or temporal connective ('and', 'after', 'when'), and the both-plausible low-confidence rule below applies only when both candidates are full candidates, not when one is merely a possessor/modifier or sits in a relative clause;"
+    }
+  ],
+  "revision_note": "Added a role-based motive test for causal connectives (fixes the reversed causal direction in u02a; the lender/initiator role versus the receiver role is tested generically). Made the weak-candidate (possessor/modifier) rule override the low-confidence 'no cue' rule and require high confidence (fixes h02). Expected effect: the causal case picks the participant whose state motivates the event, and head-noun-versus-modifier cases resolve to the head with high confidence, while truly symmetric cases still report low."
+}

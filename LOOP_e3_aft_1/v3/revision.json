@@ -1,0 +1,18 @@
+{
+  "critique": [
+    "u02a (wrong, high): the output reasoned that the lender having a surplus is the natural cause, then overrode this with the head_3 weights ('the model's internal logic decided'). output_head_010 lets trace weights override its own substitution judgment, and head_3 weights were poorly calibrated. Direction: the substitution judgment must win over the weights, and the weights must not be treated as evidence against it.",
+    "a03 (ambiguous but high): with a purely temporal connective, both candidates are coherent. head_3 invented a causal story for one candidate and the output copied the inflated weights. Direction: if the clause stays coherent with either candidate and the connective gives no discriminating cue, force low confidence and list both. Heads must not invent causal links that the sentence does not state.",
+    "h02 (right referent, low): a candidate embedded as a possessor or modifier inside another noun phrase, or in a relative clause, was treated as an equal rival to the head noun of the subject phrase. Direction: such embedded candidates are weak, so when no semantic cue favors them the head-noun subject is clearly preferred and confidence may be high."
+  ],
+  "edits": [
+    {
+      "old": "choose the most plausible referent from CARD(p);",
+      "new": "choose the most plausible referent from CARD(p); if this substitution judgment disagrees with the trace weights, the substitution judgment wins and the weights must not be cited as support; never invent a causal story that the sentence does not state; a candidate that is only a possessor/modifier inside another noun phrase, or sits in a relative clause, counts as a weak candidate: when no semantic cue favors it, the head noun of the main-clause subject phrase is the single clearly plausible candidate (confidence may be high); if the clause stays coherent with either candidate and the connective (e.g. temporal 'after', 'when', 'and') gives no cue that separates them, treat both as plausible and report low confidence with both candidates;"
+    },
+    {
+      "old": "Do not give a candidate a high score merely because it is the\n    subject of an earlier clause.",
+      "new": "Do not give a candidate a high score merely because it is the\n    subject of an earlier clause, nor merely because it is the nearest\n    or the object of an earlier clause. Score from real-world\n    plausibility of the whole clause with j substituted (for a\n    cause-giving connective, ask who would plausibly have that state\n    or reason). If both candidates are equally plausible, give them\n    equal scores; do not invent a reason to favor one."
+    }
+  ],
+  "revision_note": "Changed output_head_010 and head_3 rules: the substitution judgment now overrides trace weights, equally plausible candidates must be reported as low confidence with both listed, and embedded modifier/relative-clause candidates are demoted relative to the head noun of the subject phrase. Addresses the wrong-high answer in u02a, the overconfident answer in a03 and the under-confident correct answer in h02. Expected effect: better calibration on ambiguous and unambiguous items."
+}

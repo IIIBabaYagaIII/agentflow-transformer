@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03 (ambiguous, got medium): Step 4 and Step 5 let soft preferences (subject bias, 'most natural' temporal reading) break the tie. The executor rated 9 vs 6 although nothing in the sentence rules out the object. Step 6 only triggers for 'comparably plausible', which the executor never judged to be satisfied. Direction: the meaning check must be about what the sentence actually entails, soft preferences must not justify a gap in ratings, and when no word in the sentence makes one candidate impossible or clearly less plausible, report both with low confidence.",
+    "Example h03 (unambiguous, gold = object, got subject with high): the executor assumed the pronoun refers to the subject and reasoned that 'although' signals a reason for the subject's failure. It misread the concessive connective. A concessive clause ('although X') states a fact that would make the main outcome less expected. Illness of the loser would not be a concession; illness of the winner/opponent would be unexpected for the result. The prompt does not tell the executor to test the connective's logic (cause vs. concession), nor to test each candidate by substituting it into the clause and checking whether the connective still makes sense. Direction: add an explicit substitution test and a connective-logic check, and discourage subject bias as a decider.",
+    "Common cause: the executor treats subject preference as evidence. Direction: demote subject/word-order preference to a tie-breaker that cannot raise confidence above medium or override a connective-logic result."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? Also identify the\n        connective (because, although, after, but, etc.) and state its\n        logic: does it introduce a cause/reason, or a concession/contrast\n        (a fact that makes the main outcome less expected)? Then\n        substitute each candidate for the pronoun and check whether the\n        whole sentence is coherent with that connective logic. Rate each\n        candidate from 0 to 10 and justify. Rate only on what the\n        sentence says or logically requires, not on what is merely\n        typical or stylistically common. If a candidate is fully\n        coherent, rate it high even if the other is also coherent."
+    },
+    {
+      "old": "Decide by hard constraints first.",
+      "new": "Decide by hard constraints first. Subject position or word order is\n        only a weak tie-breaker: it must never override the connective\n        logic from Step 4, and it never justifies high confidence."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. If no word in the sentence makes one candidate impossible or\n        clearly less coherent (i.e. both substitutions give a sensible\n        sentence and the preference for one rests only on typicality,\n        word order, or world knowledge about usual behavior), the\n        sentence is ambiguous: report both candidates and set confidence\n        to low. Use high only when the other candidate is clearly\n        incoherent."
+    }
+  ],
+  "revision_note": "Step 4 now requires analysing connective logic (cause vs concession) and substitution testing, with ratings based on entailment rather than typicality; Step 5 demotes subject/word-order preference to a weak tie-breaker; Step 6 changed from 'comparably plausible' to an explicit ambiguity criterion (both substitutions coherent -> low, both referents). Addresses a03 (ambiguous answered with medium) and h03 (concessive connective misread, subject bias). Expected effect: better low-confidence calls on truly ambiguous sentences and correct handling of concessive clauses."
+}

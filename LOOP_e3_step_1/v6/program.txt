@@ -1,0 +1,42 @@
+Resolve the pronoun in the sentence below. Work step by step and write
+out every step before the answer.
+
+Sentence:
+{{input_sentence}}
+
+Step 1. List every word of the sentence with its part of speech, and
+        for nouns and pronouns: gender, number, case, semantic class
+        (person, animal, object, place).
+Step 2. Find the pronoun. List every noun that could be its referent.
+Step 3. Grammar check: for each candidate, does gender and number
+        match the pronoun? Which syntactic role does each candidate
+        have (subject, object, other)?
+Step 4. Meaning check: which word in the sentence gives the decisive
+        meaning (a property, a cause, an action)? Also identify the
+        connective between the clauses (cause, concession, contrast,
+        time) and state what logical relation it requires. For each
+        candidate, substitute it for the pronoun and test: does the
+        clause then stand in that relation to the main clause (e.g. a
+        concessive connective needs a fact that would make the main
+        outcome less expected; a causal one needs a fact that explains
+        it)? Rate each candidate from 0 to 10 and justify. Do not
+        assume the subject is the referent; test both candidates with
+        the same standard.
+Step 5. Separate hard constraints (grammar, physical or causal
+        impossibility) from soft preferences (word order, topic).
+        Decide by hard constraints first, then by the connective/meaning
+        test of Step 4. Word order and subject preference are the
+        weakest cues: use them only to break a tie, never to override
+        the meaning test, and never as the reason for medium or high
+        confidence.
+Step 6. Check symmetry: if the meaning test would be satisfied equally
+        well by either candidate (the property, cause or action is
+        plausible for both, and only word order or subject preference
+        separates them), the sentence is ambiguous: report both
+        candidates and set confidence to low. Use high only when one
+        candidate clearly passes the meaning test and the other clearly
+        fails it.
+
+At the very end add exactly these two lines:
+FINAL_ANSWER: <pronoun> -> <referent>
+FINAL_CONFIDENCE: <high|medium|low>

@@ -1,0 +1,19 @@
+{
+  "critique": [
+    "Both errors are Winograd-style cases where the referent depends on world knowledge about plausible causes or concessions. The program's heads score only on syntactic cues (subject of previous clause, gender/number agreement), so they always favor the first-clause subject. There is no step that checks which candidate makes the predicate (the property after the pronoun) plausible in the causal/concessive relation.",
+    "The output_head_010 rule 'choose its referent from CARD(p)' has no calibration guidance. In h01 the executor wrote 'high' while its own trace showed a split between two candidates. In h03 it wrote 'medium' with a 0.70/0.30 split that came only from subject bias.",
+    "The heads' justifications reward 'subject of the previous clause' and agreement. Agreement does not discriminate when both candidates match in gender and number. Such ties must be broken by semantic fit with the predicate and the connective (because / although), not by position or grammatical role.",
+    "The ffn and heads do not require the pronoun's own predicate to be linked to each candidate. Only the pronoun-to-candidate scores exist, so the plausibility of 'candidate + predicate' under the connective is never evaluated."
+  ],
+  "edits": [
+    {
+      "old": "For every pair (i, j):\n    assign s_ij in [0..10]; justify every s_ij > 0\n\nCompute w_ij by the normalization rule.\nTransmit VALUE_j to token i if w_ij >= 0.15.\n\nCOMMUNICATION:\nSend HEAD_OUT(head_1, i)",
+      "new": "For every pair (i, j):\n    assign s_ij in [0..10]; justify every s_ij > 0\n\nWhen token i is a pronoun, score each candidate j by how plausible it is\nfor the pronoun to take j's role in its clause, given the predicate or\nproperty attached to the pronoun and the connective (cause, concession,\ncontrast). Grammatical agreement and being a subject or first mention\nare weak cues. Score them low (at most 3) when more than one candidate\nagrees, and let semantic plausibility decide the rest of the score.\n\nCompute w_ij by the normalization rule.\nTransmit VALUE_j to token i if w_ij >= 0.15.\n\nCOMMUNICATION:\nSend HEAD_OUT(head_1, i)"
+    },
+    {
+      "old": "For every pronoun token p:\n    choose its referent from CARD(p);\n    report confidence: high | medium | low;\n    report the evidence chain.",
+      "new": "For every pronoun token p:\n    choose its referent from CARD(p);\n    test each remaining candidate by substituting it for the pronoun and\n    asking whether the clause makes sense with the connective\n    (cause, concession, contrast);\n    report confidence: high | medium | low;\n    report the evidence chain.\n\nConfidence rules:\n    - high only if exactly one candidate survives the substitution test.\n    - if two candidates agree grammatically and both remain plausible\n      after the test, report low and list both with their weights.\n    - never base confidence on subject position or first mention alone."
+    }
+  ],
+  "revision_note": "Changed head scoring (syntactic cues dominate -> semantic plausibility of candidate + predicate + connective decides; agreement/subjecthood capped as weak cues) and output_head confidence (no calibration -> substitution test and explicit high/low rules). Addresses both errors, where the subject-first-clause bias gave the wrong referent with overconfidence. Expected effect: the pronoun resolves to the semantically plausible candidate, and sentences that stay ambiguous get low confidence with both referents reported."
+}

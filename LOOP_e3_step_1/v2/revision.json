@@ -1,0 +1,22 @@
+{
+  "critique": [
+    "Example a03: the executor saw that both referents are possible but resolved by a 'soft preference' (subject bias) and still answered with medium confidence. Step 5 tells it to decide by hard constraints first, and Step 6 only triggers low confidence when plausibility is 'comparable'. The Step 4 ratings (9 vs 6) were inflated by a subject bias, so Step 6 was never triggered. Direction: soft preferences such as word order or subject position must not break ties or raise confidence, and the ratings must be based only on what the meaning words say.",
+    "Example h03: the executor read the concessive 'although' as supporting the subject, which is the wrong direction. A concessive clause usually describes a property that makes the main outcome surprising, and such a property fits the object (the opponent) as well as the subject. The executor rated the object 2/10 using a stylistic argument and ignored the connective's logic. Direction: Step 4 must check what the connective type (cause, concession, contrast) implies for each candidate. The executor should test each candidate by substituting it into the clause and checking whether the connective stays coherent.",
+    "Both errors come from a missing calibration rule: high confidence is allowed on the basis of a soft preference. Direction: high confidence requires a hard or clearly decisive meaning cue that excludes the other candidate. If the exclusion rests only on typicality, word order or the subject default, confidence must be low and both referents reported."
+  ],
+  "edits": [
+    {
+      "old": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? For each candidate,\n        how plausible is it that this property, cause or action\n        applies to it? Rate each candidate from 0 to 10 and justify.",
+      "new": "Step 4. Meaning check: which word in the sentence gives the decisive\n        meaning (a property, a cause, an action)? Note the type of the\n        connective (cause, concession, contrast, time) and what it implies\n        for each candidate. Substitute each candidate for the pronoun and\n        ask whether the sentence stays coherent. Rate each candidate from\n        0 to 10 using ONLY the meaning, never word order or subject\n        position, and justify."
+    },
+    {
+      "old": "Step 5. Separate hard constraints (grammar, physical or causal\n        impossibility) from soft preferences (word order, topic).\n        Decide by hard constraints first.",
+      "new": "Step 5. Separate hard constraints (grammar, physical or causal\n        impossibility) from soft preferences (word order, topic, subject\n        default, typicality). Decide by hard constraints first. Soft\n        preferences may NOT exclude a candidate and may NOT justify\n        high confidence."
+    },
+    {
+      "old": "Step 6. If two candidates remain comparably plausible, report both\n        and set confidence to low.",
+      "new": "Step 6. Ask: is there a cue in the sentence that makes one candidate\n        impossible or clearly implausible? If not, or if the preference\n        for one candidate rests only on a soft preference or on a\n        typical scenario that the other candidate could also fit, report\n        both candidates and set confidence to low. Use high only when a\n        meaning cue clearly excludes the other candidate."
+    }
+  ],
+  "revision_note": "Changed Steps 4-6: before, soft preferences (subject bias, typicality) could break ties and support medium or high confidence, and connective logic was not checked. After, ratings use meaning only, the connective type is analysed with a substitution test, soft preferences cannot exclude a candidate or justify high confidence, and low confidence with both referents is required when no cue excludes the alternative. Addresses a03 (false medium on an ambiguous sentence) and h03 (concessive logic misread, overconfident subject choice). Expected effect: better calibration on ambiguous sentences and fewer subject-default errors."
+}

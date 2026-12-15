@@ -1,0 +1,18 @@
+{
+  "critique": [
+    "The output_head_010 rules let the model invent a 'typical scenario' justification (e.g. a professional context makes one party more likely) for a plain temporal connective where either party could perform the predicate. The result was a high-confidence pick for what is a genuinely open sentence.",
+    "head_2 is told to prefer plausibility, which pushes it toward unequal scores (0.20/0.80) built on speculative world-knowledge stories. There is no requirement that the preference be supported by something in the sentence rather than an assumed scenario.",
+    "The confidence rules do not say that a preference resting on an assumed backstory, rather than on the predicate or connective, must not be treated as evidence. Nor do they require checking whether the same story could be told for the other candidate."
+  ],
+  "edits": [
+    {
+      "old": "Give\n    equal scores only when the candidates are truly equally plausible.",
+      "new": "Give\n    equal scores only when the candidates are truly equally plausible. Do not\n    build unequal scores on an invented backstory: if a comparable story can be\n    told for each candidate, score them equally."
+    },
+    {
+      "old": "      - never answer medium or high because of head weights, proximity or a vague 'most natural' remark",
+      "new": "      - before choosing medium or high, run a symmetry test: swap the candidates and ask whether an equally natural scenario can be imagined for the other one; if yes, the preference rests on an assumed backstory, not on evidence, and the answer is low;\n      - never answer medium or high because of head weights, proximity or a vague 'most natural' remark"
+    }
+  ],
+  "revision_note": "Added a symmetry test to the confidence rules in output_head_010 and a no-invented-backstory constraint to head_2. Before: plausible-sounding scenarios could justify high confidence on a temporal link where either party fits the predicate. After: if an equally natural scenario exists for the other candidate, the answer is low with both referents. Expected effect: genuinely ambiguous temporal-clause sentences get low confidence, while sentences with a real predicate- or connective-based preference stay medium/high."
+}

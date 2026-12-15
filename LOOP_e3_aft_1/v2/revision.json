@@ -1,0 +1,19 @@
+{
+  "critique": [
+    "Both errors are Winograd-style cases where the pronoun's referent must be decided by world knowledge and causal plausibility. The program resolves them by syntactic/subject-preference heuristics: heads score the first subject highest, 'semantic continuity' justifies the subject bias, and output_head_010 simply picks the highest-weight candidate.",
+    "Heads never test each candidate by substituting it into the clause and checking whether the resulting reading is plausible. Attention scores therefore reflect grammatical agreement and subject position instead of plausibility, and the model picks the subject with high or medium confidence.",
+    "Output_head_010 has no rule for plausibility-based override of the trace. It does not define when confidence should be low. In h01 the executor itself noticed the alternative reading and still reported high. Gender or number agreement that fits several candidates and a connective such as 'because' or 'although' signalling a causal or contrastive link should lower confidence unless the candidates are clearly distinguished by meaning.",
+    "Direction of change: scores must reflect semantic and causal plausibility rather than grammatical role. Subject preference is only a weak tie-breaker. The final decision must follow the reading that best fits the causal or concessive connective. If the trace has two candidates with close weights, or the answer conflicts with the plausible reading, report low confidence and both referents."
+  ],
+  "edits": [
+    {
+      "old": "For every pronoun token p:\n    choose its referent from CARD(p);\n    report confidence: high | medium | low;\n    report the evidence chain.",
+      "new": "For every pronoun token p:\n    list all candidate referents that agree in gender and number;\n    for each candidate, mentally substitute it for the pronoun and judge\n    whether the clause is plausible given the connective (cause, contrast,\n    concession) and the predicate's meaning; plausibility outweighs\n    subject position or proximity, which are only weak tie-breakers;\n    choose the most plausible referent from CARD(p);\n    report confidence: high only if exactly one candidate is clearly\n    plausible and the trace weights agree; if more than one candidate\n    remains plausible, or the top two weights differ by less than 0.3,\n    report confidence low and list both candidates with weights;\n    report the evidence chain."
+    },
+    {
+      "old": "For every pair (i, j):\n    assign s_ij in [0..10]; justify every s_ij > 0\n\nCompute w_ij by the normalization rule.\nTransmit VALUE_j to token i if w_ij >= 0.15.\n\nCOMMUNICATION:\nSend HEAD_OUT(head_3, i)",
+      "new": "For every pair (i, j):\n    assign s_ij in [0..10]; justify every s_ij > 0\n    for a pronoun or predicate token i, score candidate tokens j by\n    semantic and causal plausibility (would the clause make sense with j\n    as referent?), not only by grammatical role or subject position.\n    Do not give a candidate a high score merely because it is the\n    subject of an earlier clause.\n\nCompute w_ij by the normalization rule.\nTransmit VALUE_j to token i if w_ij >= 0.15.\n\nCOMMUNICATION:\nSend HEAD_OUT(head_3, i)"
+    }
+  ],
+  "revision_note": "Changed output_head_010 (choose highest-weight candidate -> test each candidate by substitution against the connective and predicate, plausibility over subject bias, low confidence with both candidates when plausible alternatives remain or weights are close) and head_3 scoring (grammar/role-based -> plausibility-based). Addresses h01 and h03, where the subject was chosen with high or medium confidence against the plausible referent. Expected effect: correct referent in clear causal cases and low confidence with both referents in truly ambiguous ones."
+}

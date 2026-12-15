@@ -1,0 +1,17 @@
+{
+  "critique": [
+    "a03 (temporal 'after', gold ambiguous): head_3 and output_head_010 invented a causal link ('plausible reason for the call') for a purely temporal connective. This made one candidate look clearly better and produced high confidence. The existing temporal rule was overridden by this invented story. The direction of change is to forbid causal readings for temporal connectives and to force low confidence when the clause is coherent with either candidate.",
+    "h03 (concessive, gold = the object of the main verb): the executor treated the subject's weakness as an explanation for the failure. That is a causal reading, and it is exactly what the concessive rule forbids. It then chose the subject with high confidence. The concessive test was stated abstractly and was not applied as an explicit check, so the executor reversed the link. The direction of change is to add a mandatory two-step check: state the expected outcome given each candidate's state, then reject any candidate whose state would explain the actual outcome. A candidate that is the object of the main verb must be considered a full candidate."
+  ],
+  "edits": [
+    {
+      "old": "do not reverse the direction of the link;",
+      "new": "do not reverse the direction of the link; for a concessive connective, apply this check to each candidate: (1) say what outcome the candidate's stated state would normally lead to; (2) if that normal outcome IS the main-clause outcome, the link is causal, so reject the candidate; keep the candidate whose state would normally lead to the OPPOSITE of the main-clause outcome. The object/patient of the main verb is a full candidate here, not a weaker one;"
+    },
+    {
+      "old": "treat both as plausible and report low confidence with both candidates;",
+      "new": "treat both as plausible and report low confidence with both candidates; a purely temporal connective never licenses a causal story: do not argue that a candidate's state is a reason or precondition for the main event unless the sentence says so, and if the clause is coherent with either candidate, confidence must be low;"
+    }
+  ],
+  "revision_note": "Added an explicit concessive two-step check (expected outcome vs. actual outcome; reject the candidate whose state would explain the outcome) and a ban on inventing causal stories for temporal connectives (forces low confidence with both candidates). Addresses h03 (reversed concessive link) and a03 (false high confidence on a temporal ambiguity). Expected effect: h03 resolves to the object candidate; a03 yields low confidence with both referents."
+}
