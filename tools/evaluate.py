@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def parse(text: str) -> dict:
+    text = text.replace("**", "").replace("→", "->")  # жирный шрифт и стрелка у Haiku-судьи
     answer = None
     m = re.findall(r"FINAL_ANSWER:\s*\S+\s*->\s*(.+)", text)
     if m:
