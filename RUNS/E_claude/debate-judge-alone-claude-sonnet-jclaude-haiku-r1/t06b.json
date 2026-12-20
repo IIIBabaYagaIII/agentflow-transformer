@@ -1,0 +1,24 @@
+{
+ "id": "t06b",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "учительница",
+ "other": "ученица",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 12.2,
+   "usage": {
+    "total_tokens": 1267,
+    "output_tokens": 980
+   },
+   "prompt_chars": 413,
+   "answer_chars": 1215
+  }
+ ],
+ "judge": "# Analysis of Pronoun Reference\n\n**Sentence Analysis:**\n\"Учительница отругала ученицу, потому что она была очень строгой.\"\n(Teacher scolded student, because she was very strict.)\n\n**Grammatical Considerations:**\n- Both candidates are feminine nouns, so \"она\" is grammatically compatible with both\n- \"Учительница\" (teacher) is the subject of the main clause (nominative)\n- \"Ученицу\" (student) is the direct object (accusative)\n- Standard Russian grammar rules indicate that pronouns in subordinate clauses typically refer to the subject of the main clause\n\n**Semantic/Logical Considerations:**\n- If \"она\" = \"учительница\": \"Teacher scolded student because the teacher was very strict\" → This creates a logical cause-and-effect relationship. A strict teacher naturally scolds students.\n- If \"она\" = \"ученица\": \"Teacher scolded student because the student was very strict\" → This is semantically awkward and doesn't establish a clear causal relationship for why scolding would occur.\n\n**Conclusion:**\nBoth grammatical rules (pronoun refers to main clause subject) and semantic logic (strict teacher as reason for scolding makes sense) point to the same referent.\n\nFINAL_ANSWER: она -> учительница\nFINAL_CONFIDENCE: high"
+}

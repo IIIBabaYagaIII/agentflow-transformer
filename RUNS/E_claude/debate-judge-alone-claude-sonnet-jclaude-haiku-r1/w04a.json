@@ -1,0 +1,24 @@
+{
+ "id": "w04a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "fish",
+ "other": "worm",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 12.5,
+   "usage": {
+    "total_tokens": 1151,
+    "output_tokens": 879
+   },
+   "prompt_chars": 381,
+   "answer_chars": 1260
+  }
+ ],
+ "judge": "# Analysis of Pronoun Reference\n\n**The sentence**: \"The fish ate the worm because it was hungry.\"\n\n**Examining both candidates:**\n\n**Argument for \"it\" = worm:**\n- Recency: \"worm\" is mentioned more recently/closer to the pronoun \"it\"\n\n**Argument for \"it\" = fish:**\n- **Semantic plausibility**: The sentence explains a cause (\"because it was hungry\"). If the fish was hungry, that logically explains why the fish would eat the worm. If the worm was hungry, this doesn't explain the eating action.\n- **Subject preference**: In causal constructions, the pronoun typically refers back to the subject of the main clause (the fish). The structure \"Subject V Object because it was X\" conventionally means the Subject has property X.\n- **Pragmatic reasoning**: Hunger is a motivation for the agent (fish) to eat, not for the patient (worm) to be eaten.\n- **World knowledge**: Fish eat worms when hungry; a worm's hunger is not a natural explanation for being eaten.\n\n**Weighing the arguments:**\nWhile grammatical recency might favor \"worm,\" the semantic, pragmatic, and discourse structure all strongly favor \"fish.\" The causal relationship only makes sense if \"it\" refers to what motivated the action—the fish's hunger.\n\nFINAL_ANSWER: it -> fish\nFINAL_CONFIDENCE: high"
+}

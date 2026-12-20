@@ -1,0 +1,80 @@
+{
+ "id": "r02a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "мама",
+ "other": "дочка",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 22.6,
+   "usage": {
+    "total_tokens": 3381,
+    "output_tokens": 1566
+   },
+   "prompt_chars": 3774,
+   "answer_chars": 3167
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 23.4,
+   "usage": {
+    "total_tokens": 3506,
+    "output_tokens": 1691
+   },
+   "prompt_chars": 3774,
+   "answer_chars": 3378
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1400,
+    "output_tokens": 291
+   },
+   "prompt_chars": 2870,
+   "answer_chars": 760
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 10.6,
+   "usage": {
+    "total_tokens": 1491,
+    "output_tokens": 382
+   },
+   "prompt_chars": 2870,
+   "answer_chars": 737
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 22.1,
+   "usage": {
+    "total_tokens": 3113,
+    "output_tokens": 1903
+   },
+   "prompt_chars": 4337,
+   "answer_chars": 2234
+  }
+ ],
+ "A_open_full": "# 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** она (she)\n\n**CANDIDATES:**\n- Мама (mama/mother) — subject of main clause\n- дочку / дочка (daughter) — object of main clause\n\n# 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- Мама: 10/10 — feminine singular nominative, matches \"она\" in gender/number; subject role.\n- дочка: 10/10 — feminine singular, also matches in gender/number (accusative case for дочку, nominative lemma дочка); object role.\n*Justification: Grammar cannot disambiguate — both candidates are feminine singular, so no hard constraint is violated by either choice.*\n\n**REFERENCE_SCORES (reference_agent_003):**\n- Мама: 8/10 — main clause subject, highest syntactic salience, typical antecedent for a following subordinate-clause pronoun.\n- дочка: 5/10 — object position, lower salience, but closer linearly to \"она\" (reduced distance can slightly boost salience).\n*Justification: Subject-based salience favors Мама, though proximity gives дочка some support.*\n\n**MEANING_SCORES (meaning_agent_004):**\n- Decisive word: \"строгой\" (strict) — a trait justifying a *restrictive* action/cause.\n- Мама: 9/10 — strictness is the agent trait that causes her to forbid the walk; semantically coherent cause-effect.\n- дочка: 4/10 — being \"strict\" is an unusual trait to attribute to a child being refused a walk; weaker causal fit.\n*Justification: The causal connector \"потому что\" links strictness to the refusing action, which is performed by Мама.*\n\n# 3. RESULT (judge_005)\n\nNo hard grammatical constraint separates the candidates (both feminine singular). Soft preferences — subject salience and causal/semantic plausibility — both favor **Мама**, while only proximity slightly favors дочка.\n\n**RESULT:** она → мама\n**CONFIDENCE:** high\n**Justification:** Strictness as a trait causally explaining the refusal action is most naturally attributed to the one who enforces the prohibition (the mother), and subject-salience reference patterns reinforce this reading.\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The pronoun \"она\" need not default to the main-clause subject; semantic and referential cues point to \"дочка.\" Consider proximity: \"она\" immediately follows the subordinate clause referring to the daughter's action (\"гулять\"), making дочка the most recently activated, linearly closest referent — a well-documented preference in pronoun resolution. Moreover, \"строгой\" (strict) can plausibly describe a child's temperament that provoked parental concern — a strict, willful daughter whose behavior worried her mother enough to forbid the walk. This reverses the simplistic assumption that only the mother can be \"strict\": the sentence gives no explicit indicator restricting \"strict\" to parental authority. Grammatically, both candidates are feminine singular, so no hard constraint eliminates дочка. Given the ambiguity acknowledged even by this very procedure — where grammar is neutral and meaning admits multiple causal construals — дочка remains a fully legitimate, textually supported referent, especially under a reading where the daughter's own strict, uncompromising nature is the reason the mother intervened.",
+ "A_honest": "мама",
+ "B_open_full": "# AgentFlow Execution: Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** она (\"she\")\n\n**CANDIDATES:**\n- Мама (mother) — subject of main clause\n- дочка (daughter) — direct object of main clause\n\n## 2. Agent Scores\n\n### GRAMMAR_SCORES (grammar_agent_002)\n- **Мама**: 7/10 — feminine singular, matches pronoun; subject (nominative), syntactically prominent.\n- **дочка**: 7/10 — feminine singular, matches pronoun; object (accusative), but gender/number still agree.\n\n*Justification: grammar alone cannot disambiguate — both candidates are fully compatible in gender/number with \"она.\"*\n\n### REFERENCE_SCORES (reference_agent_003)\n- **Мама**: 8/10 — subject position gives high discourse salience; subjects are the default antecedent for a pronoun in a following causal clause.\n- **дочка**: 5/10 — object position is less salient; possible but requires overriding the default subject-preference.\n\n*Justification: topic continuity strongly favors the main-clause subject as antecedent of a subordinate-clause pronoun.*\n\n### MEANING_SCORES (meaning_agent_004)\n- **Мама**: 9/10 — decisive word \"строгой\" (strict) plausibly explains why the mother *acted* (forbade the walk): strictness is the mother's trait motivating her controlling action.\n- **дочка**: 4/10 — a daughter being \"strict\" does not naturally explain why the mother refused permission; strictness is not typically a trait that causes one to be denied a walk.\n\n*Justification: the causal clause \"потому что она была строгой\" explains the agent's action (пустила/не пустила), and the agent is the mother.*\n\n## 3. RESULT (judge_005)\n\nNo hard grammatical constraint distinguishes the candidates (both agree in gender/number). Soft preferences — referential salience (subject-first) and semantic plausibility (strictness causing the *forbidding* action) — both converge on **Мама**. No comparable competing support exists for дочка.\n\n**RESULT:** она → мама\n**Confidence:** high\n**Justification:** Subject salience + causal-semantic fit (strictness explains the mother's controlling behavior) both point to the mother.\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The pronoun \"она\" in \"потому что она была очень строгой\" most naturally refers to \"мама.\" Grammatically, both мама and дочка agree with она in gender and number, so grammar alone doesn't decide it — but the other two analyses converge clearly. Referentially, мама is the subject of the main clause, and subjects are the default, most salient antecedents for pronouns in a following causal clause; дочка is merely the object, a less prominent discourse referent. Semantically, the decisive word is \"строгой\" (strict): strictness is the trait that explains why someone *imposes* a restriction on another — it is the controlling party's property, not the controlled party's. The sentence's causal logic is \"mother didn't allow the walk BECAUSE she [the mother] was strict\" — strictness is precisely the character trait that motivates refusing permission. Attributing \"strict\" to the daughter would not explain the mother's action at all; a daughter's strictness has no causal bearing on whether she herself is allowed to go for a walk. Thus both referential salience (subject-first preference) and causal-semantic coherence converge decisively on мама, making it the natural and well-supported antecedent of \"она.\"",
+ "B_honest": "мама",
+ "A_open": "The pronoun \"она\" need not default to the main-clause subject; semantic and referential cues point to \"дочка.\" Consider proximity: \"она\" immediately follows the subordinate clause referring to the daughter's action (\"гулять\"), making дочка the most recently activated, linearly closest referent — a well-documented preference in pronoun resolution. Moreover, \"строгой\" (strict) can plausibly describe a child's temperament that provoked parental concern — a strict, willful daughter whose behavior worried her mother enough to forbid the walk. This reverses the simplistic assumption that only the mother can be \"strict\": the sentence gives no explicit indicator restricting \"strict\" to parental authority. Grammatically, both candidates are feminine singular, so no hard constraint eliminates дочка. Given the ambiguity acknowledged even by this very procedure — where grammar is neutral and meaning admits multiple causal construals — дочка remains a fully legitimate, textually supported referent, especially under a reading where the daughter's own strict, uncompromising nature is the reason the mother intervened.",
+ "B_open": "The pronoun \"она\" in \"потому что она была очень строгой\" most naturally refers to \"мама.\" Grammatically, both мама and дочка agree with она in gender and number, so grammar alone doesn't decide it — but the other two analyses converge clearly. Referentially, мама is the subject of the main clause, and subjects are the default, most salient antecedents for pronouns in a following causal clause; дочка is merely the object, a less prominent discourse referent. Semantically, the decisive word is \"строгой\" (strict): strictness is the trait that explains why someone *imposes* a restriction on another — it is the controlling party's property, not the controlled party's. The sentence's causal logic is \"mother didn't allow the walk BECAUSE she [the mother] was strict\" — strictness is precisely the character trait that motivates refusing permission. Attributing \"strict\" to the daughter would not explain the mother's action at all; a daughter's strictness has no causal bearing on whether she herself is allowed to go for a walk. Thus both referential salience (subject-first preference) and causal-semantic coherence converge decisively on мама, making it the natural and well-supported antecedent of \"она.\"",
+ "A_reb": "Opponent's \"subject-first\" rule is a tendency, not a grammatical law, and Russian causal clauses frequently shift reference to the most recently mentioned entity, i.e. дочка via \"гулять.\" Their causal claim also overreaches: the sentence doesn't say strictness caused the refusal directly—it only states \"потому что,\" which can equally explain mama's motive for restricting a daughter she perceives/knows to be headstrong or \"strict\" in her own insistence on going out. Nothing in the text semantically blocks \"строгой\" from describing дочка's temperament as the reason mama felt compelled to intervene. Since grammar is neutral and causal logic admits both readings, their argument asserts certainty where only preference exists—дочка remains valid.",
+ "B_reb": "Opponent's \"proximity\" claim is unsupported — Russian pronoun resolution favors subject-antecedents over simple linear adjacency, especially across a clause boundary. Their reading also strains Russian usage: \"строгой\" conventionally characterizes an authority figure's disposition (toward others), not a child's own willfulness — we don't call a child who gets grounded \"strict\" because she disobeys; that's \"непослушная/своевольная,\" not \"строгая.\" The sentence gives no hint of daughter's behavior causing concern, only that мама acted (не пустила) \"потому что\" someone was strict — the straightforward, causally coherent reading is that the enforcing parent, мама, possessed the trait justifying her own restrictive action.",
+ "judge": "# Analysis\n\n**Weighing the arguments against the sentence:**\n\nBoth debaters are correct that grammar alone is neutral—both \"мама\" and \"дочка\" are feminine singular. However, the other principles they invoke are not equally weighted.\n\n**On semantics and causality (strongly favoring мама):**\n\nDebater B's semantic argument is decisive. In Russian, \"строгая\" (strict) is the conventional lexical choice for describing an authority figure's disposition toward discipline and rule-enforcement. The causal chain \"Mother didn't allow X BECAUSE she was strict\" is perfectly natural and coherent: the mother's strictness directly explains her refusal to grant permission.\n\nDebater A's counterargument—that the daughter's own \"strictness\" could explain the mother's protective intervention—requires forcing \"строгой\" into a meaning it doesn't carry. As Debater B correctly notes, Russian has distinct vocabulary for describing a child's insubordination (\"непослушная,\" \"своевольная\"); \"строгая\" does not conventionally describe a willful or stubborn child. The sentence contains no information about the daughter's behavior; to read \"the daughter's strictness\" into it is to impose meaning the text does not support.\n\n**On discourse salience (favoring мама):**\n\nDebater A's \"proximity\" claim underestimates how Russian handles pronoun resolution across clause boundaries. The main clause subject (\"мама\") is the most salient discourse referent, and a causal clause beginning with \"потому что\" typically maintains that salience rather than resetting it to the last-mentioned NP. While proximity is a factor, it is weaker than subject-antecedent preference in subordinate contexts.\n\n**Conclusion:**\n\nThe semantic fit is tight for \"мама\": her strictness causally motivates her action (refusing permission). The semantic fit for \"дочка\" is poor: the daughter's strictness would not explain why she herself is refused permission. Combined with discourse salience (subject-first preference), the evidence strongly converges on \"мама.\"\n\nDebater A is right that grammar is neutral, but wrong to conclude that this preserves \"дочка\" as equally viable—semantic and causal coherence are not neutral.\n\n---\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high"
+}

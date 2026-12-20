@@ -1,0 +1,24 @@
+{
+ "id": "n10b",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "студентка",
+ "other": "викладачка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 15.6,
+   "usage": {
+    "total_tokens": 1643,
+    "output_tokens": 1352
+   },
+   "prompt_chars": 413,
+   "answer_chars": 1154
+  }
+ ],
+ "judge": "# Analysis of Pronoun Reference in Ukrainian\n\nLooking at the sentence:\n\"Студентка запитала викладачку, але вона не розчула відповіді.\"\n(The student asked the teacher, but she did not understand the answer.)\n\n**Key considerations:**\n\n1. **Subject of the sentence**: \"Студентка\" (student) is the grammatical subject, which establishes the main topic of discourse.\n\n2. **Grammatical proximity**: While \"викладачка\" (teacher) is the most recently mentioned noun, in Ukrainian and other Slavic languages, pronouns typically maintain reference to the subject of the sentence when introducing a contrasting clause with \"але\" (but).\n\n3. **Semantic logic**: The sentence makes logical sense if \"вона\" refers to \"студентка\":\n   - The student asked the teacher\n   - The teacher would answer\n   - The student (вона) did not understand the answer\n   \n   This creates a natural contrast. If \"вона\" referred to \"викладачка,\" it would mean the teacher didn't understand her own answer, which is semantically odd.\n\n4. **Discourse coherence**: The pronoun maintains the student as the topic throughout the utterance.\n\nFINAL_ANSWER: вона -> студентка\nFINAL_CONFIDENCE: high"
+}

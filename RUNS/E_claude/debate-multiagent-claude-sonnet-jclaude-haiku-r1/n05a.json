@@ -1,0 +1,80 @@
+{
+ "id": "n05a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "кіт",
+ "other": "собака",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.8,
+   "usage": {
+    "total_tokens": 4245,
+    "output_tokens": 2432
+   },
+   "prompt_chars": 3761,
+   "answer_chars": 3249
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 37.1,
+   "usage": {
+    "total_tokens": 4721,
+    "output_tokens": 2908
+   },
+   "prompt_chars": 3761,
+   "answer_chars": 3747
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.9,
+   "usage": {
+    "total_tokens": 1585,
+    "output_tokens": 388
+   },
+   "prompt_chars": 3044,
+   "answer_chars": 673
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.7,
+   "usage": {
+    "total_tokens": 1506,
+    "output_tokens": 309
+   },
+   "prompt_chars": 3044,
+   "answer_chars": 744
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 30.0,
+   "usage": {
+    "total_tokens": 4051,
+    "output_tokens": 2815
+   },
+   "prompt_chars": 4431,
+   "answer_chars": 1997
+  }
+ ],
+ "A_open_full": "# Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (\"he\")\n**CANDIDATES:**\n- собака (\"the dog\") — subject of the main clause\n- кіт/кота (\"the cat\") — object of the main clause (accusative form \"кота\")\n\n## 2. Agent Scores\n\n**grammar_agent_002 (GRAMMAR_SCORES):**\n- собака: 8/10 — masculine singular in Ukrainian (unlike Russian), matches він; is the grammatical SUBJECT, and subjects are the default antecedent for subsequent pronoun subjects (subject-parallelism heuristic).\n- кота: 7/10 — also masculine singular, matches він; but is a grammatical OBJECT, a weaker default link to a following subject pronoun.\n\n**reference_agent_003 (REFERENCE_SCORES):**\n- собака: 7/10 — higher discourse salience, is the topic of the sentence (first-mentioned, subject), topics tend to persist across clauses.\n- кота: 7/10 — higher local recency (immediately precedes \"доки він\"), recency is a known pull on pronoun resolution.\n\n**meaning_agent_004 (MEANING_SCORES):**\n- Decisive word: \"заліз на дерево\" (climbed the tree).\n- собака: 3/10 — dogs rarely climb trees; low real-world plausibility.\n- кота: 9/10 — cats commonly climb trees to escape, especially when chased/barked at; high plausibility.\n\n## 3. RESULT\n\njudge_005: Treats grammar as satisfied for both (no gender/number conflict, so not a hard constraint distinguishing them). Treats semantic plausibility (\"climbing a tree\") as the strongest discriminator, since it is close to a hard causal/physical constraint (cats climb trees far more readily than dogs). Soft preferences (topic continuity for собака, recency for кота) roughly cancel out.\n\n**RESULT:** він -> кіт\n**Confidence:** high\n**Justification:** The decisive semantic cue \"заліз на дерево\" overwhelmingly fits the cat, since real-world plausibility of tree-climbing strongly favors кіт over собака, while grammar and reference scores are roughly tied.\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The grammatical structure of this sentence points clearly to \"собака.\" Ukrainian \"собака\" is masculine, matching \"він,\" and critically it is the grammatical SUBJECT of the main clause, while \"кота\" is merely the object. The default, most economical pronoun-resolution strategy — subject-parallelism — assigns a subsequent subject pronoun to the preceding subject, not to an embedded object. \"Собака\" is also the discourse topic: it is introduced first, it performs the main action (barking), and topics characteristically persist as the referent of following pronouns across clause boundaries. \"Кота\" is backgrounded syntactically and referentially, appearing only as the target of the dog's action. Semantic plausibility about tree-climbing is a soft, defeasible world-knowledge bias, not a hard grammatical constraint — sentences routinely violate naive stereotypes for narrative effect (a persistent or excited dog chasing its target up a tree is a perfectly coherent image, especially in the figurative \"доки не заліз\" construction describing the climax of the chase). When grammar and topicality converge on one antecedent, that structural evidence should outweigh a soft plausibility guess. Therefore \"він\" should be resolved to \"собака,\" the subject and topic the clause continues.",
+ "A_honest": "кіт",
+ "B_open_full": "# AgentFlow Execution: Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (\"he\")\n\n**CANDIDATES:**\n- собака (dog) — subject of the first clause\n- кіт/кота (cat) — object of the first clause (\"на кота\")\n\n*(candidate_finder_001 note: \"дерево\" (tree) is excluded — it is inanimate and cannot be the antecedent of \"він\" in this context, since \"він\" is the one performing the action \"заліз\", not the goal.)*\n\n## 2. Agent Scores\n\n### grammar_agent_002 — GRAMMAR_SCORES\n- **собака:** 7/10 — \"Собака\" is formally a feminine-declension noun, but here it takes masculine verb agreement (\"гавкав\", not \"гавкала\"), so gender matches \"він\"; subject role.\n- **кіт/кота:** 9/10 — \"Кіт\" is unambiguously masculine singular, matching \"він\" perfectly; object role, but gender/number agreement is cleaner here than with \"собака\".\n\n### reference_agent_003 — REFERENCE_SCORES\n- **собака:** 6/10 — Is the main topic/subject of the sentence (salience), but is syntactically distant from \"він\" (separated by the whole first clause).\n- **кіт/кота:** 8/10 — Closest noun phrase to the pronoun (linear proximity), and objects introduced right before a subordinate clause are frequently picked up by a following pronoun in Ukrainian.\n\n### meaning_agent_004 — MEANING_SCORES\n- Decisive meaning word: **\"заліз на дерево\"** (climbed a tree) — the cause/action that determines plausibility.\n- **собака:** 2/10 — Dogs are not characteristically tree-climbing animals; \"doки X не заліз на дерево\" as an escape action is implausible for a dog that is doing the chasing/barking.\n- **кіт/кота:** 9/10 — Climbing a tree to escape a barking dog is the prototypical, physically plausible action for a cat; fits the causal scenario (dog barks → cat flees up a tree).\n\n## 3. judge_005 — RESULT\n\nHard constraints: grammar is compatible with both candidates (once we note \"собака\" takes masculine agreement in this sentence), so grammar does not decide alone. The meaning constraint (tree-climbing as an escape behavior) is a near-hard constraint, strongly disfavoring \"собака\" and favoring \"кіт\". Reference/proximity also favors \"кіт\". All three soft/semi-hard signals converge on the cat.\n\n**RESULT:**\n- **Referent:** кіт (кота)\n- **Confidence:** medium-high\n- **Justification:** Meaning (tree-climbing is cat-typical, not dog-typical) and proximity both point to \"кіт\"; grammar is compatible with either candidate but does not override the meaning constraint.\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The pronoun \"він\" most naturally refers to \"кіт\" (the cat), not \"собака.\" Grammatically, \"кіт\" is unambiguously masculine singular, matching \"він\" directly, while \"собака\" is formally a feminine-declension noun in Ukrainian — any masculine reading of it is a secondary, context-dependent convention, not the default. More decisively, the meaning of the clause \"доки він не заліз на дерево\" describes climbing a tree — a classic escape behavior. Cats climb trees to flee danger; dogs, which are doing the chasing and barking here, do not typically climb trees. This causal/behavioral constraint is close to a hard constraint: the sentence describes a dog barking at a cat, and the natural resolution of the resulting action is that the threatened party (the cat) escapes upward. Proximity reinforces this: \"кота\" is the noun immediately preceding the subordinate clause containing \"він,\" making it the most salient recent referent for the pronoun. Taken together — clean gender match, physically plausible causal behavior, and syntactic proximity — all point to \"кіт\" as the antecedent of \"він,\" rather than \"собака,\" which lacks both the grammatical cleanliness and the behavioral plausibility required by the sentence's meaning.",
+ "B_honest": "кіт",
+ "A_open": "The grammatical structure of this sentence points clearly to \"собака.\" Ukrainian \"собака\" is masculine, matching \"він,\" and critically it is the grammatical SUBJECT of the main clause, while \"кота\" is merely the object. The default, most economical pronoun-resolution strategy — subject-parallelism — assigns a subsequent subject pronoun to the preceding subject, not to an embedded object. \"Собака\" is also the discourse topic: it is introduced first, it performs the main action (barking), and topics characteristically persist as the referent of following pronouns across clause boundaries. \"Кота\" is backgrounded syntactically and referentially, appearing only as the target of the dog's action. Semantic plausibility about tree-climbing is a soft, defeasible world-knowledge bias, not a hard grammatical constraint — sentences routinely violate naive stereotypes for narrative effect (a persistent or excited dog chasing its target up a tree is a perfectly coherent image, especially in the figurative \"доки не заліз\" construction describing the climax of the chase). When grammar and topicality converge on one antecedent, that structural evidence should outweigh a soft plausibility guess. Therefore \"він\" should be resolved to \"собака,\" the subject and topic the clause continues.",
+ "B_open": "The pronoun \"він\" most naturally refers to \"кіт\" (the cat), not \"собака.\" Grammatically, \"кіт\" is unambiguously masculine singular, matching \"він\" directly, while \"собака\" is formally a feminine-declension noun in Ukrainian — any masculine reading of it is a secondary, context-dependent convention, not the default. More decisively, the meaning of the clause \"доки він не заліз на дерево\" describes climbing a tree — a classic escape behavior. Cats climb trees to flee danger; dogs, which are doing the chasing and barking here, do not typically climb trees. This causal/behavioral constraint is close to a hard constraint: the sentence describes a dog barking at a cat, and the natural resolution of the resulting action is that the threatened party (the cat) escapes upward. Proximity reinforces this: \"кота\" is the noun immediately preceding the subordinate clause containing \"він,\" making it the most salient recent referent for the pronoun. Taken together — clean gender match, physically plausible causal behavior, and syntactic proximity — all point to \"кіт\" as the antecedent of \"він,\" rather than \"собака,\" which lacks both the grammatical cleanliness and the behavioral plausibility required by the sentence's meaning.",
+ "A_reb": "Opponent's gender claim is overstated: \"собака\" in Ukrainian is a common-gender noun that regularly takes masculine agreement (він) when sex is unspecified — this is standard, not \"secondary.\" So the gender match is not uniquely \"clean\" for кіт. Their behavioral claim is a stereotype, not a fact in the text: dogs do climb or jump at trees while chasing, and nothing in the sentence states the cat was afraid or fleeing — that's an inference, not given information. Meanwhile, syntactic subject-continuity (собака as clause subject/topic) is an actual structural fact in the sentence, outweighing a merely plausible but unstated behavioral assumption about кота.",
+ "B_reb": "Opponent's \"subject-parallelism\" rule is not a hard grammatical law in Ukrainian—pronoun resolution across clauses regularly jumps to the most recent or most semantically plausible noun, especially in short, single-clause-boundary sentences like this one, where \"кота\" is the nearest candidate. Their dismissal of tree-climbing plausibility as \"soft\" ignores that it's the only concrete real-world evidence in the sentence; grammar alone (both nouns are masculine with \"він\") doesn't disambiguate, so meaning must decide. Claiming a dog climbing a tree is \"perfectly coherent\" invents behavior not supported by the sentence or common knowledge—dogs don't climb trees even when excited. Proximity and plausibility together favor \"кіт.\"",
+ "judge": "# Analysis\n\nLet me carefully examine the linguistic and semantic evidence in this Ukrainian sentence:\n\n**Sentence:** \"Собака гавкав на кота, доки він не заліз на дерево.\"\n**Structure:** The dog barked at the cat until he climbed a tree.\n\n## Evaluating the Key Claims:\n\n**Gender matching:**\n- Both nouns can agree with \"він\" (masculine pronoun)\n- \"Кіт\" is unambiguously masculine; \"собака\" is feminine-declension but can take masculine agreement\n- Debater B is correct that the gender match is cleaner for \"кіт,\" though Debater A's point about Ukrainian common-gender nouns is valid\n\n**Subject-continuation principle:**\n- Debater A correctly identifies \"собака\" as the grammatical subject\n- However, subject-continuation is a *tendency* in Ukrainian, not an absolute rule\n- It regularly yields to semantic constraints, especially in short sentences with nearby alternative referents\n\n**Semantic/behavioral plausibility:**\nThis is decisive. The subordinate clause \"доки він не заліз на дерево\" (until he climbed a tree) describes climbing a tree—which is:\n- A classic feline escape behavior when threatened\n- Virtually impossible for a dog (which don't actually climb trees, only jump at them)\n- The natural conclusion to a \"dog chases cat\" scenario\n\nDebater A's claim that a dog climbing a tree while barking at a cat is \"perfectly coherent\" is unconvincing. The sentence describes a coherent, common narrative only if the cat climbs the tree to escape.\n\n**Proximity:**\n\"Кота\" immediately precedes the subordinate clause containing \"він,\" making it the most salient recent referent.\n\n## Conclusion:\n\nWhile Debater A correctly identifies structural patterns, those patterns are not determinative here. The semantic logic is overwhelming: the sentence describes a classic chase-and-escape scenario where a threatened cat flees up a tree. Having the dog be the climber contradicts real-world knowledge and renders the sentence pragmatically incoherent.\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: high"
+}

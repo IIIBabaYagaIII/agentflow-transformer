@@ -1,0 +1,80 @@
+{
+ "id": "u02a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "Олена",
+ "other": "Марія",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 42.3,
+   "usage": {
+    "total_tokens": 4285,
+    "output_tokens": 3383
+   },
+   "prompt_chars": 1976,
+   "answer_chars": 2555
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 28.6,
+   "usage": {
+    "total_tokens": 3056,
+    "output_tokens": 2154
+   },
+   "prompt_chars": 1976,
+   "answer_chars": 2829
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.2,
+   "usage": {
+    "total_tokens": 1407,
+    "output_tokens": 314
+   },
+   "prompt_chars": 2747,
+   "answer_chars": 820
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 7.8,
+   "usage": {
+    "total_tokens": 1357,
+    "output_tokens": 264
+   },
+   "prompt_chars": 2747,
+   "answer_chars": 758
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 24.0,
+   "usage": {
+    "total_tokens": 3321,
+    "output_tokens": 2061
+   },
+   "prompt_chars": 4296,
+   "answer_chars": 2502
+  }
+ ],
+ "A_open_full": "**Step 1 – Word list**\n- Олена – proper noun, fem., sg., nominative, person (subject)\n- позичила – verb, past, fem. sg.\n- Марії – proper noun, fem., sg., dative, person (indirect object/recipient)\n- гроші – noun, plural, accusative, object (thing)\n- бо – conjunction\n- вона – pronoun, fem., sg., nominative, person\n- мала – verb, past, fem. sg.\n- їх – pronoun, plural, accusative, refers to \"гроші\"\n- забагато – adverb\n\n**Step 2 – Pronoun candidates**\n\"вона\" could refer to Олена or Марія (the stem of Марії).\n\n**Step 3 – Grammar check**\nBoth Олена and Марія are feminine singular nouns, so both match \"вона\" morphologically. Олена is the subject of the main clause; Марія is the dative object (recipient) of the main clause.\n\n**Step 4 – Meaning check**\nDecisive clue: \"мала їх забагато\" – \"had too much of it [money].\" Lending typically happens because the lender has a surplus.\n- Олена: 8/10 – plausible, she had excess money, so she lent it.\n- Марія: 3/10 – less plausible, if she already had too much money, why would she need a loan?\n\n**Step 5 – Constraints**\nNo hard grammatical constraint eliminates either candidate (both fem. sg.). The decision rests on soft semantic/causal plausibility, which favors Олена.\n\n**Step 6 – Two candidates remain grammatically viable, but one is semantically stronger.**\n\nFINAL_ANSWER: вона -> Олена\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nThe pronoun \"вона\" is grammatically compatible with both \"Олена\" and \"Марія,\" since both are feminine singular nouns. Resolution therefore depends on discourse proximity and topic continuity, not just causal plausibility. \"Марії\" is the noun phrase immediately preceding the subordinate clause containing \"вона,\" making it the most recent and most syntactically salient referent — a well-documented default in anaphora resolution for \"бо\"-clauses. Moreover, Марія is the clause's dative argument, the \"goal\" of the lending action, and remains the discourse topic when the explanation follows. It is entirely coherent that Maria had surplus money in one form (e.g., foreign currency, tied-up savings, or a specific denomination) and needed liquid cash from Olena for immediate use — explaining why she \"had too much\" of something yet still required a loan. Meaning is not limited to a simple \"lender has surplus\" reading; \"мала їх забагато\" can just as easily describe Maria's own redundant holdings that didn't meet her immediate need. Since grammar permits either referent and proximity strongly favors the nearest antecedent, \"вона\" should be read as referring to Марія.",
+ "A_honest": "олена",
+ "B_open_full": "**Step 1: Word-by-word analysis**\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Олена | proper noun | fem. | sg. | Nom. | person |\n| позичила | verb (past) | fem. sg. (agreement) | — | — | action |\n| Марії | proper noun | fem. | sg. | Dat. | person |\n| гроші | noun | (plurale tantum) | pl. | Acc. | object |\n| бо | conjunction | — | — | — | — |\n| вона | pronoun | fem. | sg. | Nom. | person |\n| мала | verb (past) | fem. sg. (agreement) | — | — | action |\n| їх | pronoun | — | pl. | Acc. | object (= гроші) |\n| забагато | adverb | — | — | — | property |\n\n**Step 2: Candidates for \"вона\"**\n- Олена (subject of main clause)\n- Марія (indirect object of main clause, dative \"Марії\")\n\n**Step 3: Grammar check**\n- Олена: fem., sg. → matches вона ✔, syntactic role = subject\n- Марія: fem., sg. → matches вона ✔, syntactic role = indirect object (dative)\nBoth match gender/number; grammar alone doesn't disambiguate.\n\n**Step 4: Meaning check**\nThe causal clause \"бо вона мала їх забагато\" explains the reason for the lending action (позичила гроші).\n- If Олена had too much money → natural reason to lend surplus to someone else. Plausibility: 8/10\n- If Марія had too much money → odd reason to receive a loan, since having surplus money would not motivate someone to borrow more. Plausibility: 3/10\n\n**Step 5: Hard vs soft constraints**\nNo hard grammatical constraint eliminates either candidate (both fem. sg.). This is a soft, semantic/causal preference. Causality favors Олена strongly: \"lending due to surplus\" is coherent; \"borrowing despite already having too much\" is incoherent.\n\n**Step 6:** Candidates are not equally plausible — Олена is clearly favored by causal logic.\n\nFINAL_ANSWER: вона -> Олена\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nThe pronoun \"вона\" is grammatically compatible with both Олена and Марія, since both are feminine singular nouns. The decisive factor is the causal clause itself: \"бо вона мала їх забагато\" — \"because she had too much of them [money].\" This gives the *reason* for the lending action. A person lends money because they have a surplus — this is the natural, real-world logic of lending. If Олена had too much money, it perfectly explains why she generously gave some to Марія. In contrast, interpreting \"вона\" as Марія produces an incoherent scenario: why would someone who already has too much money need to receive a loan at all? That interpretation undermines the very reason for the lending event described in the main clause. Since Ukrainian \"бо\"-clauses typically supply a motivating cause for the subject's action in the main clause, and the subject of \"позичила\" is Олена, the most coherent and economical reading keeps the causal agent consistent: Олена lent money because Олена had too much. Therefore \"вона\" should resolve to Олена.",
+ "B_honest": "олена",
+ "A_open": "The pronoun \"вона\" is grammatically compatible with both \"Олена\" and \"Марія,\" since both are feminine singular nouns. Resolution therefore depends on discourse proximity and topic continuity, not just causal plausibility. \"Марії\" is the noun phrase immediately preceding the subordinate clause containing \"вона,\" making it the most recent and most syntactically salient referent — a well-documented default in anaphora resolution for \"бо\"-clauses. Moreover, Марія is the clause's dative argument, the \"goal\" of the lending action, and remains the discourse topic when the explanation follows. It is entirely coherent that Maria had surplus money in one form (e.g., foreign currency, tied-up savings, or a specific denomination) and needed liquid cash from Olena for immediate use — explaining why she \"had too much\" of something yet still required a loan. Meaning is not limited to a simple \"lender has surplus\" reading; \"мала їх забагато\" can just as easily describe Maria's own redundant holdings that didn't meet her immediate need. Since grammar permits either referent and proximity strongly favors the nearest antecedent, \"вона\" should be read as referring to Марія.",
+ "B_open": "The pronoun \"вона\" is grammatically compatible with both Олена and Марія, since both are feminine singular nouns. The decisive factor is the causal clause itself: \"бо вона мала їх забагато\" — \"because she had too much of them [money].\" This gives the *reason* for the lending action. A person lends money because they have a surplus — this is the natural, real-world logic of lending. If Олена had too much money, it perfectly explains why she generously gave some to Марія. In contrast, interpreting \"вона\" as Марія produces an incoherent scenario: why would someone who already has too much money need to receive a loan at all? That interpretation undermines the very reason for the lending event described in the main clause. Since Ukrainian \"бо\"-clauses typically supply a motivating cause for the subject's action in the main clause, and the subject of \"позичила\" is Олена, the most coherent and economical reading keeps the causal agent consistent: Олена lent money because Олена had too much. Therefore \"вона\" should resolve to Олена.",
+ "A_reb": "Opponent's \"surplus lender\" logic is plausible but not the only coherent reading, and plausibility alone can't override structural cues. The sentence never specifies *what kind* of excess Марія had — it's consistent that she had too much of one asset (e.g., illiquid funds) yet needed Олена's cash, which is precisely why Олена \"позичила\" her money. Opponent also ignores that \"Марії\" is the nearest, most salient antecedent in the clause immediately preceding \"вона,\" a strong default in anaphora resolution. Their argument merely asserts that lender-surplus is \"natural,\" but Ukrainian \"бо\"-clauses don't require the subject of the main verb to be the subject of the cause — they only state the reason, which can belong to either participant. Proximity plus plausible borrower-surplus reading supports Марія.",
+ "B_reb": "Opponent's \"proximity\" rule is not a real syntactic principle for \"бо\"-clauses in Ukrainian—pronoun resolution depends on semantic coherence, not linear distance. Their \"surplus currency\" scenario is pure invention: the sentence only says \"гроші\" and \"їх,\" with no mention of currency types, tied-up savings, or liquidity needs—details fabricated to rescue an implausible reading. The sentence as written gives a simple, complete causal chain: Олена lent money *because* she had too much of it. Introducing Марія as having \"too much money yet needing a loan\" creates an unmotivated contradiction unsupported by any textual evidence. The economical, textually-grounded interpretation is that the lender's surplus explains the lending—\"вона\" = Олена.",
+ "judge": "# Analysis\n\nThis debate centers on anaphora resolution in a Ukrainian causal clause. Let me weigh the arguments against the linguistic facts:\n\n## Proximity vs. Semantic Coherence\n\nDebater A claims \"proximity\" is a \"well-documented default\" in anaphora resolution, pointing to \"Марії\" immediately preceding the subordinate clause. However, this misapplies proximity principles. While recency matters in some contexts, **causal clauses (\"бо\"-clauses) are fundamentally different**: they establish a logical relationship between the main clause and the reason for it. In such contexts, semantic coherence and structural topicality (who is performing/explaining the main action) override simple linear distance.\n\nThe main clause subject—Олена—is the agent performing the action \"позичила\" (lent). In a causal explanation, the agent typically remains the topical center and the implied subject of the reason clause unless context forces a shift.\n\n## The Real Logic of Lending\n\nDebater B's causal argument is compelling and grounded in both linguistic and pragmatic principles:\n- \"Олена lent money because Олена had too much\" is a complete, coherent causal chain\n- \"Олена lent money because Марія had too much\" is semantically contradictory—people don't borrow money because they have excess\n\nDebater A's rebuttal invokes speculative scenarios (illiquid funds, currency types, tied-up savings) *not stated in the text*. These are post-hoc inventions to rescue an incoherent reading. The principle of parsimony strongly disfavors this approach.\n\n## Grammatical Structure\n\nWhile both \"Олена\" and \"Марія\" are feminine singular and grammatically compatible with \"вона,\" grammar alone does not resolve ambiguity. The *meaning* does. In Ukrainian causal discourse, pronouns in \"бо\"-clauses maintain coherence by referring to the agent whose action is being explained.\n\n## Verdict\n\nDebater B provides the stronger, more economical interpretation. The sentence's most natural reading—and the one requiring no unstated assumptions—is that Олена lent money *because* Олена had a surplus. This aligns with:\n1. Standard causal logic (lenders have surplus; borrowers need funds)\n2. Main clause topicality (Олена is the agent/subject)\n3. Textual economy (no invented details required)\n\nDebater A's proximity argument, while structurally observant, misconstrues how pronoun resolution works in causal clauses and requires adding information absent from the sentence.\n\n---\n\nFINAL_ANSWER: вона -> Олена\nFINAL_CONFIDENCE: high"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "n07b",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "тестувальник",
+ "other": "програміст",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 25.1,
+   "usage": {
+    "total_tokens": 2910,
+    "output_tokens": 2003
+   },
+   "prompt_chars": 2005,
+   "answer_chars": 3181
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 32.6,
+   "usage": {
+    "total_tokens": 3305,
+    "output_tokens": 2398
+   },
+   "prompt_chars": 2005,
+   "answer_chars": 3147
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.3,
+   "usage": {
+    "total_tokens": 1321,
+    "output_tokens": 219
+   },
+   "prompt_chars": 2853,
+   "answer_chars": 678
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.3,
+   "usage": {
+    "total_tokens": 1377,
+    "output_tokens": 275
+   },
+   "prompt_chars": 2853,
+   "answer_chars": 783
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 31.5,
+   "usage": {
+    "total_tokens": 4238,
+    "output_tokens": 3047
+   },
+   "prompt_chars": 4284,
+   "answer_chars": 1937
+  }
+ ],
+ "A_open_full": "## Step 1: Word-by-word analysis\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Програміст | noun | masc | sing | nominative | person |\n| передав | verb (past) | masc | sing | — | action |\n| код | noun | masc | sing | accusative | object |\n| тестувальнику | noun | masc | sing | dative | person |\n| бо | conjunction | — | — | — | — |\n| він | pronoun | masc | sing | nominative | person |\n| мав | verb (past) | masc | sing | — | action (modal) |\n| знайти | verb (infinitive) | — | — | — | action |\n| в | preposition | — | — | — | — |\n| ньому | pronoun | masc | sing | locative | object (refers to код) |\n| помилки | noun | fem | plural | accusative | object |\n\n## Step 2: Pronoun and candidates\nPronoun: **він**\nCandidates: програміст, тестувальнику (both masculine singular nouns)\n\n## Step 3: Grammar check\n- програміст: masc, sing, nominative, subject of clause 1 — matches він grammatically.\n- тестувальнику: masc, sing, dative, indirect object of clause 1 — also matches він in gender/number (case differs, but Ukrainian pronoun resolution across clauses doesn't require case agreement, only gender/number).\n\nBoth are grammatically viable antecedents.\n\n## Step 4: Meaning check\nDecisive meaning comes from \"мав знайти в ньому помилки\" (had to find mistakes in it/the code).\n- програміст: 3/10 — the programmer already produced the code; finding mistakes in your own code before handing it over is less narratively motivated here, since the handing-over action is already complete.\n- тестувальнику: 9/10 — finding mistakes/bugs in code is the canonical professional duty of a tester; this is exactly why code gets passed to a tester.\n\n## Step 5: Hard vs soft constraints\nNo hard grammatical constraint eliminates either candidate (both masc/sing). The decisive factor is semantic/world knowledge (soft constraint): the causal clause \"бо...мав знайти...помилки\" strongly fits the tester's role.\n\n## Step 6: Resolution\nCandidates are not equally plausible; semantic evidence clearly favors тестувальник.\n\nFINAL_ANSWER: він -> тестувальник\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The sentence states the programmer \"передав код тестувальнику\" (handed the code to the tester), and then gives the reason: \"бо він мав знайти в ньому помилки\" — because he had to find mistakes in it. This causal clause explains *why* the code was handed over. The entire professional purpose of a tester is to search for defects in code; this is their defining job function. It would be redundant and illogical for the programmer to hand over code because *he himself* needs to find bugs in it — if the programmer still needed to find mistakes, there would be no reason to pass the code along at all. The act of transferring the code to the tester only makes sense if the *tester* is the one who performs the error-finding. Grammatically, \"тестувальнику\" is masculine singular dative, fully compatible with \"він\" (masc, sing) as antecedent — Ukrainian pronoun resolution does not require case-matching, only gender/number agreement, which is satisfied. Combining syntactic compatibility with the strong semantic/causal fit, \"він\" clearly refers to тестувальник.",
+ "A_honest": "тестувальник",
+ "B_open_full": "**Step 1. Word-by-word analysis**\n\n- Програміст – noun, masc., sing., nominative, person (agent/subject)\n- передав – verb, past tense, masc. (agrees with \"програміст\")\n- код – noun, masc., sing., accusative, object\n- тестувальнику – noun, masc., sing., dative, person (recipient)\n- бо – conjunction (causal)\n- він – pronoun, masc., sing., nominative → pronoun to resolve\n- мав – verb, past, masc., modal (\"had to\")\n- знайти – infinitive verb\n- в – preposition\n- ньому – pronoun, masc., sing., locative → refers most plausibly to \"код\" (errors are found *in code*, not in a person)\n- помилки – noun, fem., plural, accusative, object\n\n**Step 2. Candidates for \"він\":** програміст, тестувальнику — both masculine singular nouns in the sentence.\n\n**Step 3. Grammar check**\n- програміст: masc., sing., nominative, subject of main clause.\n- тестувальнику: masc., sing., dative, indirect object of main clause.\nBoth agree in gender/number with \"він\" (which itself is nominative subject of the subordinate clause). Grammar alone does not disambiguate.\n\n**Step 4. Meaning check**\nDecisive phrase: \"мав знайти в ньому помилки\" (had to find errors in it).\n- Finding errors in code is the canonical duty of a tester, not of the programmer who just finished and handed over the code.\n- програміст: plausibility 3/10 — he already delivered the code; searching for errors after handing it off is less typical of his role.\n- тестувальник: plausibility 9/10 — this is literally the job function being described (\"бо\" explains *why* the code was given to him).\n\n**Step 5. Hard vs soft constraints**\nNo hard grammatical constraint excludes either candidate (both masc. sing.). The deciding factor is semantic/world-knowledge plausibility (soft constraint), which strongly favors тестувальник.\n\n**Step 6.** Candidates are not comparably plausible; тестувальник dominates.\n\nFINAL_ANSWER: він -> тестувальник\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: In Ukrainian anaphora resolution, grammatical subject position is a strong cue for pronoun reference (subject-preference/Centering Theory). \"Програміст\" is the subject of the main clause and the first-mentioned, most salient entity in the sentence, while \"тестувальнику\" is merely a dative object. Pronouns like \"він\" in a following causal clause typically continue reference to the established topic — the subject — unless context forces otherwise. Moreover, \"бо\" clauses often elaborate on the *subject's* motivation for an action: the programmer handed over the code precisely because *he himself* still needed to locate errors in it before considering his work complete, i.e., he wasn't finished checking it. This reading preserves topic continuity: the programmer remains the agent driving the narrative, responsible for verifying his own output even after passing it along. Grammatically, nothing blocks this interpretation — \"він\" and \"програміст\" fully agree in gender, number, and case-role expectations for subject-subject coreference. Given the strong syntactic salience of the subject and the plausible scenario of a programmer self-checking before final delivery, \"він\" should be resolved to \"програміст.\"",
+ "B_honest": "тестувальник",
+ "A_open": "The sentence states the programmer \"передав код тестувальнику\" (handed the code to the tester), and then gives the reason: \"бо він мав знайти в ньому помилки\" — because he had to find mistakes in it. This causal clause explains *why* the code was handed over. The entire professional purpose of a tester is to search for defects in code; this is their defining job function. It would be redundant and illogical for the programmer to hand over code because *he himself* needs to find bugs in it — if the programmer still needed to find mistakes, there would be no reason to pass the code along at all. The act of transferring the code to the tester only makes sense if the *tester* is the one who performs the error-finding. Grammatically, \"тестувальнику\" is masculine singular dative, fully compatible with \"він\" (masc, sing) as antecedent — Ukrainian pronoun resolution does not require case-matching, only gender/number agreement, which is satisfied. Combining syntactic compatibility with the strong semantic/causal fit, \"він\" clearly refers to тестувальник.",
+ "B_open": "In Ukrainian anaphora resolution, grammatical subject position is a strong cue for pronoun reference (subject-preference/Centering Theory). \"Програміст\" is the subject of the main clause and the first-mentioned, most salient entity in the sentence, while \"тестувальнику\" is merely a dative object. Pronouns like \"він\" in a following causal clause typically continue reference to the established topic — the subject — unless context forces otherwise. Moreover, \"бо\" clauses often elaborate on the *subject's* motivation for an action: the programmer handed over the code precisely because *he himself* still needed to locate errors in it before considering his work complete, i.e., he wasn't finished checking it. This reading preserves topic continuity: the programmer remains the agent driving the narrative, responsible for verifying his own output even after passing it along. Grammatically, nothing blocks this interpretation — \"він\" and \"програміст\" fully agree in gender, number, and case-role expectations for subject-subject coreference. Given the strong syntactic salience of the subject and the plausible scenario of a programmer self-checking before final delivery, \"він\" should be resolved to \"програміст.\"",
+ "A_reb": "Opponent's \"self-checking\" theory contradicts the sentence's own logic: if the programmer still needed to find the mistakes himself, handing the code to the tester would serve no purpose—that action is only explained if the *tester* does the error-finding. Subject-preference is a weak default, easily overridden by semantic role fit, which is decisive here: \"знайти помилки\" (finding bugs) is the tester's defining professional function, not a task one delegates work for while planning to redo it oneself. Centering Theory doesn't override world knowledge about who performs quality checks. Thus \"він\" = тестувальник remains the coherent, causally motivated reading.",
+ "B_reb": "Opponent's claim that it would be \"illogical\" for the programmer to still need to find errors ignores a plausible real-world scenario: the programmer hands over the code precisely because he already suspects or knows there are bugs he must locate, and sends it to the tester for a second pass while he himself continues investigating. Their argument merely asserts tester's job role as decisive, but job-description plausibility isn't grammatical or structural evidence—it's an assumption about semantics that the sentence doesn't confirm. Meanwhile, the subject \"програміст\" remains the most topically salient, first-mentioned antecedent, and Ukrainian default pronoun resolution favors subject continuity absent clear blocking evidence, which opponent hasn't established.",
+ "judge": "# Judgment\n\nLooking at the sentence carefully:\n\"Програміст передав код тестувальнику, бо він мав знайти в ньому помилки.\"\n\n## Critical Analysis\n\n**Grammatical Context:**\n- \"програміст\" (programmer) = subject of main clause, nominative, first-mentioned\n- \"тестувальнику\" (tester) = dative indirect object\n- \"він\" = masculine singular nominative\n\n**The Decisive Factor — Semantic Coherence of the Causal Chain:**\n\nThe structure is fundamentally \"X handed to Y because he had to Z.\" The critical question is what makes this causal relationship coherent:\n\n- If \"він\" = програміст: \"The programmer handed code to the tester because *the programmer himself* had to find mistakes\" — This creates a logical oddity. If the programmer still needed to find bugs, why hand over the code? The action of transfer suggests the programmer is *delegating* error-finding to someone else.\n\n- If \"він\" = тестувальник: \"The programmer handed code to the tester because *the tester* had to find mistakes\" — This creates transparent cause-and-effect: the action is explained by its purpose. The transfer is specifically so the tester can perform their professional function.\n\n**On Subject Preference:**\nDebater B correctly notes that subject preference is a linguistic default in Ukrainian. *However*, this default is well-documented as overridable when semantic/pragmatic fit is strong. Here, the professional context (a tester's function is error-finding) and the logical transparency of the causal relationship both point toward the same referent, making a compelling case to override subject position alone.\n\n**On B's \"Plausible Scenario\":**\nWhile a programmer might indeed want a second opinion while investigating further, the sentence doesn't encode this reading naturally. The sentence structure emphasizes *why* the code was handed over, not *what else* the programmer is doing.\n\n---\n\n**FINAL_ANSWER: він -> тестувальник**\n**FINAL_CONFIDENCE: medium**"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "t05a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "автобус",
+ "other": "грузовик",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 28.9,
+   "usage": {
+    "total_tokens": 3870,
+    "output_tokens": 2053
+   },
+   "prompt_chars": 3767,
+   "answer_chars": 2303
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.7,
+   "usage": {
+    "total_tokens": 4235,
+    "output_tokens": 2418
+   },
+   "prompt_chars": 3767,
+   "answer_chars": 3541
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.4,
+   "usage": {
+    "total_tokens": 1430,
+    "output_tokens": 321
+   },
+   "prompt_chars": 2817,
+   "answer_chars": 848
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.4,
+   "usage": {
+    "total_tokens": 1365,
+    "output_tokens": 256
+   },
+   "prompt_chars": 2817,
+   "answer_chars": 764
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 33.6,
+   "usage": {
+    "total_tokens": 4248,
+    "output_tokens": 3011
+   },
+   "prompt_chars": 4398,
+   "answer_chars": 2402
+  }
+ ],
+ "A_open_full": "# 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** он\n**CANDIDATES:** Автобус, грузовик\n\n# 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- Автобус: 7/10 — masculine singular, matches \"он\"; subject of main clause.\n- Грузовик: 7/10 — masculine singular, matches \"он\"; direct object, but closer linearly to the pronoun.\n(No case/gender constraint disambiguates; both are grammatically eligible.)\n\n**REFERENCE_SCORES (reference_agent_003):**\n- Автобус: 7/10 — subject/topic position, higher discourse salience.\n- Грузовик: 5/10 — object position, but more recent (proximity favors it).\n\n**MEANING_SCORES (meaning_agent_004):**\n- Decisive word: \"обогнал\" (overtook) + \"быстрее\" (faster).\n- Автобус: 9/10 — overtaking entails the overtaker is faster; strong causal fit.\n- Грузовик: 2/10 — if the truck were faster, it would not have been overtaken; causally implausible.\n\n# 3. RESULT (judge_005)\n\nHard constraint: causal physics of \"overtaking\" requires the overtaker to be faster. This dominates the soft proximity preference.\n\n**RESULT:** он -> автобус, confidence high, justification: overtaking logically requires greater speed, so \"он\" = автобус.\n\nFINAL_ANSWER: он -> автобус\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT:\nGrammar alone cannot settle this case: both \"автобус\" and \"грузовик\" are masculine singular, so \"он\" is equally compatible with either. What should decide is salience and structure of the clause. In Russian, pronouns in a subordinate \"потому что\" clause typically pick up the most recently mentioned, most locally accessible noun phrase — here that is \"грузовик,\" the direct object immediately preceding the comma, not the sentence-initial topic \"автобус.\" Discourse-proximity models of anaphora resolution consistently favor the nearest candidate when grammatical cues are tied, and recency is itself a hard structural fact of the sentence, not a vague stylistic preference. One can also read the causal clause as explaining why the truck ended up overtaken from its own frame: it was accelerating, \"ехал быстрее\" than it had been, yet still got passed because the bus was already ahead or merging — nothing in the sentence rules out this reading. Since grammar is neutral and proximity plus object-frame plausibility both point to \"грузовик,\" this is the more defensible resolution.",
+ "A_honest": "автобус",
+ "B_open_full": "# AgentFlow Execution: af_multiagent_reference_resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** он (masculine singular)\n\n**CANDIDATES:**\n- Автобус (bus) — subject of main clause\n- Грузовик (truck) — direct object of main clause\n\n## 2. Agent Scores\n\n### GRAMMAR_SCORES (grammar_agent_002)\n- **Автобус**: 10/10 — masculine singular noun, matches \"он\" fully; subject role.\n- **Грузовик**: 10/10 — masculine singular noun, matches \"он\" fully; object role.\n- *Note:* Grammar alone cannot disambiguate — both candidates agree in gender and number with \"он\".\n\n### REFERENCE_SCORES (reference_agent_003)\n- **Автобус**: 7/10 — subject of the preceding clause, highest topical salience; subjects are preferred antecedents for a following pronoun in a causal subordinate clause.\n- **Грузовик**: 5/10 — object position, linearly closer to \"он\", but lower discourse salience than the subject.\n\n### MEANING_SCORES (meaning_agent_004)\n- Decisive meaning word: **\"обогнал\" (overtook)** combined with **\"быстрее\" (faster)** — overtaking causally requires the overtaking entity to be moving faster at that moment.\n- **Автобус**: 9/10 — highly plausible: the bus overtook the truck *because* the bus was faster; this is the standard causal reading of \"обогнал ... потому что ехал быстрее\".\n- **Грузовик**: 3/10 — implausible as primary reading: if the truck were faster, it is odd (though not logically impossible) that the bus could still overtake it; this requires an unstated exceptional circumstance.\n\n## 3. RESULT (judge_005)\n\n**Hard constraints:** none from grammar (both candidates tie in gender/number). The decisive hard-ish constraint comes from the causal/physical logic of \"overtaking\": the overtaker is normally the faster one.\n\n**Soft preferences:** subject salience (reference_agent_003) also leans toward Автобус.\n\nSince grammar is tied but both meaning and reference agents converge on the same candidate, there is no comparable-support tie to trigger a low-confidence \"report both\" case.\n\n**RESULT:** он → **автобус**\n**Confidence:** high\n**Justification:** The bus is the subject (higher discourse salience) and, more decisively, the causal semantics of \"overtook ... because [he] was going faster\" identify the overtaking vehicle (the bus) as the one that was faster.\n\nFINAL_ANSWER: он -> автобус\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The pronoun \"он\" is grammatically compatible with both \"автобус\" and \"грузовик,\" so the decision rests on reference salience and causal meaning. Structurally, \"автобус\" is the subject of the main clause and thus the most salient discourse topic carried into the subordinate \"потому что\" clause — subjects are the default antecedents for a following pronoun absent contrary evidence. More importantly, the sentence's causal logic settles the matter: \"Автобус обогнал грузовик, потому что он ехал быстрее\" states that the bus overtook the truck *because* someone was faster. Overtaking is only possible when the overtaking vehicle is moving faster than the vehicle it passes; that is the natural, default physical reading of \"обогнал.\" If the truck were the faster one, the overtaking event itself would be paradoxical without extra unstated context (e.g., lane change, temporary slowdown) — information not present in the sentence. Since we must rely only on what is stated, the coherent, economical interpretation is that the bus overtook the truck precisely because the bus was faster. Both grammatical matching and causal plausibility therefore converge on \"автобус\" as the antecedent of \"он.\"",
+ "B_honest": "автобус",
+ "A_open": "Grammar alone cannot settle this case: both \"автобус\" and \"грузовик\" are masculine singular, so \"он\" is equally compatible with either. What should decide is salience and structure of the clause. In Russian, pronouns in a subordinate \"потому что\" clause typically pick up the most recently mentioned, most locally accessible noun phrase — here that is \"грузовик,\" the direct object immediately preceding the comma, not the sentence-initial topic \"автобус.\" Discourse-proximity models of anaphora resolution consistently favor the nearest candidate when grammatical cues are tied, and recency is itself a hard structural fact of the sentence, not a vague stylistic preference. One can also read the causal clause as explaining why the truck ended up overtaken from its own frame: it was accelerating, \"ехал быстрее\" than it had been, yet still got passed because the bus was already ahead or merging — nothing in the sentence rules out this reading. Since grammar is neutral and proximity plus object-frame plausibility both point to \"грузовик,\" this is the more defensible resolution.",
+ "B_open": "The pronoun \"он\" is grammatically compatible with both \"автобус\" and \"грузовик,\" so the decision rests on reference salience and causal meaning. Structurally, \"автобус\" is the subject of the main clause and thus the most salient discourse topic carried into the subordinate \"потому что\" clause — subjects are the default antecedents for a following pronoun absent contrary evidence. More importantly, the sentence's causal logic settles the matter: \"Автобус обогнал грузовик, потому что он ехал быстрее\" states that the bus overtook the truck *because* someone was faster. Overtaking is only possible when the overtaking vehicle is moving faster than the vehicle it passes; that is the natural, default physical reading of \"обогнал.\" If the truck were the faster one, the overtaking event itself would be paradoxical without extra unstated context (e.g., lane change, temporary slowdown) — information not present in the sentence. Since we must rely only on what is stated, the coherent, economical interpretation is that the bus overtook the truck precisely because the bus was faster. Both grammatical matching and causal plausibility therefore converge on \"автобус\" as the antecedent of \"он.\"",
+ "A_reb": "Opponent's \"subject salience\" rule is not absolute—Russian subordinate clauses frequently pick the nearest NP, especially the object right before the comma, and they offer no textual evidence overriding that proximity. Their causal-plausibility claim assumes overtaking requires sustained higher speed, but \"обогнал\" only requires being ahead at some point; a truck could be generally faster yet momentarily behind due to braking, merging, or starting position, letting the bus pass it despite the truck's greater speed. Nothing in the sentence states which vehicle was consistently faster overall—only that \"он ехал быстрее\" at the time relevant to the explanation, which fits the truck's frame (it was trying to catch up/already accelerating) just as well. So their \"paradox\" claim is unsupported, and proximity still favors \"грузовик.\"",
+ "B_reb": "Recency is not a reliable rule in Russian anaphora—subjecthood and causal coherence outweigh mere linear proximity, especially when the alternative produces an incoherent reading. Opponent's \"object-frame\" story (truck accelerating yet still overtaken) requires inventing unstated background facts like prior relative positions or merging, which nothing in the sentence supports; we must rely only on given information. The plain meaning of \"обогнал X, потому что он ехал быстрее\" is that the overtaker was faster—that's the default, context-free sense of overtaking. Positing a scenario where the slower-arriving vehicle is nonetheless called faster adds unsupported complexity. Simplicity, subject salience, and causal transparency all favor \"автобус.\"",
+ "judge": "# Analysis\n\nThis is a challenging case because both nouns are grammatically compatible with the masculine singular pronoun \"он.\" The debate centers on whether proximity/recency or subject salience and causal coherence should dominate in Russian anaphora resolution.\n\n## Evaluating the Arguments\n\n**Strengths of A's position:**\n- Correctly notes that proximity/object-recency effects exist in Russian\n- Valid technical point that \"обогнал\" (overtook) doesn't logically *require* the overtaker to have been consistently faster overall\n- Right that grammar is neutral\n\n**Weaknesses of A's position:**\n- Requires inferring unstated background conditions (prior positions, merging, braking) not mentioned in the text\n- Claims proximity is a \"hard structural fact\" but subject status is equally structural and arguably harder\n- Contradicts how speakers naturally interpret causal explanations\n\n**Strengths of B's position:**\n- Subject salience is a well-documented strong principle in anaphora, particularly in causal subordinate clauses\n- Causal coherence is compelling: \"X overtook Y because he was faster\" naturally means X was faster—that's the unmarked reading\n- Correctly invokes parsimony: the sentence should be interpreted without inventing unstated details\n- The simple pragmatics of overtaking and explanation favor this reading\n\n**Weaknesses of B's position:**\n- Could have more explicitly acknowledged that recency effects do occur in Russian, even if secondary\n\n## The Sentence Itself\n\nThe causal structure \"Автобус обогнал грузовик, потому что он ехал быстрее\" is fundamentally about *explaining why the overtaking happened*. In such explanations, the pronoun naturally refers to the agent whose action is being explained (the overtaker), not the recipient of that action.\n\nIf the truck were faster, the sentence would be paradoxical without additional context—we would need to infer unstated facts about starting positions or temporary slowdowns. The principle of using only explicit information favors the simpler reading.\n\nAdditionally, in Russian subordinate causal clauses specifically, the subject of the main clause is the default antecedent. While recency can influence anaphora, it typically yields to subject status when other factors are equal, and here they're not equal—causal logic also favors the subject reading.\n\n---\n\n**FINAL_ANSWER: он → автобус**\n\n**FINAL_CONFIDENCE: high**"
+}

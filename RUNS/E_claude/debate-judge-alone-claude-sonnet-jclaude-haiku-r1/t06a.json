@@ -1,0 +1,24 @@
+{
+ "id": "t06a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "ученица",
+ "other": "учительница",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 13.0,
+   "usage": {
+    "total_tokens": 1245,
+    "output_tokens": 957
+   },
+   "prompt_chars": 411,
+   "answer_chars": 1426
+  }
+ ],
+ "judge": "# Analysis\n\nLet me work through this Russian sentence:\n\n**Sentence:** \"Учительница отругала ученицу, потому что она опоздала на урок.\"\n(The teacher scolded the student because she arrived late to the lesson.)\n\n**Two female candidates:**\n1. учительница (teacher - subject of main clause)\n2. ученицу (student - direct object of main clause)\n\n**Key considerations:**\n\n1. **Proximity/Word Order:** The pronoun \"она\" appears immediately after \"ученицу\" (the student). In Russian, pronouns often refer to the nearest appropriate noun.\n\n2. **Logical Context:** The causal relationship demands \"она\" refer to the student. The sentence structure indicates: \"Because she was late → the teacher scolded her.\" It makes no logical sense for a teacher to scold a student because the teacher herself was late.\n\n3. **Syntactic Role:** While the subject (учительница) might typically be a likely antecedent, the semantic relationship here overrides this. The \"потому что\" (because) clause explains why the scolding occurred, making the latecomer the logical referent.\n\n4. **Real-world context:** In school situations, students arrive late to lessons; teachers do not typically arrive late to their own lessons and then get scolded by students.\n\n**Conclusion:** The pronoun \"она\" clearly refers to the student (ученица), as she is the one who was late, which prompted the teacher's scolding.\n\nFINAL_ANSWER: она -> ученица\nFINAL_CONFIDENCE: high"
+}

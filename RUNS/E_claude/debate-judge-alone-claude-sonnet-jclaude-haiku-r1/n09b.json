@@ -1,0 +1,24 @@
+{
+ "id": "n09b",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "отвір",
+ "other": "стілець",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 12.2,
+   "usage": {
+    "total_tokens": 1220,
+    "output_tokens": 932
+   },
+   "prompt_chars": 401,
+   "answer_chars": 1294
+  }
+ ],
+ "judge": "# Analysis\n\nLet me work through this Ukrainian sentence:\n\n**Sentence:** \"Стілець не проходив у дверний отвір, бо він був завузький.\"\n(Translation: \"The chair didn't fit through the door opening, because it was too narrow.\")\n\n**Key elements:**\n- \"Стілець\" (chair) - masculine noun\n- \"дверний отвір\" (door opening) - masculine noun phrase\n- \"він\" (it) - masculine pronoun, nominative case\n- \"завузький\" (too narrow) - predicate adjective\n\n**Weighing the candidates:**\n\n1. **If \"він\" = стілець (chair):** \"The chair didn't fit through the door opening, because the chair was too narrow.\" ✗ This is logically incoherent. A narrow chair would not struggle to fit through an opening.\n\n2. **If \"він\" = отвір (opening):** \"The chair didn't fit through the door opening, because the opening was too narrow.\" ✓ This is logically coherent and explains the causal relationship: the chair cannot pass because the opening is insufficiently wide.\n\n**Conclusion:**\n\nAlthough both nouns are masculine (grammatically allowing either reference), the semantic/logical context is decisive. The property of being \"завузький\" (too narrow) is a coherent cause for why a chair cannot fit through a door opening only when it refers to the opening itself, not the chair.\n\nFINAL_ANSWER: він -> отвір\nFINAL_CONFIDENCE: high"
+}

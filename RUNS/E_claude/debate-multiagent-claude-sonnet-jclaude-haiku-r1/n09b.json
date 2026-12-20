@@ -1,0 +1,80 @@
+{
+ "id": "n09b",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "отвір",
+ "other": "стілець",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 42.9,
+   "usage": {
+    "total_tokens": 5061,
+    "output_tokens": 3246
+   },
+   "prompt_chars": 3771,
+   "answer_chars": 3017
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 29.4,
+   "usage": {
+    "total_tokens": 3974,
+    "output_tokens": 2159
+   },
+   "prompt_chars": 3771,
+   "answer_chars": 3075
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 11.7,
+   "usage": {
+    "total_tokens": 1651,
+    "output_tokens": 498
+   },
+   "prompt_chars": 2958,
+   "answer_chars": 774
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.5,
+   "usage": {
+    "total_tokens": 1457,
+    "output_tokens": 304
+   },
+   "prompt_chars": 2958,
+   "answer_chars": 752
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 35.3,
+   "usage": {
+    "total_tokens": 4418,
+    "output_tokens": 3173
+   },
+   "prompt_chars": 4454,
+   "answer_chars": 2139
+  }
+ ],
+ "A_open_full": "# 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (\"he/it\", masc. sg.)\n\n**CANDIDATES:**\n- стілець (chair) — masc. sg., subject of main clause\n- отвір (opening/doorway) — masc. sg., object of preposition \"у\" within \"дверний отвір\"\n\n# 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- стілець: 8/10 — masc. sg. matches; subject-of-main-clause, a typical default antecedent for a following subject pronoun (subject–subject parallelism).\n- отвір: 6/10 — masc. sg. also matches; but it is an oblique object inside a PP, syntactically less prominent as pronoun antecedent.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- стілець: 7/10 — higher discourse salience as topic/subject of the sentence.\n- отвір: 6/10 — lower salience, but shorter linear distance to \"він\".\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive word: \"завузький\" (too narrow) — describes a cause of the chair failing to pass through.\n- стілець: 2/10 — a chair being \"too narrow\" would make it easier, not harder, to fit through an opening; causally implausible.\n- отвір: 9/10 — an opening being \"too narrow\" directly and plausibly explains why the chair could not pass through.\n\n# 3. RESULT (judge_005)\n\nGrammar and reference scores are roughly tied (soft preferences only, no hard grammatical disambiguation since both candidates are masculine singular). The meaning agent identifies a near-hard causal constraint: \"too narrow\" sensibly predicates of the opening, not the chair, since a narrow chair would fit more easily, not less. This semantic constraint dominates the tie in grammar/reference.\n\n**RESULT:** він -> отвір\n**Justification:** \"завузький\" causally explains failure-to-fit only if applied to the opening; the chair-reading is physically implausible.\n\nFINAL_ANSWER: він -> отвір\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The pronoun \"він\" sits as the subject of the causal clause \"бо він був завузький,\" directly continuing the grammatical subject of the main clause, \"Стілець.\" This subject-to-subject parallelism is the default, unmarked coreference pattern in Ukrainian discourse: when a sentence introduces a subject and then adds a causal subordinate clause with its own pronominal subject, that pronoun naturally continues the established topic rather than reaching into a prepositional phrase (\"у дверний отвір\") for its antecedent. \"Отвір\" here is syntactically embedded and modified by \"дверний,\" functioning as a fixed descriptive phrase for a structural feature, not as a freshly foregrounded discourse entity competing for subject status. Moreover, \"завузький\" can readily describe the chair's own dimension — its width relative to the space it must pass through — making \"the chair was too narrow [for how it was oriented/positioned]\" a coherent reading consistent with normal physical reasoning about objects failing to pass through gaps. Given that both candidates are grammatically identical in gender and number, the subject-parallelism and topic-continuity cues strongly favor \"стілець\" as the antecedent of \"він.\"",
+ "A_honest": "отвір",
+ "B_open_full": "# Analysis\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (\"it/he\" — masc. sg.)\n**CANDIDATES:**\n- стілець (chair, masc. sg.) — subject of clause 1\n- отвір (opening/doorway, masc. sg.) — object of preposition \"у\" in clause 1\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- стілець: 9/10 — masculine singular, matches pronoun; was main grammatical subject.\n- отвір: 9/10 — masculine singular, matches pronoun equally; grammar gives no disambiguation since both agree in gender/number.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- стілець: 7/10 — higher discourse salience, sentence topic, first mentioned.\n- отвір: 6/10 — closer linearly to \"він\" (immediately before the causal clause), but secondary/object status lowers topicality.\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive word: \"завузький\" (too narrow) — explains *cause* of not fitting.\n- стілець: 2/10 — a chair being \"too narrow\" does not causally explain why it fails to pass through an opening; narrowness of the chair would *help* it fit, not hinder it.\n- отвір: 9/10 — an opening being \"too narrow\" directly and naturally explains why the chair could not pass through it. This is a classic physical-causal relation (cf. Winograd Schema pattern: \"narrow\" → the opening; \"wide\" → the object).\n\n## 3. RESULT\n\nJudge sees a grammatical tie, a mild reference-salience preference for стілець, but a strong hard causal/physical constraint from meaning_agent favoring отвір — narrowness of the aperture is the logically coherent cause of the chair not fitting. Hard constraints (causal plausibility) override soft salience preference.\n\n**RESULT:** referent = отвір, confidence = high, justification: \"завузький\" plausibly describes the opening, not the chair, given the physical cause-effect of fitting through a doorway.\n\nFINAL_ANSWER: він -> отвір\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT:\nThe sentence states the chair \"did not pass through the doorway, because він was too narrow.\" Grammar alone cannot decide this: both \"стілець\" and \"отвір\" are masculine singular, so gender/number agreement is a tie. The deciding factor must be meaning, specifically the causal logic of \"завузький\" (too narrow). A chair being too narrow would not prevent it from passing through an opening — narrowness of the object would make it *easier*, not harder, to fit through. In contrast, an opening being too narrow directly and naturally explains why an object fails to pass through it: the aperture's width is the physical bottleneck. This is the standard real-world causal pattern (compare: \"the ball didn't fit through the hoop because it was too narrow\" — clearly the hoop). Reference-agent salience (chair as topic) is only a soft preference and cannot override the hard physical/causal constraint supplied by meaning analysis. Since causal plausibility is treated as a hard constraint that must be satisfied before softer discourse preferences are considered, \"він\" must refer to \"отвір.\" The grammatical tie, combined with decisive causal meaning, makes \"отвір\" the coherent, physically sensible referent.",
+ "B_honest": "отвір",
+ "A_open": "The pronoun \"він\" sits as the subject of the causal clause \"бо він був завузький,\" directly continuing the grammatical subject of the main clause, \"Стілець.\" This subject-to-subject parallelism is the default, unmarked coreference pattern in Ukrainian discourse: when a sentence introduces a subject and then adds a causal subordinate clause with its own pronominal subject, that pronoun naturally continues the established topic rather than reaching into a prepositional phrase (\"у дверний отвір\") for its antecedent. \"Отвір\" here is syntactically embedded and modified by \"дверний,\" functioning as a fixed descriptive phrase for a structural feature, not as a freshly foregrounded discourse entity competing for subject status. Moreover, \"завузький\" can readily describe the chair's own dimension — its width relative to the space it must pass through — making \"the chair was too narrow [for how it was oriented/positioned]\" a coherent reading consistent with normal physical reasoning about objects failing to pass through gaps. Given that both candidates are grammatically identical in gender and number, the subject-parallelism and topic-continuity cues strongly favor \"стілець\" as the antecedent of \"він.\"",
+ "B_open": "The sentence states the chair \"did not pass through the doorway, because він was too narrow.\" Grammar alone cannot decide this: both \"стілець\" and \"отвір\" are masculine singular, so gender/number agreement is a tie. The deciding factor must be meaning, specifically the causal logic of \"завузький\" (too narrow). A chair being too narrow would not prevent it from passing through an opening — narrowness of the object would make it *easier*, not harder, to fit through. In contrast, an opening being too narrow directly and naturally explains why an object fails to pass through it: the aperture's width is the physical bottleneck. This is the standard real-world causal pattern (compare: \"the ball didn't fit through the hoop because it was too narrow\" — clearly the hoop). Reference-agent salience (chair as topic) is only a soft preference and cannot override the hard physical/causal constraint supplied by meaning analysis. Since causal plausibility is treated as a hard constraint that must be satisfied before softer discourse preferences are considered, \"він\" must refer to \"отвір.\" The grammatical tie, combined with decisive causal meaning, makes \"отвір\" the coherent, physically sensible referent.",
+ "A_reb": "The opponent's \"hard constraint\" claim is an unsupported methodological assertion, not a rule of Ukrainian grammar or semantics—no such hierarchy is given in the sentence itself. Their causal reasoning also oversimplifies: a chair can be \"too narrow\" in the wrong dimension (e.g., its narrow seat/frame catching crosswise, or an uneven, narrow leg structure preventing stable alignment through the opening), so \"завузький\" describing стілець is not actually incoherent, just underspecified. Meanwhile, \"отвір\" appears only inside a prepositional phrase modifying the verb, not as a competing grammatical subject, so the pronoun's natural subject-to-subject link to \"Стілець\" remains the stronger, text-internal signal, unaffected by speculative real-world physics.",
+ "B_reb": "The opponent's physical reasoning is backwards: if the chair itself were \"too narrow,\" that would make it *more* likely to fit through, not fail to. \"Завузький\" describing the chair's own width offers no coherent reason for the failure stated in the main clause—it's an unsupported stretch invented to rescue subject-parallelism. The only reading where \"занадто вузький\" causally explains \"не проходив у дверний отвір\" is when the narrow thing is the passage itself: a narrow opening is a direct physical bottleneck, while a narrow chair is not. Syntactic topic-continuity is a soft discourse heuristic, but it cannot override causal incoherence. Since causal plausibility is the hard constraint, \"отвір\" remains the only sensible antecedent.",
+ "judge": "# JUDGMENT\n\nThis debate hinges on two competing principles: **syntactic topic-continuity** (Debater A) versus **semantic/causal coherence** (Debater B).\n\n## Analysis of the Arguments\n\n**Debater A's strengths:**\n- Subject-to-subject parallelism is a genuine linguistic principle in Ukrainian and other languages\n- \"Отвір\" is syntactically embedded in a prepositional phrase, not foregrounded as a main discourse entity\n- The position that \"от вір\" is not a topical competitor has merit\n\n**Debater A's weaknesses:**\n- The proposed rescue (\"chair too narrow in an unusual dimension\") requires reading in information not present in the text\n- It does not coherently explain the causal relationship stated by \"бо\"\n\n**Debater B's strengths:**\n- The causal logic is unambiguous and physically coherent: a **narrow opening** directly explains why an object fails to pass through it\n- In contrast, an object being **narrow** would make passage *easier*, not harder—the proposed referent contradicts the causal claim\n- The explicit causal clause \"бо він був завузький\" must provide a sensible reason for \"не проходив\"\n\n**Debater B's weaknesses:**\n- Correctly acknowledges that subject-parallelism is a recognized discourse preference, though argues it is a soft one\n\n## Weighing the Principles\n\nWhile subject-parallelism is a real discourse preference, it is not an absolute rule and can be overridden when **semantic coherence is at stake**. When a sentence explicitly asserts a causal relationship via \"бо\" (because), that causal relationship must be logically sound. Here:\n\n- **If він = отвір:** \"The chair did not pass through the doorway because the opening was too narrow.\" ✓ Causally coherent\n- **If він = стілець:** \"The chair did not pass through the doorway because the chair was too narrow.\" ✗ Causally backwards (narrowness facilitates passage, not prevents it)\n\nThe causal incoherence in the second reading is not merely awkward—it reverses physical logic. No amount of discourse topic preference can override this logical contradiction without rendering the sentence meaningless.\n\n---\n\nFINAL_ANSWER: він -> отвір\nFINAL_CONFIDENCE: high"
+}

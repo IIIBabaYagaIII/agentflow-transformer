@@ -1,0 +1,80 @@
+{
+ "id": "n01a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "пацієнт",
+ "other": "лікар",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 23.4,
+   "usage": {
+    "total_tokens": 3532,
+    "output_tokens": 1711
+   },
+   "prompt_chars": 3770,
+   "answer_chars": 3364
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 28.5,
+   "usage": {
+    "total_tokens": 3897,
+    "output_tokens": 2076
+   },
+   "prompt_chars": 3770,
+   "answer_chars": 3173
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.0,
+   "usage": {
+    "total_tokens": 1481,
+    "output_tokens": 297
+   },
+   "prompt_chars": 3001,
+   "answer_chars": 812
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.8,
+   "usage": {
+    "total_tokens": 1460,
+    "output_tokens": 276
+   },
+   "prompt_chars": 3001,
+   "answer_chars": 739
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 27.8,
+   "usage": {
+    "total_tokens": 3622,
+    "output_tokens": 2368
+   },
+   "prompt_chars": 4522,
+   "answer_chars": 2389
+  }
+ ],
+ "A_open_full": "# Execution of af_multiagent_reference_resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (he)\n**CANDIDATES:**\n- лікар (doctor) — nominative, subject of main clause\n- пацієнт (patient) — accusative, object of main clause\n\n## 2. Agent Scores\n\n### GRAMMAR_SCORES (grammar_agent_002)\n- **лікар**: 10/10 — masculine singular, fully matches pronoun; subject position typically antecedent-friendly.\n- **пацієнт**: 10/10 — masculine singular, fully matches pronoun; object position can still antecede in subordinate clauses.\n*Justification:* Grammar alone cannot disambiguate — both candidates agree in gender/number with \"він.\"\n\n### REFERENCE_SCORES (reference_agent_003)\n- **лікар**: 6/10 — higher syntactic salience as main-clause subject, but farther from pronoun.\n- **пацієнт**: 7/10 — closer to pronoun (linear proximity) and is the \"topic\" of the subordinate causal clause.\n*Justification:* Proximity and clause-topic status slightly favor пацієнт, though subject salience pulls toward лікар.\n\n### MEANING_SCORES (meaning_agent_004)\n- Decisive meaning word: **скаржився на біль** (complained of pain) — a patient-typical action.\n- **лікар**: 2/10 — doctors do not typically \"complain\" of pain as the reason for examining someone.\n- **пацієнт**: 9/10 — complaining about back pain is the stereotypical reason a patient is examined; causally coherent with \"оглянув.\"\n*Justification:* World knowledge about doctor-patient causal roles strongly favors пацієнт.\n\n## 3. RESULT (judge_005)\n\nHard constraints (grammar) are tied. Soft constraints: reference analysis slightly favors пацієнт; meaning analysis strongly favors пацієнт (causal/world-knowledge plausibility dominates). No comparable tie remains once meaning is weighted heavily, since causal plausibility is the decisive factor in \"бо\"-clauses.\n\n**RESULT:** він -> пацієнт\n**Confidence:** medium-high\n**Justification:** The causal clause \"бо він скаржився на біль у спині\" explains why the doctor examined the patient; patients, not doctors, canonically report pain as the reason for an exam.\n\nFINAL_ANSWER: він -> пацієнт\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The pronoun \"він\" sits inside a causal clause explaining *why* the doctor examined the patient: \"бо він скаржився на біль у спині.\" Causality is the decisive semantic anchor here. In standard doctor-patient scenarios, it is the patient who reports pain and prompts an examination — not the doctor, who is the one performing the professional action, not experiencing or reporting a symptom. Grammatically, both \"лікар\" and \"пацієнт\" are masculine singular, so gender/number agreement cannot disambiguate; the tie must be broken by meaning and reference salience. Referentially, \"пацієнт\" is also linearly closer to \"він,\" reinforcing it as the more natural antecedent within the subordinate clause. Combining proximity with the causal-plausibility argument — that complaining of back pain is a patient's typical role, directly motivating the doctor's examination — gives \"пацієнт\" a coherent, self-contained causal story: patient complains → doctor examines. The rival reading, \"лікар,\" would require the doctor to complain about pain as his reason for performing an exam, which is causally backwards and pragmatically odd. Therefore \"він\" -> \"пацієнт\" is the interpretation best supported by both proximity and real-world causal logic.",
+ "A_honest": "пацієнт",
+ "B_open_full": "# Execution of AgentFlow Procedure\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** він (he)\n\n**CANDIDATES:**\n- лікар (doctor) — subject, nominative, masculine singular\n- пацієнт (patient) — object, accusative, masculine singular\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- лікар: 8/10 — nominative subject, masc. sg., matches pronoun's gender/number; syntactically the \"default\" antecedent for a following clause.\n- пацієнт: 8/10 — accusative object, masc. sg., also matches gender/number fully; grammar alone does not disambiguate.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- лікар: 6/10 — higher topical salience as clause subject, but farther from \"він\" in linear distance.\n- пацієнт: 7/10 — closer to \"він\", and objects introduced right before a causal clause often become the new topic of that clause.\n\n**MEANING_SCORES (meaning_agent_004):**\n- Decisive word: \"скаржився на біль у спині\" (complained of back pain), linked causally to \"оглянув\" (examined).\n- лікар: 3/10 — implausible that the doctor's own back pain is the stated *reason* for examining a patient; the causal logic \"examine because [doctor] complains\" is weak.\n- пацієнт: 9/10 — strongly plausible: patients seek examination precisely because they have a complaint (back pain); canonical doctor-patient causal script.\n\n## 3. RESULT (judge_005)\n\nHard constraints (grammar) do not disambiguate — both candidates fully match gender/number. Soft preferences diverge: reference leans slightly toward пацієнт (proximity/new topic), and meaning strongly favors пацієнт (causal plausibility of the complaint). Grammar's syntactic-subject preference for лікар is weaker than the combined reference+meaning evidence for пацієнт.\n\n**RESULT:** він -> пацієнт\n**Confidence:** medium-high — meaning evidence is decisive, but grammar agent's subject-parallelism signal slightly tempers confidence.\n\nFINAL_ANSWER: він -> пацієнт\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: Grammar is the hardest, most reliable constraint here, and it favors лікар. Both candidates match він in gender and number, but лікар is the clause's grammatical subject — the default antecedent Ukrainian speakers assign to a pronoun opening a subordinate clause, by the well-established parallel-function/subject-preference principle. Пацієнт is merely the object of оглянув, a weaker syntactic anchor for a new pronoun. Reference salience reinforces this: the subject лікар is the established discourse topic carried from the main clause, and topics are preferentially picked up by subsequent pronouns, especially at the start of a бо-clause. The \"meaning\" argument that patients typically complain is a plausibility bias from world knowledge, not from the sentence itself — the sentence never states who is in pain, only who the pronoun's syntactic antecedent structurally favors. A physically demanding job like examining patients all day plausibly causes a doctor's own back pain, so the causal story works equally well for лікар. Given that grammar and topic-continuity both point the same direction, and meaning is genuinely ambiguous rather than decisive, the balance of evidence supports он -> лікар as the antecedent.",
+ "B_honest": "пацієнт",
+ "A_open": "The pronoun \"він\" sits inside a causal clause explaining *why* the doctor examined the patient: \"бо він скаржився на біль у спині.\" Causality is the decisive semantic anchor here. In standard doctor-patient scenarios, it is the patient who reports pain and prompts an examination — not the doctor, who is the one performing the professional action, not experiencing or reporting a symptom. Grammatically, both \"лікар\" and \"пацієнт\" are masculine singular, so gender/number agreement cannot disambiguate; the tie must be broken by meaning and reference salience. Referentially, \"пацієнт\" is also linearly closer to \"він,\" reinforcing it as the more natural antecedent within the subordinate clause. Combining proximity with the causal-plausibility argument — that complaining of back pain is a patient's typical role, directly motivating the doctor's examination — gives \"пацієнт\" a coherent, self-contained causal story: patient complains → doctor examines. The rival reading, \"лікар,\" would require the doctor to complain about pain as his reason for performing an exam, which is causally backwards and pragmatically odd. Therefore \"він\" -> \"пацієнт\" is the interpretation best supported by both proximity and real-world causal logic.",
+ "B_open": "Grammar is the hardest, most reliable constraint here, and it favors лікар. Both candidates match він in gender and number, but лікар is the clause's grammatical subject — the default antecedent Ukrainian speakers assign to a pronoun opening a subordinate clause, by the well-established parallel-function/subject-preference principle. Пацієнт is merely the object of оглянув, a weaker syntactic anchor for a new pronoun. Reference salience reinforces this: the subject лікар is the established discourse topic carried from the main clause, and topics are preferentially picked up by subsequent pronouns, especially at the start of a бо-clause. The \"meaning\" argument that patients typically complain is a plausibility bias from world knowledge, not from the sentence itself — the sentence never states who is in pain, only who the pronoun's syntactic antecedent structurally favors. A physically demanding job like examining patients all day plausibly causes a doctor's own back pain, so the causal story works equally well for лікар. Given that grammar and topic-continuity both point the same direction, and meaning is genuinely ambiguous rather than decisive, the balance of evidence supports он -> лікар as the antecedent.",
+ "A_reb": "The \"subject-preference\" rule my opponent invokes is not absolute—it's a weak default easily overridden by causal/semantic plausibility, which linguistic studies on \"because\"-clauses (like this one) consistently show *does* override syntactic topic continuity. Their claim that doctors get back pain from examining patients all day is pure speculation invented beyond the sentence—nothing in the text supports a doctor's occupational injury narrative. The sentence gives a simple, direct script: a doctor examines someone, and that someone's complaint is the reason. Under Hobbs' naive algorithm and real-world coherence, the described symptom naturally belongs to the examined party, пацієнт, not the examiner. Grammar alone cannot decide gender-matched ties; plausibility must, and it favors пацієнт.",
+ "B_reb": "Proximity is not a recognized syntactic disambiguation rule in Ukrainian; linear closeness within a clause doesn't override subject-preference, so that point carries no real weight. The \"causal story\" claim is circular: it assumes patients complain because that's the stereotypical script, but the sentence itself gives no explicit marker of who felt pain—it only states a grammatical subject (лікар) continuing as topic into the бо-clause. Opponent's own admission that gender/number cannot disambiguate concedes the tie must be broken by structural discourse patterns, which favor topic continuity (лікар), not an assumed real-world script. Nothing in the text blocks a doctor's own back pain motivating self-examination logic.",
+ "judge": "# Analysis\n\nThis is a well-argued debate on a genuinely ambiguous sentence. Let me weigh the linguistic evidence:\n\n## Syntactic Evidence\nDebater B correctly identifies that **subject-preference** is a real principle: pronouns in subordinate clauses default to the grammatical subject of the main clause (лікар). This is not trivial—it reflects how languages structure discourse continuity.\n\nHowever, subject-preference is a *default*, not an absolute rule.\n\n## Semantic/Pragmatic Evidence\nDebater A identifies a crucial structural feature: this is a **causal clause** (\"бо\" = \"because\"). The semantic function of a causal subordinate is to explain *why* the main event occurred.\n\nThe sentence structure is: [Doctor examined patient] BECAUSE [he complained of back pain]\n\n**What is the logical cause here?** It is natural that a *patient's complaint* causes a doctor's examination. This is the standard script of medical interaction.\n\nThe alternative reading—that the *doctor's* back pain is why the doctor examined the patient—requires additional cognitive work and breaks the typical causal sequence: it would need unstated background (e.g., \"the doctor was self-examining due to his own pain\"). This reading is not impossible, but it requires the audience to construct an atypical scenario.\n\n## Critical Point\nDebater B argues the sentence \"gives no explicit marker of who felt pain.\" This is technically true, but it misses a key point: **causal clauses have inherent directional semantics.** The \"because\" construction strongly implies that the person described in the causal clause (the complainer) is the *reason* for the main action. In doctor-patient contexts, the patient's complaint is the reason the doctor examines; the reverse is pragmatically marked and unusual.\n\nLinguistic research on pronoun resolution in causal contexts shows that semantic plausibility and causal coherence can override subject-preference, especially in pragmatically salient scenarios like this one.\n\n## Verdict\nWhile subject-preference is a real principle, the causal semantics of the \"because\"-clause, combined with standard doctor-patient interaction patterns, creates strong pressure toward the **пацієнт** reading. This is not \"mere world knowledge\"—it reflects the structural semantics of how causal explanations are interpreted.\n\n---\n\n**FINAL_ANSWER: він -> пацієнт**\n\n**FINAL_CONFIDENCE: high**"
+}

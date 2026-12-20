@@ -1,0 +1,24 @@
+{
+ "id": "n01a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "пацієнт",
+ "other": "лікар",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 14.4,
+   "usage": {
+    "total_tokens": 1422,
+    "output_tokens": 1128
+   },
+   "prompt_chars": 400,
+   "answer_chars": 1433
+  }
+ ],
+ "judge": "# Analysis of Pronoun Reference\n\n**Sentence:** Лікар оглянув пацієнта, бо він скаржився на біль у спині.\n\n**Translation:** \"The doctor examined the patient, because he complained of back pain.\"\n\n## Arguments Evaluation:\n\n**Structural argument (supporting \"лікар\"):**\n- \"Лікар\" (doctor) is the grammatical subject of the main clause\n- In formal syntax, pronouns sometimes refer back to the main clause subject\n- However, this rule is not absolute and can be overridden\n\n**Semantic/logical argument (supporting \"пацієнт\"):**\n- The statement says someone \"complained of back pain\" (скаржився на біль у спині)\n- Logically, the person who has back pain and complains about it would be the patient, not the doctor\n- The reason for examination (\"because he complained of back pain\") naturally applies to the person being examined\n- This interpretation makes immediate, intuitive sense in context\n\n**Pragmatic plausibility:**\n- \"Doctor examined patient because doctor complained of back pain\" is illogical and unnatural\n- \"Doctor examined patient because patient complained of back pain\" is the natural, expected scenario\n\n## Conclusion:\n\nThe semantic and pragmatic context overwhelmingly supports that \"він\" refers to the patient. Despite \"лікар\" being the structural subject, the content of what \"він\" did (complained of back pain) makes it unambiguous that the referent is the patient.\n\nFINAL_ANSWER: він -> пацієнт\nFINAL_CONFIDENCE: high"
+}

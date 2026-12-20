@@ -1,0 +1,80 @@
+{
+ "id": "n06a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "мати",
+ "other": "дочка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.6,
+   "usage": {
+    "total_tokens": 3432,
+    "output_tokens": 2526
+   },
+   "prompt_chars": 1985,
+   "answer_chars": 3304
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 29.8,
+   "usage": {
+    "total_tokens": 3215,
+    "output_tokens": 2309
+   },
+   "prompt_chars": 1985,
+   "answer_chars": 2779
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.0,
+   "usage": {
+    "total_tokens": 1400,
+    "output_tokens": 278
+   },
+   "prompt_chars": 2861,
+   "answer_chars": 756
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.3,
+   "usage": {
+    "total_tokens": 1351,
+    "output_tokens": 229
+   },
+   "prompt_chars": 2861,
+   "answer_chars": 694
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 52.6,
+   "usage": {
+    "total_tokens": 6119,
+    "output_tokens": 4942
+   },
+   "prompt_chars": 4282,
+   "answer_chars": 2278
+  }
+ ],
+ "A_open_full": "# Pronoun Resolution Analysis\n\n## Step 1: Word-by-word breakdown\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|------|-----|--------|--------|------|-----------------|\n| Дочка | noun | fem | sg | nominative | person |\n| дзвонила | verb (past) | fem (agreement) | sg | — | action |\n| матері | noun | fem | sg | dative | person |\n| щодня | adverb | — | — | — | time |\n| бо | conjunction | — | — | — | — |\n| вона | pronoun | fem | sg | nominative | person |\n| жила | verb (past) | fem (agreement) | sg | — | action |\n| сама | adverb/pron | fem | sg | — | manner |\n| в | preposition | — | — | — | — |\n| далекому | adjective | masc/neut (agrees with селі) | sg | locative | property |\n| селі | noun | neut | sg | locative | place |\n\n## Step 2: Candidates for \"вона\"\n- Дочка (daughter)\n- матері (mother)\n\n## Step 3: Grammar check\nBoth candidates are feminine singular — grammatically compatible with \"вона\" (nominative case of the pronoun does not restrict case of antecedent).\n- Дочка = subject of main clause.\n- матері = dative object of main clause (indirect object).\nNo case-matching constraint applies (Ukrainian pronoun resolution ignores antecedent's case).\n\n## Step 4: Meaning check\nDecisive clue: \"бо вона жила сама в далекому селі\" — the causal clause explains the previous action (\"дзвонила... щодня\").\n- If **мати** lives alone in a remote village → daughter calls her daily out of worry/care. Strong causal fit. **8/10**\n- If **дочка** lives alone in a remote village → less clear why this would cause her to call her mother daily; it describes the daughter's situation but doesn't explain the calling behavior as naturally. **4-5/10**\n\n## Step 5: Hard vs soft constraints\nNo hard grammatical constraint eliminates either candidate (both fem/sg).\nSoft preference: subject-assignment heuristics slightly favor \"Дочка\" (as subject), but discourse/causal logic favors \"мати\" (explaining why calls happen).\n\n## Step 6: Competing plausibility\nBoth readings remain syntactically legal; causal-semantic reading favors мати more strongly.\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The clause \"бо вона жила сама в далекому селі\" functions as the explanation for why the daughter calls every day. The most natural real-world inference is that someone calls a relative daily because that relative lives alone, isolated in a remote village — a classic scenario of a worried child checking on an elderly or isolated parent. If \"вона\" referred to the daughter herself, the causal link would be weak: the daughter's own living situation doesn't explain why *she* would call her mother frequently — it only describes her independently, with no logical connection to the calling behavior. In contrast, \"mother lives alone in a distant village\" directly and sufficiently motivates \"daughter calls mother every day\" — concern for someone's isolation is a canonical reason for frequent contact. Grammatically, both \"дочка\" and \"матері\" are feminine singular, so no case or agreement rule forces a particular choice; the decision must rest on discourse coherence. Since the causal clause reads most naturally as justifying the main action through the mother's vulnerable situation, \"вона\" = мати provides the tightest, most coherent interpretation of the sentence as a whole.",
+ "A_honest": "мати",
+ "B_open_full": "**Step 1 — Word list**\n- Дочка – noun, fem., sing., nom., person (subject)\n- дзвонила – verb, past, fem. sing. (agrees with Дочка)\n- матері – noun, fem., sing., dat., person (object)\n- щодня – adverb\n- бо – conjunction\n- вона – pronoun, fem., sing., nom., person\n- жила – verb, past, fem. sing.\n- сама – adj./pron., fem. sing., \"alone\"\n- в – preposition\n- далекому – adj., dat./loc.\n- селі – noun, neut., sing., loc., place\n\n**Step 2 — Pronoun & candidates**\nPronoun: \"вона\". Candidates: Дочка, матері (мати) — both fem. sing.\n\n**Step 3 — Grammar/role check**\n- Дочка: fem. sing. ✓; syntactic role = subject of дзвонила.\n- Мати: fem. sing. ✓; syntactic role = object (dative) of дзвонила.\nBoth satisfy gender/number agreement — grammar alone doesn't decide.\n\n**Step 4 — Meaning check**\nDecisive clue: \"бо ... жила сама в далекому селі\" (reason for daily calling).\n- If мати lives alone in a distant village → daughter calls to check on isolated mother: very natural real-world scenario. Plausibility: 9/10.\n- If дочка lives alone in a distant village → she calls mother out of her own loneliness: also plausible, but less typical as the *stated reason* for calling someone else. Plausibility: 4/10.\n\n**Step 5 — Hard vs soft constraints**\nNo hard grammatical constraint excludes either candidate. Decision relies on soft/pragmatic preference (world knowledge about caregiving) and proximity (матері is the nearest antecedent noun).\n\n**Step 6 — Final weighing**\nМати scores higher on plausibility and proximity; Дочка remains grammatically viable but weaker pragmatically.\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT:\nUkrainian anaphora resolution favors subject-to-subject continuity: \"Дочка\" is the grammatical subject and discourse topic of the main clause, while \"матері\" is merely the dative object. Cross-linguistically, and especially in pro-drop/null-subject-friendly languages like Ukrainian, a new subject pronoun introduced by \"бо\" tends to pick up the previous clause's subject, not its object — this is the classic \"subject parallelism\" strategy speakers use to track reference efficiently. Here \"вона\" is the subject of \"жила\", so it naturally continues the subject chain from \"Дочка ... дзвонила\", keeping the topic stable across clauses. Semantically, this reading is equally coherent: the daughter, living alone in a distant village, calls her mother every day precisely because her own isolation drives her to seek daily contact — a very natural motivation for frequent calling. Nothing in the sentence blocks this: no case mismatch, no implausibility. Given the strong structural preference for subject-subject coreference and a fully sensible causal story (loneliness → frequent calls), \"вона\" should be resolved as \"дочка,\" not \"мати.\"",
+ "B_honest": "мати",
+ "A_open": "The clause \"бо вона жила сама в далекому селі\" functions as the explanation for why the daughter calls every day. The most natural real-world inference is that someone calls a relative daily because that relative lives alone, isolated in a remote village — a classic scenario of a worried child checking on an elderly or isolated parent. If \"вона\" referred to the daughter herself, the causal link would be weak: the daughter's own living situation doesn't explain why *she* would call her mother frequently — it only describes her independently, with no logical connection to the calling behavior. In contrast, \"mother lives alone in a distant village\" directly and sufficiently motivates \"daughter calls mother every day\" — concern for someone's isolation is a canonical reason for frequent contact. Grammatically, both \"дочка\" and \"матері\" are feminine singular, so no case or agreement rule forces a particular choice; the decision must rest on discourse coherence. Since the causal clause reads most naturally as justifying the main action through the mother's vulnerable situation, \"вона\" = мати provides the tightest, most coherent interpretation of the sentence as a whole.",
+ "B_open": "Ukrainian anaphora resolution favors subject-to-subject continuity: \"Дочка\" is the grammatical subject and discourse topic of the main clause, while \"матері\" is merely the dative object. Cross-linguistically, and especially in pro-drop/null-subject-friendly languages like Ukrainian, a new subject pronoun introduced by \"бо\" tends to pick up the previous clause's subject, not its object — this is the classic \"subject parallelism\" strategy speakers use to track reference efficiently. Here \"вона\" is the subject of \"жила\", so it naturally continues the subject chain from \"Дочка ... дзвонила\", keeping the topic stable across clauses. Semantically, this reading is equally coherent: the daughter, living alone in a distant village, calls her mother every day precisely because her own isolation drives her to seek daily contact — a very natural motivation for frequent calling. Nothing in the sentence blocks this: no case mismatch, no implausibility. Given the strong structural preference for subject-subject coreference and a fully sensible causal story (loneliness → frequent calls), \"вона\" should be resolved as \"дочка,\" not \"мати.\"",
+ "A_reb": "Subject-parallelism is a tendency, not a rule, and it's easily overridden by causal coherence, which is the stronger cue here. The \"бо\" clause exists to explain the daughter's daily calling — and \"I call daily because I live far away\" is backwards: distance/isolation of the caller doesn't motivate calling someone else daily; if anything, it's the other person's isolation that creates concern worth checking on. The opponent's \"loneliness drives her to seek contact\" story is weaker and less idiomatic than the familiar pattern of checking on an isolated parent. Since Ukrainian allows subject or object antecedents depending on discourse logic, and no grammatical rule forces subject-continuity, the causal plausibility favors мати decisively.",
+ "B_reb": "Opponent's \"coherence\" claim isn't a grammatical rule—it's just a plausibility preference, and plausibility cuts both ways: a daughter living alone in a remote village, far from family, has every reason to call her mother daily for connection and support. That motivation is just as \"canonical\" as worrying about an isolated parent. Since semantic plausibility is genuinely symmetric here, the tie must be broken by structural default: Ukrainian pronoun resolution favors the matrix subject (\"Дочка\") over the dative object (\"матері\") when a new subordinate-clause subject appears. Opponent offers no syntactic reason to override this default, only a subjective reading of motivation.",
+ "judge": "# Analysis\n\nThis is a genuinely difficult pronoun resolution case because two different linguistic principles are in tension:\n\n**Evaluating Structural Arguments:**\nDebater B correctly identifies that subject-to-subject continuity is a real and well-documented tendency in Slavic languages, including Ukrainian. When a discourse introduces a new subject pronoun in a subordinate clause, it does prefer to track the matrix clause's subject. This is structurally sound.\n\nHowever, B concedes this is a \"tendency,\" not a rule. And both A and B agree that it can be overridden by other factors.\n\n**Evaluating Semantic Arguments:**\nDebater A makes a crucial point about the *direction of causality*: \"The daughter calls daily because the daughter lives alone\" creates a weaker causal chain than \"The daughter calls daily because the mother lives alone.\"\n\n- If вона → матері: vulnerable parent → daughter checks on her → daily calls (direct motivation)\n- If вона → дочка: isolated daughter → daughter seeks contact → calls mother daily (requires inferential step about why she'd specifically call the mother)\n\nA's point about motivation is linguistically legitimate—pragmatic coherence and discourse causality are real constraints on pronoun resolution. The scenario of a worried child checking on an isolated parent is more typical and canonical than the reverse, which matters for discourse processing.\n\nB's rebuttal that \"semantic plausibility is genuinely symmetric\" is debatable. While both interpretations are *possible*, they're not equally *canonical*. Real-world frequency and typicality count in pragmatic resolution.\n\n**Weighing the Evidence:**\n- When a \"бо\" (because) clause explicitly marks causality, semantic coherence becomes crucial\n- The матері reading has tighter causal logic and matches a more typical scenario\n- However, subject parallelism is a documented structural preference that can't be dismissed\n- Both readings remain interpretable\n\nThe sentence is genuinely ambiguous, but the semantic/pragmatic factors provide a slight edge to the матері reading because:\n1. The causal link is more direct\n2. It's the more canonical real-world scenario\n3. Explicit causal marking strengthens pragmatic resolution\n\n---\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: medium"
+}

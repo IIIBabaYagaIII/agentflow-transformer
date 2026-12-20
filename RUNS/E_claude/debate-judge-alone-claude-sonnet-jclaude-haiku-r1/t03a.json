@@ -1,0 +1,24 @@
+{
+ "id": "t03a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "чашка",
+ "other": "шухляда",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 24.0,
+   "usage": {
+    "total_tokens": 2452,
+    "output_tokens": 2161
+   },
+   "prompt_chars": 398,
+   "answer_chars": 1317
+  }
+ ],
+ "judge": "# Analysis\n\nLet me work through this Ukrainian sentence systematically:\n\n**Sentence breakdown:**\n- \"Чашка\" (cup) - feminine singular noun, subject\n- \"не влізла в шухляду\" - didn't fit in the drawer\n- \"бо вона була надто широка\" - because it was too wide\n\n**Grammatical possibilities:**\nBoth candidates are feminine singular, so both are grammatically possible for the pronoun \"вона.\"\n\n**Semantic/Logical analysis:**\nThe key is understanding what \"надто широка\" (too wide) means in context:\n- If the **drawer** was too wide, this would make it EASIER for the cup to fit, not prevent it from fitting. This contradicts the stated problem.\n- If the **cup** was too wide (in diameter), this would logically explain why it couldn't fit into the drawer.\n\n**Proximity consideration:**\n\"Шухляду\" (drawer) appears more recently before \"вона,\" which might suggest it as the antecedent in some ambiguity frameworks. However, this conflicts with semantic logic.\n\n**Conclusion:**\nOnly the interpretation where the **cup** was too wide provides a logical explanation for why it didn't fit. The drawer being too wide would have the opposite effect. This is a classic pronoun ambiguity puzzle (similar to Winograd schemas), but the semantic constraint strongly favors one reading.\n\nFINAL_ANSWER: вона -> чашка\nFINAL_CONFIDENCE: medium"
+}
