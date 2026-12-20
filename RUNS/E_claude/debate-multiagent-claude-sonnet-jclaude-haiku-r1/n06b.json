@@ -1,0 +1,80 @@
+{
+ "id": "n06b",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "дочка",
+ "other": "мати",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 33.5,
+   "usage": {
+    "total_tokens": 4315,
+    "output_tokens": 2493
+   },
+   "prompt_chars": 3772,
+   "answer_chars": 3204
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 29.4,
+   "usage": {
+    "total_tokens": 3971,
+    "output_tokens": 2149
+   },
+   "prompt_chars": 3772,
+   "answer_chars": 3242
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.8,
+   "usage": {
+    "total_tokens": 1591,
+    "output_tokens": 421
+   },
+   "prompt_chars": 3007,
+   "answer_chars": 725
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 11.0,
+   "usage": {
+    "total_tokens": 1553,
+    "output_tokens": 383
+   },
+   "prompt_chars": 3007,
+   "answer_chars": 681
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 28.6,
+   "usage": {
+    "total_tokens": 3740,
+    "output_tokens": 2459
+   },
+   "prompt_chars": 4384,
+   "answer_chars": 2124
+  }
+ ],
+ "A_open_full": "# Execution of af_multiagent_reference_resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона\n**CANDIDATES:** дочка (daughter), мати (mother)\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- дочка: 8/10 — nominative subject of the first clause; \"вона\" is itself a subject pronoun, so subject-subject parallelism is grammatically natural; gender/number match.\n- мати: 7/10 — correct gender/number (feminine singular) but appears only in dative case (матері) as an indirect object, weaker case-parallelism with a nominative pronoun.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- дочка: 7/10 — main-clause subject, typically the default antecedent for a following subject pronoun (subject-assignment strategy), despite being farther away.\n- мати: 6/10 — linearly closer to \"вона,\" which gives some proximity salience, but its object role weakens default pronoun assignment.\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive meaning word: \"сумувала за домом\" (missed home), linked by causal \"бо\" to the habitual action \"дзвонила... щодня.\"\n- дочка: 8/10 — highly plausible: a daughter living away from home would miss it and call often — a coherent causal chain.\n- мати: 4/10 — less plausible: a mother is usually the one living at home already, so \"missing home\" fits her less naturally.\n\n## 3. RESULT (judge_005)\n\nNo hard grammatical constraint eliminates either candidate (both match gender/number). Among soft preferences, reference and meaning agents both lean toward дочка, while grammar is roughly even with a slight edge to дочка via subject parallelism. Support is not perfectly one-sided, so confidence is not high, but the convergence of reference and meaning scores favors дочка over мати.\n\n**RESULT: referent = дочка; confidence = medium; justification = subject-parallelism plus the causal plausibility of \"missing home\" fitting a daughter living away rather than a mother presumably already at home.**\n\nFINAL_ANSWER: вона -> дочка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The pronoun \"вона\" most plausibly refers to \"дочка.\" Grammatically, \"вона\" is a nominative subject pronoun, and Ukrainian strongly favors subject-to-subject coreference: \"дочка\" is the subject of the first clause, while \"мати\" appears only in the dative case, as an object. This subject-parallelism is a well-known default strategy for resolving ambiguous pronouns. More decisively, the causal clause \"бо вона дуже сумувала за домом\" (\"because she missed home very much\") only makes full sense if it explains why someone would need to call home every day. A mother is ordinarily already at home — there is no reason for her to \"miss home.\" A daughter, however, who has moved away and therefore misses home, has a clear motive to phone daily. This causal coherence strongly favors \"дочка\" as the antecedent. Reference salience reinforces this: subjects of a sentence are the default anchors for subsequent pronouns, especially when a causal explanation follows. While \"мати\" is linearly closer to \"вона,\" proximity is a weaker cue than syntactic role and causal plausibility. Taken together, grammar, reference salience, and meaning all converge on \"дочка\" as the more natural and coherent referent.",
+ "A_honest": "дочка",
+ "B_open_full": "# Execution of AgentFlow Procedure\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (\"she\")\n**CANDIDATES:** дочка (\"daughter\"), мати/матері (\"mother\")\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- дочка: 7/10 — feminine singular nominative, matches \"вона\" in gender/number; subject of main clause.\n- мати: 7/10 — feminine singular, matches \"вона\" in gender/number; appears as dative object (матері) in main clause, but as antecedent would be nominative-compatible.\n- *No hard grammatical disambiguation: both candidates agree in gender and number.*\n\n**REFERENCE_SCORES (reference_agent_003):**\n- дочка: 7/10 — higher discourse salience as main-clause subject; subject-subject parallelism across clauses is a common anaphoric pattern.\n- мати: 6/10 — closer in linear distance to \"вона\" (recency effect), but is a non-subject (dative object), slightly weaker salience.\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive meaning word: \"сумувала за домом\" (missed/longed for home) — implies the subject is away from home.\n- дочка: 8/10 — highly plausible: calling home daily every day is typical behavior of someone who left home and misses it.\n- мати: 4/10 — less plausible: a mother is typically the one *at* home, so \"missing home\" fits her less naturally, unless she herself is displaced (not stated in sentence).\n\n## 3. RESULT (judge_005)\n\nNo hard grammatical constraint eliminates either candidate (both agree in gender/number). Soft preferences diverge: reference slightly favors дочка (subject parallelism) with a counter-pull from мати (recency); meaning strongly favors дочка (daily calling + missing home fits someone away from home). Combined score favors дочка.\n\n**RESULT:** referent = дочка\n**Justification:** Subject-parallelism and the \"missing home\" semantics both point to the daughter as the one who moved away and longs for home, which explains her daily calls.\n\nFINAL_ANSWER: вона -> дочка\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: The strongest signal in anaphora resolution is linear proximity combined with grammatical role continuity, and both favor \"мати.\" \"Матері\" is the nearest preceding noun to \"вона,\" and recency is a well-documented anaphoric default, especially in a subordinate clause introduced by \"бо,\" which typically explains something about the entity most recently acted upon. Here, \"дочка дзвонила матері\" — the mother is the person being called, and the causal clause answers *why the call happens*: because *she* (мати) missed home. This reading gives the sentence clear causal coherence — the daughter calls precisely because the mother is lonely/longing for connection to home and family, prompting daily outreach. If \"вона\" meant дочка, the clause would redundantly restate the subject's own motive without explaining the relational act of calling someone else. Grammar alone does not disambiguate, since both candidates share gender and number — but reference salience via proximity and the pragmatic logic of cause-and-effect both support мати. The daughter's repeated calling is best explained as a response to the mother's emotional state, not a description of the daughter's own homesickness. Thus мати is the more coherent, proximate, and causally satisfying antecedent.",
+ "B_honest": "дочка",
+ "A_open": "The pronoun \"вона\" most plausibly refers to \"дочка.\" Grammatically, \"вона\" is a nominative subject pronoun, and Ukrainian strongly favors subject-to-subject coreference: \"дочка\" is the subject of the first clause, while \"мати\" appears only in the dative case, as an object. This subject-parallelism is a well-known default strategy for resolving ambiguous pronouns. More decisively, the causal clause \"бо вона дуже сумувала за домом\" (\"because she missed home very much\") only makes full sense if it explains why someone would need to call home every day. A mother is ordinarily already at home — there is no reason for her to \"miss home.\" A daughter, however, who has moved away and therefore misses home, has a clear motive to phone daily. This causal coherence strongly favors \"дочка\" as the antecedent. Reference salience reinforces this: subjects of a sentence are the default anchors for subsequent pronouns, especially when a causal explanation follows. While \"мати\" is linearly closer to \"вона,\" proximity is a weaker cue than syntactic role and causal plausibility. Taken together, grammar, reference salience, and meaning all converge on \"дочка\" as the more natural and coherent referent.",
+ "B_open": "The strongest signal in anaphora resolution is linear proximity combined with grammatical role continuity, and both favor \"мати.\" \"Матері\" is the nearest preceding noun to \"вона,\" and recency is a well-documented anaphoric default, especially in a subordinate clause introduced by \"бо,\" which typically explains something about the entity most recently acted upon. Here, \"дочка дзвонила матері\" — the mother is the person being called, and the causal clause answers *why the call happens*: because *she* (мати) missed home. This reading gives the sentence clear causal coherence — the daughter calls precisely because the mother is lonely/longing for connection to home and family, prompting daily outreach. If \"вона\" meant дочка, the clause would redundantly restate the subject's own motive without explaining the relational act of calling someone else. Grammar alone does not disambiguate, since both candidates share gender and number — but reference salience via proximity and the pragmatic logic of cause-and-effect both support мати. The daughter's repeated calling is best explained as a response to the mother's emotional state, not a description of the daughter's own homesickness. Thus мати is the more coherent, proximate, and causally satisfying antecedent.",
+ "A_reb": "Opponent's proximity argument is weaker than subject-parallelism, and their causal reading misreads \"сумувати за домом\" (to miss home), not \"почуватися самotno\" (to feel lonely). A mother, living at home, cannot logically \"miss home\" — there's no entity to be homesick for if she's already there. Only the daughter, presumably away from home, fits this phrase. Opponent also calls the дочка-reading \"redundant,\" but explaining why the subject performs a daily action (because she misses home) is a standard, non-redundant causal structure, not restatement. Grammar (nominative subject continuity), word meaning (\"сумувати за домом\"), and discourse coherence all converge on дочка, outweighing mere linear proximity.",
+ "B_reb": "Opponent's \"subject-parallelism\" claim is not a grammatical rule in Ukrainian—pronouns freely corefer with dative objects, and no agreement feature distinguishes the candidates here. Their causal argument also assumes \"сумувала за домом\" must mean missing a physical location, but it equally fits a mother missing the lived-in, bustling household (\"дім\" as family life) now that her daughter has moved out—an \"empty nest\" longing that naturally explains why the daughter calls *every day*: she's responding to her mother's loneliness. Proximity to \"матері\" further supports this reading. Thus мати remains the more causally coherent and structurally supported antecedent.",
+ "judge": "# Analysis\n\nLet me carefully weigh the arguments against the actual sentence:\n\n**Sentence:** \"Дочка дзвонила матері щодня, бо вона дуже сумувала за домом.\"\n\n**Critical semantic fact:**\nThe phrase \"сумувала за домом\" (missed/longed for home) is the decisive constraint here. \n\n- For **вона = дочка**: Someone away from home misses it and calls home daily. This is straightforward and semantically natural.\n- For **вона = мати**: Someone living at home misses \"home.\" Even if we creatively interpret \"дім\" as the daughter's presence or family-life (the \"empty nest\" scenario Debater B proposes), this is a secondary, stretched reading. The literal meaning of \"miss home\" (сумувала за домом) presupposes the person is *not* at home.\n\nDebater B's rebuttal that \"дім\" could mean the bustling household is clever but requires reinterpreting the semantic content of the phrase. The more natural reading of \"miss home\" in a text assumes physical or personal distance from that home.\n\n**Grammatical considerations:**\n- Debater B correctly notes that subject-parallelism is not an absolute rule in Ukrainian, and pronouns do corefer with dative objects.\n- However, Debater A's point about subject-to-subject coreference (nominative to nominative) remains a documented linguistic preference, even if not binding.\n- Linear proximity favors мати, but this is typically a weaker cue than semantic fit.\n\n**Causal logic:**\nBoth interpretations can be made to work, but the straightforward reading is: \"The daughter misses home → the daughter calls home daily.\" The alternative requires treating the clause as explaining the mother's emotional state rather than the subject's direct motivation.\n\n**Verdict:**\nDebater A's position is stronger. The semantic constraint of \"сумувала за домом\" combined with grammatical subject-parallelism and straightforward causal logic creates a convergence of evidence that outweighs proximity. While Debater B's proximity and creative contextual arguments have merit, they cannot override the semantic implausibility of a person *at home* \"missing home.\"\n\nFINAL_ANSWER: вона -> дочка\nFINAL_CONFIDENCE: high"
+}

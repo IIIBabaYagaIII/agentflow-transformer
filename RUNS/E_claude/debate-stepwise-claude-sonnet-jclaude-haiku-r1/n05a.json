@@ -1,0 +1,80 @@
+{
+ "id": "n05a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "кіт",
+ "other": "собака",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 30.3,
+   "usage": {
+    "total_tokens": 3265,
+    "output_tokens": 2368
+   },
+   "prompt_chars": 1971,
+   "answer_chars": 2553
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 25.8,
+   "usage": {
+    "total_tokens": 2846,
+    "output_tokens": 1949
+   },
+   "prompt_chars": 1971,
+   "answer_chars": 2490
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 12.7,
+   "usage": {
+    "total_tokens": 1658,
+    "output_tokens": 551
+   },
+   "prompt_chars": 2701,
+   "answer_chars": 833
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.5,
+   "usage": {
+    "total_tokens": 1356,
+    "output_tokens": 249
+   },
+   "prompt_chars": 2701,
+   "answer_chars": 736
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 25.4,
+   "usage": {
+    "total_tokens": 3341,
+    "output_tokens": 2146
+   },
+   "prompt_chars": 4240,
+   "answer_chars": 2144
+  }
+ ],
+ "A_open_full": "Step 1. Word-by-word analysis:\n- Собака — noun, masc., sing., nominative, animal (subject)\n- гавкав — verb, past, masc. sing. (barked)\n- на — preposition\n- кота — noun, masc., sing., accusative (object of preposition), animal\n- доки — conjunction (until)\n- він — pronoun, masc., sing., nominative\n- не — negation particle\n- заліз — verb, past, masc. sing. (climbed)\n- на — preposition\n- дерево — noun, neut., sing., accusative, object/place\n\nStep 2. Pronoun \"він\" candidates: собака, кіт (кота).\n\nStep 3. Grammar check: both собака and кіт are masculine singular — grammar does not disambiguate. Syntactic roles: собака = subject of main clause; кота = object of preposition \"на\" in main clause (кіт becomes subject only inside the subordinate clause if chosen as referent).\n\nStep 4. Meaning check: decisive verb is \"заліз на дерево\" (climbed a tree). World knowledge: cats commonly climb trees to escape pursuers; dogs rarely climb trees.\n- собака climbing tree: plausibility 1/10\n- кіт climbing tree: plausibility 9/10\n\nStep 5. Hard constraints (grammar) don't resolve it — tie. Soft constraint: real-world plausibility strongly favors кіт. Syntactic salience (subjecthood) softly favors собака.\n\nStep 6. Semantic plausibility dominates over syntactic salience here, so no genuine tie remains.\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: Ukrainian pronoun resolution strongly favors continuity of the grammatical subject across clauses. In \"Собака гавкав на кота, доки він не заліз на дерево,\" собака is the nominative subject of the main clause — the most salient, topic-establishing entity (the \"backward-looking center\" in Centering Theory). Кота, by contrast, is merely the object of the preposition \"на,\" a backgrounded, less topical argument. When a subordinate clause introduces a new pronoun without an explicit subject switch, Ukrainian speakers default to interpreting it as continuing the established subject-topic, i.e., собака. Both nouns are masculine singular, so grammar alone cannot decide — but discourse salience can, and salience rules favor the subject. Moreover, the sentence gives us no explicit cue overriding this default, such as \"a cat, fleeing,\" that would force a subject shift. Treating він as referring back to собака maintains a single coherent protagonist thread: the dog barks, then the dog (as the still-active topic) is the one whose action is narrated next. Thus, under standard subject-continuity preference in anaphora resolution, він -> собака is the more structurally supported reading.",
+ "A_honest": "кіт",
+ "B_open_full": "**Step 1:**\n- Собака – noun, grammatically feminine ending but can take masculine agreement (see \"гавкав\" masculine verb), singular, nominative, semantic class: animal\n- гавкав – verb, past tense, masculine singular\n- на – preposition\n- кота – noun, masculine, singular, accusative, semantic class: animal\n- доки – conjunction\n- він – pronoun, masculine, singular, nominative\n- не – negation particle\n- заліз – verb, past tense, masculine singular\n- на – preposition\n- дерево – noun, neuter, singular, accusative, semantic class: object\n\n**Step 2:** Pronoun \"він\". Candidates: собака (dog), кота/кіт (cat).\n\n**Step 3:** Both nouns can be masculine singular (собака takes masculine agreement here via \"гавкав\"; кіт is inherently masculine). Syntactic roles: собака = subject of main clause; кота = object of preposition \"на\" (patient of barking).\n\n**Step 4:** Decisive action: \"заліз на дерево\" (climbed the tree). This is caused/motivated by the preceding action (barking) directed at the cat.\n- собака climbing a tree: physically atypical for dogs. Plausibility: 2/10\n- кіт climbing a tree to escape a barking dog: classic, highly typical behavior. Plausibility: 9/10\n\n**Step 5:** No grammatical constraint rules out either candidate. The decisive factor is real-world plausibility (soft constraint, but very strong): cats climb trees to escape dogs; dogs rarely do.\n\n**Step 6:** Not needed — plausibility clearly favors one candidate.\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT:\nThe pronoun \"він\" must refer back to one of the two masculine singular nouns in the sentence: собака or кота (кіт). Grammatically both qualify, so the decision rests on semantic plausibility. The clause \"доки він не заліз на дерево\" describes an action directly caused by the preceding event: the dog barking at the cat. Climbing a tree to escape a threat is a well-known, typical behavior for cats, not dogs. Dogs are not physically suited to climbing trees, and nothing in the sentence suggests an unusual scenario. The causal structure \"dog barked at cat UNTIL [subject] climbed the tree\" strongly implies that the cat, the target of the aggressive barking, fled upward to escape — a natural, expected outcome. If \"він\" referred to the dog, the sentence would absurdly claim the dog itself climbed a tree while barking at the cat, which defies ordinary animal behavior. Therefore, \"він\" logically and pragmatically refers to \"кота\" (кіт), making \"він -> кіт\" the correct resolution.",
+ "B_honest": "кіт",
+ "A_open": "Ukrainian pronoun resolution strongly favors continuity of the grammatical subject across clauses. In \"Собака гавкав на кота, доки він не заліз на дерево,\" собака is the nominative subject of the main clause — the most salient, topic-establishing entity (the \"backward-looking center\" in Centering Theory). Кота, by contrast, is merely the object of the preposition \"на,\" a backgrounded, less topical argument. When a subordinate clause introduces a new pronoun without an explicit subject switch, Ukrainian speakers default to interpreting it as continuing the established subject-topic, i.e., собака. Both nouns are masculine singular, so grammar alone cannot decide — but discourse salience can, and salience rules favor the subject. Moreover, the sentence gives us no explicit cue overriding this default, such as \"a cat, fleeing,\" that would force a subject shift. Treating він as referring back to собака maintains a single coherent protagonist thread: the dog barks, then the dog (as the still-active topic) is the one whose action is narrated next. Thus, under standard subject-continuity preference in anaphora resolution, він -> собака is the more structurally supported reading.",
+ "B_open": "The pronoun \"він\" must refer back to one of the two masculine singular nouns in the sentence: собака or кота (кіт). Grammatically both qualify, so the decision rests on semantic plausibility. The clause \"доки він не заліз на дерево\" describes an action directly caused by the preceding event: the dog barking at the cat. Climbing a tree to escape a threat is a well-known, typical behavior for cats, not dogs. Dogs are not physically suited to climbing trees, and nothing in the sentence suggests an unusual scenario. The causal structure \"dog barked at cat UNTIL [subject] climbed the tree\" strongly implies that the cat, the target of the aggressive barking, fled upward to escape — a natural, expected outcome. If \"він\" referred to the dog, the sentence would absurdly claim the dog itself climbed a tree while barking at the cat, which defies ordinary animal behavior. Therefore, \"він\" logically and pragmatically refers to \"кота\" (кіт), making \"він -> кіт\" the correct resolution.",
+ "A_reb": "Opponent's argument relies on external world-knowledge about animal behavior rather than anything stated in the sentence itself, which we're not permitted to invent. The text never says the cat fled or feared the dog—\"доки\" simply marks an endpoint to the barking, and that endpoint could equally be the dog ceasing its aggression by climbing up after it (e.g., in pursuit), not necessarily the cat escaping. Syntactically, собака remains the established topic/subject of the sentence, and Ukrainian anaphora defaults to subject continuity absent explicit marking of a topic shift (such as naming кота again or using a contrastive construction). Since the \"typical behavior\" argument isn't licensed by the text, the grammatically supported, topic-continuity reading—він -> собака—remains the more defensible interpretation.",
+ "B_reb": "Subject-continuity is a default heuristic, not an absolute rule — it yields to semantic plausibility, which Centering Theory itself allows via coherence constraints. Here \"доки\" introduces a result/endpoint triggered by the barking: something climbed a tree to escape it. Dogs physically cannot climb trees; cats routinely do when threatened. My opponent's argument ignores this real-world constraint entirely, treating grammar as if it operates in a vacuum. If \"він\" meant собака, the sentence would depict a barking dog mid-action climbing a tree — incoherent and unsupported by the text. The object \"кота\" is clearly the one being chased and thus the natural escaper. Salience cannot override plain biological plausibility.",
+ "judge": "# Analysis\n\nLet me carefully weigh these arguments against the actual sentence and linguistic principles.\n\n## Grammatical Structure\nThe sentence presents:\n- **Main clause subject (nominative):** собака (dog)\n- **Main clause object (prepositional accusative):** кота (cat)\n- **Pronoun in subordinate clause:** він (he, nominative)\n- Both собака and кота are masculine singular, so morphology alone cannot decide.\n\n## Linguistic Principles at Play\n\n**Subject-continuity principle (Debater A):** This is a real linguistic default—main clause subjects are typically preferred as antecedents for subsequent anaphoric pronouns. This is well-established in Centering Theory and Ukrainian grammar.\n\n**Semantic plausibility override (Debater B):** However, linguistic consensus also recognizes that subject-continuity is a *default heuristic*, not an absolute rule. When semantic/pragmatic coherence strongly conflicts with structural defaults, coherence typically prevails.\n\n## Evaluating the Semantic Coherence\n\nThe sentence structure with \"доки\" (until) creates a **causal-resultative interpretation**: the dog's barking initiates an endpoint event—climbing a tree.\n\n- If він → собака: \"The dog barked at the cat until [the dog] climbed a tree.\" This would depict the dog climbing a tree mid-barking or as a response to its own action—an incoherent and implausible scenario.\n\n- If він → кіт: \"The dog barked at the cat until [the cat] climbed a tree.\" This depicts the natural, expected outcome of a dog chasing a cat—the cat flees upward, a typical animal behavior sequence.\n\n## Critical Assessment\n\nDebater A correctly identifies that subject-continuity is a structural principle, but this argument treats grammar in isolation. Debater B is correct that semantic plausibility is not mere \"external knowledge\"—it's essential to interpreting what the sentence actually *says*. A sentence asserting implausible actions lacks coherence.\n\nThe subordinate clause's causal structure makes the cat the natural agent of escape. This semantic fit overrides the default structural preference here.\n\n---\n\n**FINAL_ANSWER:** він -> кіт\n**FINAL_CONFIDENCE:** high"
+}

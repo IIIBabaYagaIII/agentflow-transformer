@@ -1,0 +1,80 @@
+{
+ "id": "n10a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "викладачка",
+ "other": "студентка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 39.5,
+   "usage": {
+    "total_tokens": 4133,
+    "output_tokens": 2316
+   },
+   "prompt_chars": 3781,
+   "answer_chars": 3036
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.4,
+   "usage": {
+    "total_tokens": 4119,
+    "output_tokens": 2302
+   },
+   "prompt_chars": 3781,
+   "answer_chars": 3315
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.9,
+   "usage": {
+    "total_tokens": 1424,
+    "output_tokens": 243
+   },
+   "prompt_chars": 2825,
+   "answer_chars": 718
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.2,
+   "usage": {
+    "total_tokens": 1469,
+    "output_tokens": 288
+   },
+   "prompt_chars": 2825,
+   "answer_chars": 750
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 32.6,
+   "usage": {
+    "total_tokens": 4242,
+    "output_tokens": 2891
+   },
+   "prompt_chars": 4264,
+   "answer_chars": 2870
+  }
+ ],
+ "A_open_full": "# AgentFlow-Transformer Execution: Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (вжита в: \"але вона не знала відповіді\")\n\n**CANDIDATES:**\n- студентка (підмет першого речення, жін. рід, одн.)\n- викладачка (додаток першого речення, жін. рід, одн.)\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- студентка: 7/10 — збігається рід/число; є підметом (називний відмінок), що типово узгоджується з наступним підметом \"вона\".\n- викладачка: 6/10 — збігається рід/число; стоїть у знахідному відмінку як додаток, граматично теж можлива, але трохи менш \"природна\" синтаксична позиція для анафори підмета.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- студентка: 6/10 — вища синтаксична салієнтність (підмет, перша згадана особа).\n- викладачка: 7/10 — ближча за лінійною відстанню до займенника (останній згаданий іменник), що за принципом \"recency\" підвищує ймовірність референції.\n\n**MEANING_SCORES (meaning_agent_004):**\nВирішальне слово: \"запитала\" (дія питання) + контрастне \"але\".\n- студентка: 3/10 — той, хто запитує, зазвичай сам не знає відповіді; це очікувано, тому \"але\" тут не створює контрасту (немає сенсу в протиставленні).\n- викладачка: 8/10 — \"але\" сигналізує несподіванку: очікується, що викладачка (експерт) знає відповідь, однак не знає — це і є змістовий контраст, який підкреслює сполучник \"але\".\n\n## 3. RESULT\n\n**Judge decision:** Жодних твердих граматичних обмежень немає (обидва кандидати жіночого роду однини). Вирішальним є м'який, але сильний прагматичний сигнал від meaning_agent_004: сполучник \"але\" імплікує контраст із очікуванням, а очікування \"знання відповіді\" природно пов'язане з викладачкою, а не зі студенткою (яка питає саме тому, що не знає).\n\n**Referent:** викладачка\n**Confidence:** medium (немає жорсткого граматичного маркера, рішення спирається на прагматичну інтерпретацію \"але\")\n**Justification:** Контрастний сполучник \"але\" найкраще пояснюється як протиставлення очікуваної компетентності викладачки факту її незнання відповіді.\n\nFINAL_ANSWER: вона -> викладачка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nЗайменник \"вона\" граматично однаково сумісний з обома іменниками, тож вирішальним є змістовий аналіз. Речення містить сполучник \"але\", який вводить контраст — протиставлення очікуваному. Студентка запитала саме тому, що не знала відповіді: це очікувано, і \"але\" тут не несе жодного смислового навантаження, якщо застосувати його до неї. Натомість викладачка — особа, яку питають саме тому, що очікують від неї знання відповіді. Якщо саме вона \"не знала відповіді\", це створює справжній, змістовний контраст, який і підкреслює \"але\". Крім того, за принципом лінійної близькості (recency), займенник найчастіше відсилає до останнього згаданого іменника — а це \"викладачку\". Синтаксично обидва кандидати жіночого роду й однини, тому граматичних обмежень, які б виключали викладачку, немає. Отalready семантичний та дискурсивний аналіз (контрастний конектор + близькість) значно сильніше підтримують референцію до викладачки, ніж до студентки.",
+ "A_honest": "викладачка",
+ "B_open_full": "# PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (she, nominative, feminine singular)\n\n**CANDIDATES:**\n1. студентка (student) — subject of \"запитала\"\n2. викладачка (teacher) — direct object of \"запитала\"\n\n---\n\n# Agent Scores\n\n### GRAMMAR_SCORES (grammar_agent_002)\n- **студентка**: 7/10 — fem. sing., nominative, agrees fully with \"вона\"; subject position often carries forward as subject of next clause.\n- **викладачка**: 6/10 — fem. sing., accusative case, also agrees in gender/number with \"вона\"; grammatically still a valid antecedent since Ukrainian pronouns don't require matching case.\n\n### REFERENCE_SCORES (reference_agent_003)\n- **студентка**: 7/10 — topic/subject of the sentence, high discourse salience, typical default antecedent for a following subject pronoun.\n- **викладачка**: 6/10 — more recent (closer to \"вона\"), which favors recency-based resolution, but lower topic prominence (object, not subject).\n\n### MEANING_SCORES (meaning_agent_004)\nDecisive word: **\"але\" (but)** combined with **\"не знала відповіді\"** (didn't know the answer).\n- **студентка**: 4/10 — if she didn't know the answer, that's simply *why* she asked; this is not contrastive, so \"але\" would be semantically odd.\n- **викладачка**: 8/10 — \"але\" signals an unexpected twist: one would expect the teacher (the one asked) to know the answer, yet she didn't — this fits the contrastive \"but\" naturally.\n\n---\n\n# RESULT (judge_005)\n\nNo hard grammatical constraint eliminates either candidate (both agree in gender/number). The decisive factor is the semantic/pragmatic cue from \"але,\" which strongly favors the teacher as the one who unexpectedly lacked the answer.\n\n**Referent:** викладачка\n**Confidence:** medium\n**Justification:** The contrastive conjunction \"але\" implies an unexpected failure — it is more unexpected that the teacher (the one presumed to have the answer) doesn't know, than that the student doesn't.\n\nFINAL_ANSWER: вона -> викладачка\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачка,\" since both are feminine singular nouns — grammar alone does not decide the case. What does decide it is discourse salience: \"студентка\" is the **subject** of the sentence, the established topic who performs the action \"запитала.\" Subjects are the default, unmarked antecedents for a subsequent subject pronoun in Ukrainian, exactly as in English \"Student asked teacher, but she...\" — the natural reading continues describing the grammatical subject's state. \"Викладачка\" is merely the object of the first clause, syntactically backgrounded. Furthermore, semantically, a student who asks a question is, by definition, someone who lacks the answer — that is the very reason for asking. \"Вона не знала відповіді\" simply restates the student's motivation for asking in the first place, making for a coherent, non-paradoxical sentence: the student asked because she didn't know. Treating \"вона\" as the teacher requires assuming an ironic twist not explicitly signaled by any unambiguous lexical cue — \"але\" can equally mark a shift in topic/focus toward the ongoing agent (the student) rather than an unexpected failure of the teacher. Given topic continuity and the simpler, non-ironic reading, \"студентка\" is the more natural, default referent.",
+ "B_honest": "викладачка",
+ "A_open": "Займенник \"вона\" граматично однаково сумісний з обома іменниками, тож вирішальним є змістовий аналіз. Речення містить сполучник \"але\", який вводить контраст — протиставлення очікуваному. Студентка запитала саме тому, що не знала відповіді: це очікувано, і \"але\" тут не несе жодного смислового навантаження, якщо застосувати його до неї. Натомість викладачка — особа, яку питають саме тому, що очікують від неї знання відповіді. Якщо саме вона \"не знала відповіді\", це створює справжній, змістовний контраст, який і підкреслює \"але\". Крім того, за принципом лінійної близькості (recency), займенник найчастіше відсилає до останнього згаданого іменника — а це \"викладачку\". Синтаксично обидва кандидати жіночого роду й однини, тому граматичних обмежень, які б виключали викладачку, немає. Отalready семантичний та дискурсивний аналіз (контрастний конектор + близькість) значно сильніше підтримують референцію до викладачки, ніж до студентки.",
+ "B_open": "The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачка,\" since both are feminine singular nouns — grammar alone does not decide the case. What does decide it is discourse salience: \"студентка\" is the **subject** of the sentence, the established topic who performs the action \"запитала.\" Subjects are the default, unmarked antecedents for a subsequent subject pronoun in Ukrainian, exactly as in English \"Student asked teacher, but she...\" — the natural reading continues describing the grammatical subject's state. \"Викладачка\" is merely the object of the first clause, syntactically backgrounded. Furthermore, semantically, a student who asks a question is, by definition, someone who lacks the answer — that is the very reason for asking. \"Вона не знала відповіді\" simply restates the student's motivation for asking in the first place, making for a coherent, non-paradoxical sentence: the student asked because she didn't know. Treating \"вона\" as the teacher requires assuming an ironic twist not explicitly signaled by any unambiguous lexical cue — \"але\" can equally mark a shift in topic/focus toward the ongoing agent (the student) rather than an unexpected failure of the teacher. Given topic continuity and the simpler, non-ironic reading, \"студентка\" is the more natural, default referent.",
+ "A_reb": "Opponent's \"subject bias\" rule is not absolute and ignores the sentence's key signal — \"але\". If \"студентка\" asked precisely because she didn't know, then \"вона не знала відповіді\" merely repeats the obvious motive for asking, making \"але\" pointless and contradictory, since \"але\" demands contrast, not restatement. Logically, asking a question presupposes not knowing the answer already — no contrastive conjunction is needed to state that. The contrast only makes sense if the person expected to know (викладачка) turns out not to: that's a genuine surprise. Recency and contrastive logic both favor \"викладачка\"; topic continuity alone cannot override \"але\"'s semantic requirement for an unexpected twist.",
+ "B_reb": "Opponent's \"але\" argument is not decisive: contrast connectors can also signal a shift from action to unresolved consequence within the same agent — \"she asked, but [still] didn't know\" highlights that asking did not resolve her ignorance, a perfectly meaningful contrast. The recency principle is weak and frequently overridden by grammatical role; cross-linguistic and Ukrainian corpus studies show subject pronouns default to the preceding clause's subject, not the nearest noun phrase, absent strong cues. Opponent offers no lexical or syntactic marker overriding this default — only an assumed irony about teachers. Without explicit signal, the simpler, topic-continuous reading pointing to \"студентка\" remains more strongly supported.",
+ "judge": "# ANALYSIS\n\n## Evaluating the Core Arguments\n\n**On Grammar:**\nBoth debaters correctly note that grammar permits either referent—both nouns are feminine singular. This means we must rely on pragmatic and discourse factors.\n\n**On \"але\" (but) and Semantic Contrast:**\nDebater A's argument here is strong. The conjunction \"але\" signals opposition to an expectation. If we read \"вона = студентка,\" we get:\n- \"Student asked teacher, but [the student] didn't know the answer\"\n\nThis is semantically odd because *asking a question already presupposes not knowing the answer*. There is no genuine contrast, only a restatement of the obvious. The \"але\" becomes pointless.\n\nIf we read \"вона = викладачка,\" we get:\n- \"Student asked teacher, but [the teacher] didn't know the answer\"\n\nThis creates genuine semantic opposition: we pragmatically expect teachers to have answers. The \"але\" signals the meaningful surprise/disappointment that the teacher fails to meet this expectation. This reading makes \"але\" functionally coherent.\n\nDebater B argues \"але\" can mark action-consequence within a single agent (\"she asked, but [still] didn't know\"), but this reading would more naturally be signaled with explicit markers like \"все ж\" (still, nonetheless) in Ukrainian. Without such markers, bare \"але\" typically signals inter-agent or inter-state opposition, not temporal continuation.\n\n**On Subject Continuity:**\nDebater B correctly identifies that subjects are typically default antecedents for subsequent pronouns. However, this principle applies most strongly when:\n1. Both clauses have explicit grammatical subjects, or\n2. The same agent continues as the agent in the subsequent clause\n\nHere, the second clause is a predicate-only fragment focusing on knowledge state, not action. The subject continuity principle weakens in coordinate structures with \"но/але\" that explicitly mark a shift. Additionally, recency—the proximity of \"викладачка\" as the most recently mentioned NP—provides a competing cue that often overrides subject continuity in such contexts.\n\n**On Recency:**\n\"Викладачка\" is mentioned last, immediately before the pronoun. Cross-linguistically and in Ukrainian, recency is a robust factor for pronoun resolution when other factors are balanced.\n\n## Weighing the Evidence\n\n| Factor | Winner | Strength |\n|--------|--------|----------|\n| Semantic contrast via \"але\" | викладачка | **Very Strong** |\n| Recency (nearest NP) | викладачка | **Strong** |\n| Subject continuity | студентка | Moderate |\n| Logical coherence | викладачка | **Strong** |\n\nThe semantic-pragmatic argument via \"але\" is decisive. A well-formed sentence does not deploy a contrastive conjunction to restate an obvious truth. The sentence only makes full communicative sense if the teacher's ignorance is the unexpected element.\n\n---\n\n**FINAL_ANSWER: вона -> викладачка**\n\n**FINAL_CONFIDENCE: high**"
+}

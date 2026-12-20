@@ -1,0 +1,24 @@
+{
+ "id": "r03a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "полка",
+ "other": "стена",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 16.8,
+   "usage": {
+    "total_tokens": 1773,
+    "output_tokens": 1482
+   },
+   "prompt_chars": 413,
+   "answer_chars": 1334
+  }
+ ],
+ "judge": "# Analysis\n\nLet me examine this Russian sentence carefully:\n\n**Sentence:** \"Полку не удалось повесить на стену, потому что она была слишком тяжёлой.\"\n\n**Structure breakdown:**\n- \"Полку не удалось повесить\" = \"The shelf failed to be hung\"\n- \"на стену\" = \"on the wall\"\n- \"потому что она была слишком тяжёлой\" = \"because it was too heavy\"\n\n**Candidates:**\n1. **полка** (shelf) - feminine noun\n2. **стена** (wall) - feminine noun\n\n**Analysis:**\n\nBoth nouns are feminine and grammatically could agree with the feminine pronoun \"она,\" but semantic logic is decisive here.\n\nThe sentence describes an attempt to hang a shelf on a wall that failed. The reason given is that something \"was too heavy.\"\n\n- If \"она\" = **стена** (wall): \"The shelf failed to be hung on the wall, because the wall was too heavy.\" This makes little sense. A wall being heavy wouldn't prevent hanging a shelf on it—and the wall's weight isn't the logical cause of failure.\n\n- If \"она\" = **полка** (shelf): \"The shelf failed to be hung on the wall, because the shelf was too heavy.\" This is semantically logical and straightforward. The object being hung (the shelf) was too heavy to successfully hang.\n\nThe pronoun refers to the object of the action (what is being hung), not the destination (where it's being hung).\n\nFINAL_ANSWER: она -> полка\nFINAL_CONFIDENCE: high"
+}

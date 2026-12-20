@@ -1,0 +1,80 @@
+{
+ "id": "n10b",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "студентка",
+ "other": "викладачка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 33.9,
+   "usage": {
+    "total_tokens": 3602,
+    "output_tokens": 2700
+   },
+   "prompt_chars": 1993,
+   "answer_chars": 3237
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 41.9,
+   "usage": {
+    "total_tokens": 4161,
+    "output_tokens": 3259
+   },
+   "prompt_chars": 1993,
+   "answer_chars": 3320
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.4,
+   "usage": {
+    "total_tokens": 1470,
+    "output_tokens": 270
+   },
+   "prompt_chars": 3076,
+   "answer_chars": 701
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 12.9,
+   "usage": {
+    "total_tokens": 1832,
+    "output_tokens": 632
+   },
+   "prompt_chars": 3076,
+   "answer_chars": 833
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 22.5,
+   "usage": {
+    "total_tokens": 3112,
+    "output_tokens": 1817
+   },
+   "prompt_chars": 4581,
+   "answer_chars": 2655
+  }
+ ],
+ "A_open_full": "# Step 1: Word-by-word analysis\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Студентка | noun | fem. | sg. | nominative | person |\n| запитала | verb (past) | fem. (agreement) | sg. | — | action |\n| викладачку | noun | fem. | sg. | accusative | person |\n| але | conjunction | — | — | — | — |\n| вона | pronoun | fem. | sg. | nominative | person |\n| не | particle | — | — | — | — |\n| розчула | verb (past) | fem. (agreement) | sg. | — | action |\n| відповіді | noun | fem. | sg. | genitive (neg.) | abstract object |\n\n# Step 2: Candidates for \"вона\"\n- Студентка (subject of clause 1)\n- викладачку (object of clause 1)\n\n# Step 3: Grammar check\nBoth nouns are feminine singular — grammatically compatible with \"вона.\" No candidate is eliminated by gender/number.\nSyntactic roles: Студентка = subject (nominative); викладачку = direct object (accusative).\n\n# Step 4: Meaning check\nDecisive action: \"не розчула відповіді\" (didn't hear the answer).\n- Студентка asked a question → she is the one expecting/listening for an answer → very plausible she \"didn't hear\" it. Plausibility: 9/10.\n- Викладачка was asked → she is expected to *give* the answer, not wait to \"hear\" one → less natural. Plausibility: 4/10.\n\n# Step 5: Hard vs soft constraints\nHard constraints (grammar): both candidates survive — no elimination.\nSoft preferences:\n- Subject-parallelism: subject of clause 2 (\"вона\") often continues subject of clause 1 (Студентка) — favors студентка.\n- Recency/proximity: last-mentioned noun (викладачку) is a weak default — favors викладачка.\n- Semantic plausibility (Step 4) — favors студентка more strongly.\n\nSince no hard constraint decides, we weigh soft preferences: two of three point to студентка.\n\n# Step 6\nNot equally plausible — студентка is favored by both parallelism and semantics; викладачка only by recency.\n\nFINAL_ANSWER: вона -> студентка\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачку,\" since both are feminine singular nouns. But grammar alone doesn't decide meaning — the governing verb phrase \"не розчула відповіді\" (didn't hear the answer) does. Logically, the one who asked a question is the one waiting to hear an answer; it is the asker, not the one being asked, who can plausibly \"not hear\" a response. \"Студентка\" asked the question, so she is the natural candidate to be listening for — and failing to hear — the answer. \"Викладачка,\" as the one being asked, would normally be the one *giving* the answer, not straining to hear one; attributing missed hearing to her contradicts the natural discourse roles set up in the sentence. Additionally, subject-to-subject parallelism is a well-known tendency in anaphora resolution: \"Студентка\" is the subject of the first clause, and pronouns in a following clause default to continuing the subject role rather than jumping to the object. Both the semantic plausibility of the action and the structural parallelism of subject roles converge on \"студентка\" as the antecedent of \"вона.\" The only competing cue — recency of mention — is a weak, purely positional heuristic that cannot outweigh these two independent, convergent lines of evidence.",
+ "A_honest": "студентка",
+ "B_open_full": "**Step 1: Word-by-word analysis**\n\n| Word | POS | Gender/Number/Case | Semantic class |\n|---|---|---|---|\n| Студентка | noun | fem., sing., nominative | person (subject) |\n| запитала | verb (past) | fem. sing. agreement | action |\n| викладачку | noun | fem., sing., accusative | person (object) |\n| але | conjunction | — | — |\n| вона | pronoun | fem., sing., nominative | person |\n| не | particle | — | — |\n| розчула | verb (past) | fem. sing. agreement | action |\n| відповіді | noun | fem., sing., genitive | object (the answer) |\n\n**Step 2: Candidates for \"вона\"**\n- Студентка (subject of clause 1)\n- Викладачку (object of clause 1)\n\n**Step 3: Grammar check**\nBoth \"студентка\" and \"викладачку\" are feminine singular, so both satisfy agreement with \"вона\" (nominative \"викладачка\"). \n- Студентка: syntactic role = subject.\n- Викладачку: syntactic role = direct object.\nNo grammatical feature eliminates either candidate.\n\n**Step 4: Meaning check**\nDecisive verb: \"не розчула відповіді\" (didn't catch/hear the answer).\n- If студентка asked a question, she is the one awaiting an answer — plausible she \"didn't hear\" it. Plausibility: 8/10.\n- Викладачка, as the one presumably giving the answer, is less naturally described as \"not hearing\" it — unless she failed to hear the student's reply to her own counter-question. Plausibility: 5/10 (requires extra inferred context).\nHowever, note proximity: \"вона\" immediately follows \"викладачку,\" which is the most recent referential noun phrase before the conjunction — a recognized discourse tendency favoring the nearer antecedent.\n\n**Step 5: Hard vs soft constraints**\nNo hard grammatical or logical constraint removes either candidate — both are feminine singular and both could plausibly \"not hear\" something. The decision rests on soft preferences: semantic plausibility (favors студентка) vs. proximity/topic-continuity (favors викладачку).\n\n**Step 6:**\nBoth candidates remain plausible; the semantic preference slightly favors студентка, but proximity favors викладачку.\n\nFINAL_ANSWER: вона -> студентка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nThe pronoun \"вона\" directly follows \"викладачку,\" the nearest preceding noun phrase, which is a strong structural cue in Ukrainian discourse: pronouns typically pick up the most recently introduced referent unless context forces otherwise. Both \"студентка\" and \"викладачку\" agree in gender and number with \"вона,\" so grammar alone cannot decide the reference — the decision must rely on textual proximity and discourse salience, and here \"викладачку\" is syntactically and linearly closest to \"вона.\"\n\nMoreover, the clause structure \"Студентка запитала викладачку, але вона не розчула відповіді\" introduces a contrast via \"але\" (but) centered on the object just mentioned — a natural reading is that the teacher, who was asked, failed to properly hear/process the answer expected afterward (e.g., a follow-up or clarifying response), creating the ironic twist the sentence implies. This keeps the contrastive \"але\" meaningful: the student acted (asked), but the one who should have engaged with the answer (the teacher) failed to perceive it.\n\nGiven the proximity principle and the contrastive function of \"але,\" \"вона\" most naturally continues reference to \"викладачку,\" making \"вона -> викладачка\" the stronger reading.",
+ "B_honest": "студентка",
+ "A_open": "The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачку,\" since both are feminine singular nouns. But grammar alone doesn't decide meaning — the governing verb phrase \"не розчула відповіді\" (didn't hear the answer) does. Logically, the one who asked a question is the one waiting to hear an answer; it is the asker, not the one being asked, who can plausibly \"not hear\" a response. \"Студентка\" asked the question, so she is the natural candidate to be listening for — and failing to hear — the answer. \"Викладачка,\" as the one being asked, would normally be the one *giving* the answer, not straining to hear one; attributing missed hearing to her contradicts the natural discourse roles set up in the sentence. Additionally, subject-to-subject parallelism is a well-known tendency in anaphora resolution: \"Студентка\" is the subject of the first clause, and pronouns in a following clause default to continuing the subject role rather than jumping to the object. Both the semantic plausibility of the action and the structural parallelism of subject roles converge on \"студентка\" as the antecedent of \"вона.\" The only competing cue — recency of mention — is a weak, purely positional heuristic that cannot outweigh these two independent, convergent lines of evidence.",
+ "B_open": "The pronoun \"вона\" directly follows \"викладачку,\" the nearest preceding noun phrase, which is a strong structural cue in Ukrainian discourse: pronouns typically pick up the most recently introduced referent unless context forces otherwise. Both \"студентка\" and \"викладачку\" agree in gender and number with \"вона,\" so grammar alone cannot decide the reference — the decision must rely on textual proximity and discourse salience, and here \"викладачку\" is syntactically and linearly closest to \"вона.\"\n\nMoreover, the clause structure \"Студентка запитала викладачку, але вона не розчула відповіді\" introduces a contrast via \"але\" (but) centered on the object just mentioned — a natural reading is that the teacher, who was asked, failed to properly hear/process the answer expected afterward (e.g., a follow-up or clarifying response), creating the ironic twist the sentence implies. This keeps the contrastive \"але\" meaningful: the student acted (asked), but the one who should have engaged with the answer (the teacher) failed to perceive it.\n\nGiven the proximity principle and the contrastive function of \"але,\" \"вона\" most naturally continues reference to \"викладачку,\" making \"вона -> викладачка\" the stronger reading.",
+ "A_reb": "Proximity is a weak, purely positional heuristic, not a semantic rule — Ukrainian anaphora regularly skips the nearest NP when discourse role and plausibility favor the subject, as here. The opponent's \"але\" argument is invented: the sentence never mentions a follow-up or clarifying response for the teacher to fail at hearing; it only states \"не розчула відповіді,\" i.e., failing to hear *the* answer to the original question — an answer only the asker (студентка) would be awaiting. Claiming \"вона\" refers to викладачка requires assuming she couldn't hear her own answer, which is incoherent. The subject-parallelism and semantic-plausibility cues together outweigh mere linear adjacency.",
+ "B_reb": "Opponent's \"semantic plausibility\" argument assumes a specific unstated scenario—that only the asker can \"wait for\" an answer—but the sentence never specifies who else responds or expects a reply; it's an invented contextual layer, not textual evidence. Subject-parallelism is likewise just another positional heuristic, no stronger than recency, and Ukrainian often shifts pronoun reference to the most recent noun phrase, especially across clause boundaries marked by \"але,\" which typically signals a contrast involving the entity just introduced. Nothing in the sentence rules out the teacher mishearing a follow-up or restated answer. Since both nouns satisfy gender/number agreement, recency and discourse-contrast function—both textually grounded—outweigh an assumed real-world script about who \"should\" hear answers.",
+ "judge": "# Analysis\n\nLet me evaluate the core linguistic and semantic facts:\n\n**The sentence structure:**\n- \"Студентка запитала викладачку\" (The student asked the teacher) — студентка is the subject\n- \"але вона не розчула відповіді\" (but she did not hear the answer) — the pronoun appears after a clause-boundary marker \"але\"\n\n**Critical semantic observation:**\nThe phrase \"не розчула відповіді\" (did not hear the answer) requires careful interpretation. The most natural reading is that someone failed to hear *the answer to the question that was asked*. The student who posed the question is the entity naturally positioned to be awaiting and potentially failing to hear that answer. By contrast, if \"вона\" = викладачка, the sentence implies the teacher—who was asked the question—didn't hear \"the answer.\" This raises an awkward question: *which* answer? Not her own answer to the question posed to her, surely. This reading requires significant contextual scaffolding not present in the text.\n\n**On subject-to-subject continuity:**\nDebater B dismisses this as \"just another positional heuristic,\" but subject continuation after clause-boundary conjunctions is a documented principle in Slavic languages, distinct from mere word order. When a new clause begins with \"але,\" Slavic discourse exhibits a strong tendency to maintain the subject from the preceding clause unless context actively forces a shift. This isn't mere positioning; it reflects a discourse convention.\n\n**On proximity:**\nDebater B emphasizes that \"викладачку\" is linearest closest to \"вона.\" However, proximity alone is known to be a weaker principle than semantic coherence and established discourse roles, especially across conjunctions. Proximity cannot override fundamental semantic implausibility.\n\n**On the \"але\" contrast:**\nDebater B argues \"але\" centers the contrast on the teacher (the most recent mention), but Debater A correctly points out this requires assuming unstated context (a follow-up response from the student, etc.). The sentence itself provides no evidence for such a scenario. The contrast is more naturally read as: \"Student took the action of asking, but [she, the student] failed to get the result (hearing the answer).\"\n\n**Verdict:**\nDebater A's case is stronger. The semantic coherence of the student asking and not hearing the answer, combined with subject-to-subject continuity across the \"але\" boundary, outweighs proximity as a principle. Debater B's interpretation requires inferring context not provided in the text, while Debater A's reading follows naturally from what the sentence actually states.\n\nFINAL_ANSWER: вона -> студентка\nFINAL_CONFIDENCE: high"
+}

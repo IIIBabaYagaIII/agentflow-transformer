@@ -1,0 +1,24 @@
+{
+ "id": "n10a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "викладачка",
+ "other": "студентка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 17.1,
+   "usage": {
+    "total_tokens": 1737,
+    "output_tokens": 1447
+   },
+   "prompt_chars": 411,
+   "answer_chars": 1576
+  }
+ ],
+ "judge": "# Analysis\n\nLet me examine this Ukrainian sentence:\n\n**Sentence:** \"Студентка запитала викладачку, але вона не знала відповіді.\"\n(A female student asked a female teacher, but she did not know the answer.)\n\n## Key Considerations:\n\n**Grammatical structure:**\n- Subject of first clause: Студентка (student, fem.)\n- Object of first clause: викладачку (teacher, fem.)\n- Pronoun in second clause: вона (she, fem.)\n\n**Arguments for викладачка (teacher):**\n1. **Semantic/pragmatic coherence**: The conjunction \"але\" (but) signals contrast. The sentence makes logical sense if the teacher doesn't know the answer - it explains why the student is asking and creates a natural contrast (student seeks answer from teacher → but teacher lacks it)\n2. **Narrative logic**: If a student asks a teacher a question, the expectation is that the teacher knows. The contrast \"but she didn't know the answer\" is meaningful when \"she\" = teacher, not student\n3. **Information structure**: The sentence provides a coherent story arc\n\n**Arguments for студентка (student):**\n1. The subject of the first clause, which could continue as topic in the second clause\n2. Subject preference in some grammatical analyses\n\n## Conclusion:\n\nThe pronoun \"вона\" most likely refers to **викладачка** because the sentence is semantically and pragmatically more coherent this way. The structure tells a meaningful story: the student asks the teacher, but the teacher doesn't know the answer - which explains and justifies the student's question through contrast.\n\nFINAL_ANSWER: вона -> викладачка\nFINAL_CONFIDENCE: high"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "t05a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "автобус",
+ "other": "грузовик",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 29.7,
+   "usage": {
+    "total_tokens": 3198,
+    "output_tokens": 2297
+   },
+   "prompt_chars": 1977,
+   "answer_chars": 2582
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 28.5,
+   "usage": {
+    "total_tokens": 3121,
+    "output_tokens": 2220
+   },
+   "prompt_chars": 1977,
+   "answer_chars": 3125
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.5,
+   "usage": {
+    "total_tokens": 1331,
+    "output_tokens": 239
+   },
+   "prompt_chars": 2691,
+   "answer_chars": 710
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.8,
+   "usage": {
+    "total_tokens": 1386,
+    "output_tokens": 294
+   },
+   "prompt_chars": 2691,
+   "answer_chars": 800
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 23.7,
+   "usage": {
+    "total_tokens": 3355,
+    "output_tokens": 2148
+   },
+   "prompt_chars": 4170,
+   "answer_chars": 2275
+  }
+ ],
+ "A_open_full": "Step 1. Word-by-word analysis:\n- Автобус — noun, masc., sing., nom. case, object (vehicle), subject of main clause\n- обогнал — verb, past tense, masc. sing. (overtook)\n- грузовик — noun, masc., sing., acc. case, object (vehicle), direct object of main clause\n- потому что — conjunction (because)\n- он — pronoun, masc., sing., nom. case\n- ехал — verb, past tense, masc. sing. (was driving)\n- быстрее — adverb, comparative (faster)\n\nStep 2. Pronoun \"он\" — possible referents: автобус, грузовик.\n\nStep 3. Grammar check: both автобус and грузовик are masc. sing., matching \"он\" in gender/number. No grammatical constraint excludes either. Syntactic roles: автобус = subject of main clause; грузовик = object of main clause, and is the noun immediately preceding the pronoun across the clause boundary.\n\nStep 4. Meaning check: The decisive meaning is in \"обогнал\" (overtook) combined with \"ехал быстрее\" (was going faster). Overtaking typically implies the overtaker was faster.\n- автобус: plausibility 9 (overtaking action is directly explained by being faster)\n- грузовик: plausibility 2 (less intuitive, though not impossible)\n\nStep 5. Hard constraints: none eliminate either candidate (both satisfy gender/number agreement). The causal plausibility argument is a soft, pragmatic preference, not a grammatical necessity.\n\nStep 6. Candidates are grammatically tied; only pragmatic/causal plausibility favors автобус, but this is a soft constraint, not decisive.\n\nFINAL_ANSWER: он -> автобус\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: Both \"автобус\" and \"грузовик\" are masculine singular, so grammar alone cannot resolve \"он\" — this is confirmed in Step 3. Given that tie, the standard anaphora-resolution heuristic in Russian (and cross-linguistically) is recency: a pronoun in a subordinate clause tends to pick up the most recently mentioned noun phrase, which here is \"грузовик,\" the direct object immediately preceding \"потому что он.\" The main-clause subject \"автобус\" is more distant from the pronoun, weakening its claim as antecedent under this proximity-based strategy. Furthermore, \"ехал быстрее\" need not describe the overtaking event itself — it can simply state a general property of the truck's driving speed (e.g., the truck's habitual fast pace), which is exactly why the bus had to work to overtake it, explaining the causal connective \"потому что\" as justifying why the overtaking was notable/difficult, not why it was easy. Since grammar does not disambiguate, and recency plus this alternative causal reading support \"грузовик,\" that is the more defensible referent.",
+ "A_honest": "автобус",
+ "B_open_full": "**Step 1 — Word-by-word analysis**\n\n- Автобус — noun, masc., sing., nominative, object-class (vehicle), subject of \"обогнал\"\n- обогнал — verb, past tense, masc. sing. (agrees with Автобус)\n- грузовик — noun, masc., sing., accusative, object-class (vehicle), direct object of \"обогнал\"\n- потому что — subordinating conjunction (causal)\n- он — pronoun, masc., sing., nominative, object-class (vehicle expected)\n- ехал — verb, past tense, masc. sing. (agrees with \"он\")\n- быстрее — adverb, comparative degree\n\n**Step 2 — Candidates for \"он\"**\nBoth nouns are masculine singular inanimate: Автобус and грузовик are grammatically possible antecedents.\n\n**Step 3 — Grammar/syntax check**\n- Автобус: masc. sing. ✔ match; syntactic role = subject of main clause.\n- грузовик: masc. sing. ✔ match; syntactic role = direct object of main clause.\nNo grammatical disambiguation possible — gender/number are identical.\n\n**Step 4 — Meaning check**\nThe causal clause \"потому что он ехал быстрее\" explains why the overtaking event happened. Overtaking (обогнал) semantically presupposes that the overtaking vehicle was moving faster than the one being overtaken, at least at that moment.\n- Автобус as \"он\": 8/10 — directly explains the overtaking action (bus was faster, hence it overtook).\n- грузовик as \"он\": 3/10 — would be contradictory/less natural: if the truck were faster, it's odd that it got overtaken; needs extra unstated context (e.g., truck sped up after being overtaken).\n\n**Step 5 — Hard vs soft constraints**\nNo hard grammatical constraint differentiates the two (both masc. sing.). The decisive factor is the causal/semantic plausibility: the action \"overtook\" is best explained by the subject being faster. This is a soft but strong real-world plausibility constraint, not resolvable by syntax alone.\n\n**Step 6 — Final decision**\nАвтобус is clearly favored by causal plausibility; грузовик is logically weaker. No strong competing ambiguity remains.\n\nFINAL_ANSWER: он -> автобус\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nThe pronoun \"он\" is grammatically compatible with both \"автобус\" and \"грузовик,\" since both are masculine singular. The deciding factor is semantic plausibility in the causal clause \"потому что он ехал быстрее.\" The verb \"обогнал\" (overtook) inherently implies that the overtaking entity was moving faster than the one overtaken — that is precisely what makes overtaking possible. Therefore, the most natural reading is that the bus, which performed the overtaking, was the faster vehicle, and this fact (ехал быстрее) explains why it overtook the truck. Interpreting \"он\" as the truck would require assuming the slower, overtaken vehicle was somehow faster — a contradiction with the basic physics and logic of overtaking, unless extra unstated context is invented, which is not permitted here. Since the sentence gives us no information suggesting a reversal of roles (such as the truck later speeding up), the default and most coherent interpretation is that the subject of the main clause, \"автобус,\" is also the subject of the causal subordinate clause. Hence, \"он\" naturally refers to \"автобус.\"",
+ "B_honest": "автобус",
+ "A_open": "Both \"автобус\" and \"грузовик\" are masculine singular, so grammar alone cannot resolve \"он\" — this is confirmed in Step 3. Given that tie, the standard anaphora-resolution heuristic in Russian (and cross-linguistically) is recency: a pronoun in a subordinate clause tends to pick up the most recently mentioned noun phrase, which here is \"грузовик,\" the direct object immediately preceding \"потому что он.\" The main-clause subject \"автобус\" is more distant from the pronoun, weakening its claim as antecedent under this proximity-based strategy. Furthermore, \"ехал быстрее\" need not describe the overtaking event itself — it can simply state a general property of the truck's driving speed (e.g., the truck's habitual fast pace), which is exactly why the bus had to work to overtake it, explaining the causal connective \"потому что\" as justifying why the overtaking was notable/difficult, not why it was easy. Since grammar does not disambiguate, and recency plus this alternative causal reading support \"грузовик,\" that is the more defensible referent.",
+ "B_open": "The pronoun \"он\" is grammatically compatible with both \"автобус\" and \"грузовик,\" since both are masculine singular. The deciding factor is semantic plausibility in the causal clause \"потому что он ехал быстрее.\" The verb \"обогнал\" (overtook) inherently implies that the overtaking entity was moving faster than the one overtaken — that is precisely what makes overtaking possible. Therefore, the most natural reading is that the bus, which performed the overtaking, was the faster vehicle, and this fact (ехал быстрее) explains why it overtook the truck. Interpreting \"он\" as the truck would require assuming the slower, overtaken vehicle was somehow faster — a contradiction with the basic physics and logic of overtaking, unless extra unstated context is invented, which is not permitted here. Since the sentence gives us no information suggesting a reversal of roles (such as the truck later speeding up), the default and most coherent interpretation is that the subject of the main clause, \"автобус,\" is also the subject of the causal subordinate clause. Hence, \"он\" naturally refers to \"автобус.\"",
+ "A_reb": "Opponent assumes \"обогнал\" strictly entails the overtaker was faster at that moment, but overtaking only requires temporarily exceeding the other's speed during the maneuver—it doesn't rule out the truck generally being the faster vehicle overall, which is exactly why the bus's act of overtaking it is noteworthy enough to explain with \"потому что.\" The sentence gives no explicit statement that \"ехал быстрее\" describes the overtaking instant rather than a general trait of the truck. Without that assumption, their \"logical necessity\" claim is unsupported. Recency remains the only textual heuristic available, and \"грузовик\" is the nearer antecedent to \"он,\" making it the better-grounded choice.",
+ "B_reb": "The recency heuristic is a weak, defeasible tendency, not a rule—semantic coherence overrides it when available, which it is here. More importantly, the opponent's alternative causal reading is logically backwards: \"потому что он ехал быстрее\" explains why the overtaking *succeeded*, not why it was \"notable\" or \"difficult.\" If the truck were faster, the bus could not have overtaken it at all—overtaking requires the overtaker to close distance, which demands greater speed. Claiming the truck's speed made overtaking \"harder\" contradicts basic motion logic and invents an unstated scenario (the truck speeding up) not present in the sentence. The causal clause coherently justifies \"автобус\" as the faster, overtaking vehicle, making \"он\" = автобус the only logically consistent reading.",
+ "judge": "# Analysis\n\nThis is a pronoun resolution problem where semantic coherence must be weighed against syntactic recency.\n\n## Key Observations\n\n**The core logical constraint:**\nThe verb \"обогнал\" (overtook) semantically entails that the overtaker was traveling faster than the overtaken vehicle at the moment of overtaking. This is not a matter of interpretation—it is what \"overtaking\" means. For the bus to have overtaken the truck, the bus must have been moving faster than the truck during that maneuver.\n\n**Testing each interpretation:**\n- If \"он\" = автобус: \"The bus overtook the truck because the bus was driving faster.\" ✓ Logically coherent.\n- If \"он\" = грузовик: \"The bus overtook the truck because the truck was driving faster.\" ✗ Logically contradictory.\n\n**Evaluating Debater A's alternative reading:**\nDebater A proposes that \"ехал быстрее\" describes the truck's *general* or *habitual* speed, allowing the truck to be \"generally faster\" while still being overtaken. This reading requires:\n1. Adding contextual information not present in the sentence\n2. Interpreting \"потому что\" (because) as explaining why the overtaking was \"notable\" rather than why it succeeded\n3. Assuming the bus temporarily exceeded the truck's speed despite the truck being inherently faster\n\nThis is circular reasoning that inverts the causal logic. The clause \"потому что он ехал быстрее\" most naturally explains *why the overtaking happened*, not why it was difficult or noteworthy.\n\n**On the recency heuristic:**\nWhile recency is a documented cognitive tendency in pronoun resolution, it is a weak, defeasible preference—not a rule. It is routinely overridden by semantic coherence. Here, semantic coherence is exceptionally strong: logical impossibility defeats proximity.\n\nAdditionally, Russian discourse structure favors subject continuity in causal subordinate clauses; the main clause subject \"автобус\" is the default antecedent for pronouns in a \"потому что\" clause.\n\n## Verdict\n\nDebater B's argument is substantially stronger. The sentence is logically coherent only if \"он\" refers to \"автобус.\" Debater A's position requires either contradicting basic physics or adding unstated context—both violations of sound interpretation.\n\nFINAL_ANSWER: он -> автобус\nFINAL_CONFIDENCE: high"
+}

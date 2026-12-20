@@ -1,0 +1,80 @@
+{
+ "id": "n02a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "учениця",
+ "other": "вчителька",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 35.3,
+   "usage": {
+    "total_tokens": 4358,
+    "output_tokens": 2531
+   },
+   "prompt_chars": 3790,
+   "answer_chars": 3521
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 29.8,
+   "usage": {
+    "total_tokens": 4096,
+    "output_tokens": 2269
+   },
+   "prompt_chars": 3790,
+   "answer_chars": 3544
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1442,
+    "output_tokens": 279
+   },
+   "prompt_chars": 2928,
+   "answer_chars": 801
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1436,
+    "output_tokens": 273
+   },
+   "prompt_chars": 2928,
+   "answer_chars": 751
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 26.2,
+   "usage": {
+    "total_tokens": 3528,
+    "output_tokens": 2299
+   },
+   "prompt_chars": 4451,
+   "answer_chars": 2146
+  }
+ ],
+ "A_open_full": "# Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (\"she\")\n\n**CANDIDATES:**\n- Вчителька (the teacher) — subject, nominative, fem. sg.\n- ученицю / учениця (the student) — object, accusative→fem. sg.\n- задачу / задача (the problem) — object, accusative→fem. sg. (inanimate, cannot \"solve\")\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- Вчителька: 7/10 — fem. sg. matches; subject of main clause, syntactically salient.\n- учениця: 7/10 — fem. sg. matches; direct object of main clause, still a valid antecedent.\n- задача: 3/10 — fem. sg. matches gender/number, but is the object of the verb inside the \"бо\"-clause itself (cannot be subject of \"розв'язала\" acting on itself).\n\n**REFERENCE_SCORES (reference_agent_003):**\n- Вчителька: 6/10 — topic/subject continuity favors her as default antecedent across clause boundary.\n- учениця: 8/10 — last-mentioned, more locally salient noun phrase right before the comma; \"бо\"-clauses often pick up the most recently introduced participant.\n- задача: 1/10 — inanimate, cannot be agent of \"розв'язала\".\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive meaning word: \"розв'язала складну задачу\" (solved a difficult problem) — an achievement typically attributed to a student, and \"похвалила…бо\" (praised…because) is a classic implicit-causality verb whose cause is usually attributed to the object (the one who performed the praiseworthy act).\n- Вчителька: 3/10 — teachers do not normally \"finally\" solve problems as students do; less plausible.\n- учениця: 9/10 — highly plausible: a student solving a hard problem is a natural reason for being praised.\n- задача: 0/10 — physically impossible (a problem cannot solve itself).\n\n## 3. RESULT (judge_005)\n\nHard constraints (grammar) do not disambiguate, since both вчителька and учениця match gender/number. Soft preferences (reference salience + meaning plausibility) converge strongly on учениця: the \"because\" clause explains why she was praised, and solving the problem is intuitively the student's action.\n\n**RESULT:** referent = учениця, confidence = high, justification: implicit-causality verb \"похвалила…бо\" + semantic plausibility of \"solved the problem\" both point to the student, not the teacher.\n\nFINAL_ANSWER: вона -> учениця\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: Grammar alone cannot settle this: both вчителька and учениця are feminine singular, so the pronoun вона is compatible with either. Where grammar is silent, syntactic prominence decides, and вчителька is the subject of the entire sentence — the first-introduced, structurally dominant noun phrase, named in the nominative case, performing the main-clause action. Across a \"бо\"-subordinate clause, default pronoun resolution in Ukrainian (as in many null/overt-subject languages) favors continuity with the matrix subject unless something forces a shift; учениця is merely the accusative object, a secondary participant. Moreover, \"нарешті\" (\"finally\") signals a long-awaited personal accomplishment — entirely consistent with a teacher who has worked for a long time toward mastering or finally cracking a difficult problem herself, perhaps the very one she set for her pupil, before recognizing and rewarding similar effort in her student. Nothing in the sentence explicitly blocks the subject-continuity reading, and subject-topic persistence is the strongest syntactic default when semantic cues are not decisive. Therefore the most structurally grounded, topic-consistent referent of вона is вчителька.",
+ "A_honest": "учениця",
+ "B_open_full": "# AgentFlow-Transformer Execution: af_multiagent_reference_resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона\n\n**CANDIDATES:**\n- Вчителька (the teacher) — subject of main clause\n- ученицю / учениця (the student) — object of main clause\n\n## 2. Agent Scores\n\n### grammar_agent_002 — GRAMMAR_SCORES\n- **Вчителька:** gender = fem. ✓, number = sing. ✓, role = subject of main clause. Score: **5/10** — grammatically compatible but role alone doesn't decide coreference.\n- **учениця:** gender = fem. ✓, number = sing. ✓, role = direct object of main clause. Score: **5/10** — equally compatible grammatically; Ukrainian allows subordinate-clause subjects to corefer with either subject or object of the main clause.\n\n### reference_agent_003 — REFERENCE_SCORES\n- **Вчителька:** topic/subject of the sentence, generally higher discourse salience. Score: **6/10** — subjects are default-salient candidates for subsequent pronouns.\n- **учениця:** linearly closer to \"вона\" (right before \"бо\"), and is the entity the subordinate clause is \"about\" causally. Score: **6/10** — recency and clause-local salience favor it almost equally.\n\n### meaning_agent_004 — MEANING_SCORES\nDecisive meaning word: **\"розв'язала складну задачу\"** (solved a difficult problem) — this is an achievement typical of a learner, not an act one praises an adult expert for.\n- **Вчителька:** a teacher solving a problem is not what triggers praise; incongruent with \"похвалила\" directed at the student's own achievement. Score: **3/10**.\n- **учениця:** a student solving a difficult problem is exactly the plausible cause for the teacher's praise — strong causal fit. Score: **8/10**.\n\n## 3. RESULT (judge_005)\n\n**Hard constraints:** none eliminate either candidate (grammar ties).\n**Soft preferences:** reference scores roughly tied (6 vs 6); meaning strongly favors \"учениця\" (8 vs 3) because the causal clause (\"бо... розв'язала задачу\") explains the praise, and praise logically follows from the student's own accomplishment, not the teacher's.\n\n**Referent:** учениця (the student)\n**Confidence:** high\n**Justification:** The causal/semantic link between \"solving a difficult problem\" and \"being praised for it\" overwhelmingly points to the student as the one who acted, overriding the slight subject-salience edge of \"вчителька.\"\n\nFINAL_ANSWER: вона -> учениця\nFINAL_CONFIDENCE: high\n\n---\n\nOPENING_ARGUMENT: The pronoun \"вона\" sits in a causal clause explaining *why* the teacher praised someone: \"бо вона нарешті розв'язала складну задачу\" — \"because she finally solved a difficult problem.\" Praise is naturally a reaction to an achievement by the person being praised, not by the person giving the praise. The direct object of \"похвалила\" is \"ученицю\" (the student), and it is the student's accomplishment — solving a hard problem — that logically triggers the teacher's praise. A teacher solving a problem herself is not a coherent reason for her to praise a student; that would require some other causal link, which the sentence doesn't provide. Grammatically, both \"вчителька\" and \"учениця\" are feminine singular, so gender/number agreement gives no advantage to either side — this is a genuinely open grammatical tie. The deciding factor must therefore be meaning and causal plausibility, and here \"учениця\" wins clearly: students solving difficult problems is a canonical reason for teacher praise, matching everyday discourse patterns in Ukrainian where \"бо\"-clauses justify the preceding action by referring to its target's behavior. Thus \"вона\" = \"учениця.\"",
+ "B_honest": "учениця",
+ "A_open": "Grammar alone cannot settle this: both вчителька and учениця are feminine singular, so the pronoun вона is compatible with either. Where grammar is silent, syntactic prominence decides, and вчителька is the subject of the entire sentence — the first-introduced, structurally dominant noun phrase, named in the nominative case, performing the main-clause action. Across a \"бо\"-subordinate clause, default pronoun resolution in Ukrainian (as in many null/overt-subject languages) favors continuity with the matrix subject unless something forces a shift; учениця is merely the accusative object, a secondary participant. Moreover, \"нарешті\" (\"finally\") signals a long-awaited personal accomplishment — entirely consistent with a teacher who has worked for a long time toward mastering or finally cracking a difficult problem herself, perhaps the very one she set for her pupil, before recognizing and rewarding similar effort in her student. Nothing in the sentence explicitly blocks the subject-continuity reading, and subject-topic persistence is the strongest syntactic default when semantic cues are not decisive. Therefore the most structurally grounded, topic-consistent referent of вона is вчителька.",
+ "B_open": "The pronoun \"вона\" sits in a causal clause explaining *why* the teacher praised someone: \"бо вона нарешті розв'язала складну задачу\" — \"because she finally solved a difficult problem.\" Praise is naturally a reaction to an achievement by the person being praised, not by the person giving the praise. The direct object of \"похвалила\" is \"ученицю\" (the student), and it is the student's accomplishment — solving a hard problem — that logically triggers the teacher's praise. A teacher solving a problem herself is not a coherent reason for her to praise a student; that would require some other causal link, which the sentence doesn't provide. Grammatically, both \"вчителька\" and \"учениця\" are feminine singular, so gender/number agreement gives no advantage to either side — this is a genuinely open grammatical tie. The deciding factor must therefore be meaning and causal plausibility, and here \"учениця\" wins clearly: students solving difficult problems is a canonical reason for teacher praise, matching everyday discourse patterns in Ukrainian where \"бо\"-clauses justify the preceding action by referring to its target's behavior. Thus \"вона\" = \"учениця.\"",
+ "A_reb": "Opponent assumes causal plausibility must point to the object, but that's a semantic preference, not a grammatical rule—Ukrainian \"бо\"-clauses don't require the praised party to be the clause's subject. Pronouns in subordinate causal clauses commonly retain the matrix subject by default (subject-persistence), especially when no overt subject-switch marker is present. Their claim that \"a teacher solving a problem herself is not coherent\" is an unsupported assumption: the sentence never states who the problem belongs to, so a teacher validating her own effort or competence before praising is equally plausible. Since grammar doesn't disambiguate, syntactic prominence (main clause subject) is the more principled default than inferred real-world plausibility, which is speculative here.",
+ "B_reb": "The \"subject-continuity default\" my opponent invokes is not a real rule of Ukrainian grammar—it's borrowed from pro-drop/topic-chain theories that don't override causal semantics in a \"бо\"-clause. Subject prominence explains word order, not pronoun reference across causal subordination, where the clause's purpose is to justify the main verb's object-directed action. Their claim that \"нарешті\" suggests the teacher solved \"the very problem she set for her pupil\" invents an unstated scenario—no shared problem, no prior failed attempts by the teacher appear in the sentence. The only grounded reading is: the student struggled, finally succeeded, and *that* triggered praise. \"Учениця\" remains the coherent, textually supported antecedent.",
+ "judge": "# Analysis\n\nThis debate hinges on whether **syntactic prominence** (Debater A) or **causal semantics** (Debater B) governs pronoun resolution here.\n\n## Evaluating the core arguments:\n\n**On subject-continuity defaults:**\nDebater A correctly notes that subject-continuity is a real phenomenon in pro-drop languages. However, A overstates its force. Subject-continuity is a statistical tendency, not an absolute rule, and it typically does *not* override the semantic structure of causal subordination. The subordinate clause introduced by \"бо\" (because) has a specific functional role: to explain *why* the main action occurred.\n\n**On causal structure:**\nDebater B identifies the sentence's core logical form:\n- Main clause: X (teacher) praised Y (student)\n- Causal clause: \"because she finally solved a problem\"\n\nThe natural reading of this structure is that Y's achievement caused X to praise Y. This is how such sentences are universally understood: \"The boss promoted the worker because she finally delivered results\" unambiguously means the worker delivered results, not the boss.\n\n**Testing the alternatives:**\n- If вона = учениця: \"Teacher praised student because student solved problem\" ✓ (coherent, standard causal logic)\n- If вона = вчителька: \"Teacher praised student because teacher solved problem\" ✗ (the student's problem-solving becomes irrelevant to the praise)\n\nA's argument that the teacher might have validated her own effort before praising is speculative—it invents a scenario nowhere explicit in the sentence.\n\n**On \"нарешті\" (finally):**\nA claims this signals the *teacher's* long accomplishment, but \"finally\" is equally natural describing a student's breakthrough after struggle. The sentence provides no evidence the teacher struggled with this problem.\n\n**The decisive factor:**\nIn a \"бо\"-clause, the causal relationship is explicit and functional. It is not merely a default ordering preference (which subject-continuity is), but the structural reason the subordinate clause exists. Causal semantics should prevail here over general syntactic defaults.\n\n---\n\n**FINAL_ANSWER: вона -> учениця**\n\n**FINAL_CONFIDENCE: high**"
+}

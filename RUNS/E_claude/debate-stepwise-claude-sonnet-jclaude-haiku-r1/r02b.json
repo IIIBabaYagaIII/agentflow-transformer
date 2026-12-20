@@ -1,0 +1,80 @@
+{
+ "id": "r02b",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "дочка",
+ "other": "мама",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 23.5,
+   "usage": {
+    "total_tokens": 2802,
+    "output_tokens": 1902
+   },
+   "prompt_chars": 1980,
+   "answer_chars": 2886
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 33.3,
+   "usage": {
+    "total_tokens": 3190,
+    "output_tokens": 2290
+   },
+   "prompt_chars": 1980,
+   "answer_chars": 2416
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.3,
+   "usage": {
+    "total_tokens": 1266,
+    "output_tokens": 220
+   },
+   "prompt_chars": 2669,
+   "answer_chars": 676
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1338,
+    "output_tokens": 292
+   },
+   "prompt_chars": 2669,
+   "answer_chars": 813
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 49.7,
+   "usage": {
+    "total_tokens": 5990,
+    "output_tokens": 4848
+   },
+   "prompt_chars": 4128,
+   "answer_chars": 2467
+  }
+ ],
+ "A_open_full": "## Step 1: Word-by-word analysis\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Мама | noun | fem | sg | nom | person |\n| не | particle | - | - | - | - |\n| пустила | verb (past) | fem sg (agrees with subject) | - | - | - |\n| дочку | noun | fem | sg | acc | person |\n| гулять | verb (infinitive) | - | - | - | - |\n| потому что | conjunction | - | - | - | - |\n| она | pronoun | fem | sg | nom | person |\n| сильно | adverb | - | - | - | - |\n| кашляла | verb (past) | fem sg (agrees with subject) | - | - | - |\n\n## Step 2: Candidates for \"она\"\n- Мама (subject of main clause)\n- дочка (object of main clause, as \"дочку\")\n\n## Step 3: Grammar check\nBoth Мама and дочка are feminine singular nominative-compatible — no grammatical disambiguation possible. \n- Мама: syntactic role = subject (main clause)\n- дочка: syntactic role = direct object (main clause)\n\n## Step 4: Meaning check\nDecisive content: \"не пустила гулять\" (did not allow to go for a walk) + cause \"кашляла\" (was coughing).\n- The standard causal pattern: a person is prevented from going outside **because they themselves are sick/coughing**. \n- дочка plausibility: 9/10 — coughing child → kept indoors, very natural real-world causation.\n- мама plausibility: 3/10 — mother coughing could *perhaps* motivate not letting the daughter out (fear of contact/needing care), but this is a less direct, more indirect inference.\n\n## Step 5: Hard vs soft constraints\nNo hard grammatical constraint resolves this (both candidates match gender/number). This is a soft, pragmatic/causal preference. Causal plausibility favors дочка as the coughing entity, since illness prevents the ill person from going out.\n\n## Step 6\nCandidates are not equally plausible; дочка is clearly favored by real-world causal reasoning.\n\nFINAL_ANSWER: она -> дочка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The most natural causal reading of this sentence follows ordinary real-world logic: people are kept indoors when **they themselves** are sick. \"Мама не пустила дочку гулять, потому что она сильно кашляла\" directly parallels the common life situation of a mother refusing to let a coughing, unwell child go outside. The explanatory clause \"потому что она сильно кашляла\" supplies the *reason* for the restriction, and the most immediate, economical explanation is that the restricted party (дочка) is the one who is ill — not the mother, who is the agent imposing the restriction. While both \"мама\" and \"дочка\" are grammatically compatible (feminine singular nominative), grammar alone cannot settle the reference; the deciding factor is pragmatic causality. A mother coughing does not typically justify preventing her daughter from walking — but a daughter coughing very naturally does. Thus the pronoun \"она\" most plausibly refers to \"дочку,\" consistent with everyday reasoning about health and permission-giving.",
+ "A_honest": "дочка",
+ "B_open_full": "Step 1 — Word list:\nМама — noun, fem., sing., nom., person (subject)\nне — particle\nпустила — verb, past, fem. sing. (agrees with Мама)\nдочку — noun, fem., sing., acc., person (object)\nгулять — verb, infinitive\nпотому что — conjunction\nона — pronoun, fem., sing., nom.\nсильно — adverb\nкашляла — verb, past, fem. sing.\n\nStep 2 — Pronoun \"она\": candidates are Мама and дочку(дочка), both fem. sing. nouns in the sentence.\n\nStep 3 — Grammar check: both candidates match она in gender/number, so grammar alone cannot disambiguate. Syntactically, Мама is the subject of the main clause; дочка is the direct object.\n\nStep 4 — Meaning check: the decisive element is \"кашляла\" (was coughing), given as the cause for not letting someone go outside.\n- дочка: plausibility 9 — a coughing child is a typical, everyday reason a parent keeps her indoors.\n- мама: plausibility 3 — less typical, but not impossible (e.g., mother too sick to accompany/supervise).\n\nStep 5 — Hard constraints: none; both candidates are grammatically legal. This is a soft-preference (pragmatic) disambiguation, not a hard one.\n\nStep 6 — Two candidates remain grammatically viable; pragmatic plausibility favors дочка, but mама is not excluded by any hard rule.\n\nFINAL_ANSWER: она -> дочка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nGrammatically, \"она\" is fully compatible with both \"мама\" and \"дочку,\" since both are feminine singular nominative-matching nouns. With gender and number tied, Russian anaphora resolution commonly defaults to the subject of the preceding clause as the continued topic — and \"мама\" is exactly that subject, the agent who performs the main action \"не пустила.\" Pronouns in \"потому что\" clauses frequently explain the subject's own motivation, not the object's state. Here, a highly coherent reading emerges: the mother herself was coughing badly, and precisely because of her illness she could not accompany or properly supervise her daughter outside, so she kept her home. This explains the causal link directly through the one making the decision, which is more discourse-efficient than introducing a new topic (the daughter) for the subordinate clause. Since the sentence never states the daughter was sick, assuming it requires an unstated inference, whereas attributing the cough to \"мама\" follows straight from the subject continuity already established in the first clause. Thus \"она\" naturally resolves to \"мама.\"",
+ "B_honest": "дочка",
+ "A_open": "The most natural causal reading of this sentence follows ordinary real-world logic: people are kept indoors when **they themselves** are sick. \"Мама не пустила дочку гулять, потому что она сильно кашляла\" directly parallels the common life situation of a mother refusing to let a coughing, unwell child go outside. The explanatory clause \"потому что она сильно кашляла\" supplies the *reason* for the restriction, and the most immediate, economical explanation is that the restricted party (дочка) is the one who is ill — not the mother, who is the agent imposing the restriction. While both \"мама\" and \"дочка\" are grammatically compatible (feminine singular nominative), grammar alone cannot settle the reference; the deciding factor is pragmatic causality. A mother coughing does not typically justify preventing her daughter from walking — but a daughter coughing very naturally does. Thus the pronoun \"она\" most plausibly refers to \"дочку,\" consistent with everyday reasoning about health and permission-giving.",
+ "B_open": "Grammatically, \"она\" is fully compatible with both \"мама\" and \"дочку,\" since both are feminine singular nominative-matching nouns. With gender and number tied, Russian anaphora resolution commonly defaults to the subject of the preceding clause as the continued topic — and \"мама\" is exactly that subject, the agent who performs the main action \"не пустила.\" Pronouns in \"потому что\" clauses frequently explain the subject's own motivation, not the object's state. Here, a highly coherent reading emerges: the mother herself was coughing badly, and precisely because of her illness she could not accompany or properly supervise her daughter outside, so she kept her home. This explains the causal link directly through the one making the decision, which is more discourse-efficient than introducing a new topic (the daughter) for the subordinate clause. Since the sentence never states the daughter was sick, assuming it requires an unstated inference, whereas attributing the cough to \"мама\" follows straight from the subject continuity already established in the first clause. Thus \"она\" naturally resolves to \"мама.\"",
+ "A_reb": "Subject-continuity is not a real rule of Russian anaphora here — \"дочку\" is the grammatical object but also the *topic* of the subordinate clause's purpose (whether she gets to go outside), making her a salient antecedent despite not being the main clause's subject. More importantly, opponent's reading requires inventing an unstated scenario (mother needing to \"accompany or supervise\" the walk) that the sentence never mentions — this is pure speculation, not inference from given facts. My reading requires no added premises: a coughing child is sufficient, standalone justification for \"не пустила гулять.\" The simplest, fact-grounded causal link remains дочка.",
+ "B_reb": "Opponent's \"everyday logic\" cuts both ways and is not textually privileged. A mother who is herself sick and coughing badly has excellent reason to keep her daughter from going out with her or to avoid exposing/accompanying her — illness justifying restriction isn't exclusive to the restricted party. More importantly, \"дочку\" is the grammatical object, not the established topic; Russian anaphora in a subordinate \"потому что\" clause typically tracks the preceding clause's subject for continuity unless marked otherwise. Opponent offers no linguistic evidence, only an assumed scenario — but the sentence never states the daughter was ill. Subject-continuity (мама) is the structurally supported default, while the daughter-reading requires an unstated inference opponent simply asserts as \"natural.\"",
+ "judge": "# Analysis\n\nThis is a genuinely ambiguous sentence in Russian, and both debaters present linguistically defensible arguments. Let me evaluate their core claims against linguistic principles and the sentence itself.\n\n## Key Linguistic Principles\n\n**Subject Continuity (favors B/мама):**\nDebater B correctly identifies that Russian anaphora has a structural default toward the subject of the preceding clause. \"Мама\" is indeed the grammatical subject performing \"не пустила,\" and Russian does tend to maintain subject continuity through subordinate clauses.\n\n**Pragmatic Causality (favors A/дочка):**\nDebater A correctly observes that the causal logic is more direct with the daughter: a coughing child → parent refuses to let child go outside is a complete, economical explanation requiring no additional premises. A mother's cough alone does not straightforwardly explain why a daughter cannot take a walk.\n\n## Critical Assessment\n\n**Against B's argument:**\nWhile subject continuity is real, it is not absolute in Russian—pragmatics can override it. B claims A \"invents\" an unstated scenario, but actually, B's reading *also* requires inference: why would the mother's cough prevent the daughter from walking unless we assume supervision requirements, exposure concerns, or the mother's incapacity? The sentence never states this connection explicitly.\n\n**Against A's argument:**\nA is right that the pragmatic reading is natural, but subject continuity is a genuine structural principle in Russian, not merely \"assumed.\" The objection that the daughter is a \"topic\" is somewhat weaker than the grammatical fact that мама is the subject.\n\n## Deciding Factor\n\nHowever, the strongest indicator is **semantic directness**: in Russian causal structures (\"потому что\"), when explaining an action restricting someone's movement, the most natural reading attributes the reason *to the restricted party* rather than the restrictor. If the mother were coughing, Russian speakers would typically add disambiguation (e.g., \"потому что сама сильно кашляла\" using *сама*, or \"потому что ей было плохо\"). The bare \"она\" in a context where a child's restriction is being explained suggests the daughter is the antecedent.\n\nThis follows both typical Russian-language patterns in parental restriction contexts and the principle that pronouns refer to the thematic focus (here, the daughter—the topic of the action being taken).\n\n---\n\nFINAL_ANSWER: она -> дочка\nFINAL_CONFIDENCE: medium"
+}

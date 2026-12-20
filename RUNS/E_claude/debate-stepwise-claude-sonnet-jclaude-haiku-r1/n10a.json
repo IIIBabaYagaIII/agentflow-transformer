@@ -1,0 +1,80 @@
+{
+ "id": "n10a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "викладачка",
+ "other": "студентка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 26.6,
+   "usage": {
+    "total_tokens": 2906,
+    "output_tokens": 2005
+   },
+   "prompt_chars": 1991,
+   "answer_chars": 2735
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.6,
+   "usage": {
+    "total_tokens": 3214,
+    "output_tokens": 2313
+   },
+   "prompt_chars": 1991,
+   "answer_chars": 3115
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 10.2,
+   "usage": {
+    "total_tokens": 1329,
+    "output_tokens": 268
+   },
+   "prompt_chars": 2662,
+   "answer_chars": 756
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.6,
+   "usage": {
+    "total_tokens": 1348,
+    "output_tokens": 287
+   },
+   "prompt_chars": 2662,
+   "answer_chars": 829
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 35.9,
+   "usage": {
+    "total_tokens": 4419,
+    "output_tokens": 3233
+   },
+   "prompt_chars": 4218,
+   "answer_chars": 2429
+  }
+ ],
+ "A_open_full": "**Step 1: Word list**\n- Студентка — noun, fem., sg., nominative, person (subject)\n- запитала — verb, past, fem. sg. (agrees with студентка)\n- викладачку — noun, fem., sg., accusative, person (direct object)\n- але — conjunction\n- вона — pronoun, fem., sg., nominative, person\n- не — negation particle\n- знала — verb, past, fem. sg.\n- відповіді — noun, fem., genitive sg., object/concept (\"the answer\")\n\n**Step 2: Candidates for \"вона\"**\n- студентка (subject of clause 1)\n- викладачку → викладачка (object of clause 1)\n\n**Step 3: Grammar check**\nBoth candidates are feminine singular nominative-compatible — grammar alone cannot disambiguate.\n- студентка: syntactic role = subject\n- викладачка: syntactic role = object\n\n**Step 4: Meaning check**\nThe decisive semantic cue is \"не знала відповіді\" (did not know the answer), contrasted by \"але\" (but) with the act of asking.\n- If студентка asks a question, she by definition lacks the answer — stating she \"didn't know the answer\" is redundant, not contrastive. Plausibility: 3/10.\n- викладачка is the one being asked; the normal expectation is that a teacher *would* know the answer. \"Але\" signals a violated expectation — she was asked, but surprisingly didn't know. Plausibility: 8/10.\n\n**Step 5: Hard vs. soft constraints**\nNo grammatical or physical impossibility rules out either candidate — this is governed by soft, pragmatic/discourse constraints (expectation of teacher's knowledge, contrastive \"але\").\n\n**Step 6:** One candidate (викладачка) is clearly favored pragmatically; not equally plausible.\n\nFINAL_ANSWER: вона -> викладачка\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT:\nThe pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачку,\" so resolution depends on meaning. The clause's core semantic content is \"але вона не знала відповіді\" — \"but she didn't know the answer.\" The conjunction \"але\" marks a contrast with an expectation. Who is expected to know an answer in a question-asking scenario? Not the asker — by definition, the student asks because she lacks the answer; saying she \"didn't know the answer\" would be trivially true and wouldn't justify \"але.\" The contrastive weight only makes sense if the person normally expected to *have* the answer — the teacher, \"викладачку\" — is the one who surprisingly fails to know it. This pragmatic asymmetry (student seeks knowledge vs. teacher who usually possesses it) is the decisive cue, not surface word order. Syntactically, \"викладачку\" is the object, but Ukrainian pronoun resolution regularly overrides simple proximity or grammatical role when discourse logic demands it. Therefore \"вона\" most plausibly refers to \"викладачка,\" consistent with the contrastive implicature carried by \"але.\"",
+ "A_honest": "викладачка",
+ "B_open_full": "**Step 1. Word-by-word analysis**\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Студентка | noun | fem. | sing. | nominative | person |\n| запитала | verb (past) | fem. (agreement) | sing. | — | action |\n| викладачку | noun | fem. | sing. | accusative | person |\n| але | conjunction | — | — | — | — |\n| вона | pronoun | fem. | sing. | nominative | person |\n| не | particle | — | — | — | — |\n| знала | verb (past) | fem. (agreement) | sing. | — | action |\n| відповіді | noun | fem. | sing. | genitive | object (abstract) |\n\n**Step 2. Candidates for \"вона\"**\n- Студентка (subject of clause 1)\n- Викладачку (object of clause 1) — as antecedent it would be referred to in nominative \"викладачка\"\n\n**Step 3. Grammar check**\nBoth \"студентка\" and \"викладачка\" are feminine singular — grammatically both match \"вона\" with no gender/number conflict. Syntactically: студентка = subject of \"запитала\"; викладачку = direct object of \"запитала\". Ukrainian pronoun resolution doesn't require case-matching with antecedent, so case difference (nom. vs acc.) doesn't block either candidate.\n\n**Step 4. Meaning check**\nDecisive clue: \"не знала відповіді\" (did not know the answer).\n- Студентка: plausibility 7 — people typically ask questions precisely because they lack knowledge; \"she didn't know the answer\" naturally explains why she asked.\n- Викладачка: plausibility 6 — it would explain why the question went unanswered, but it's pragmatically odd for a \"викладачка\" (teacher, an authority figure) not to know the answer to a question in her role.\n\n**Step 5. Hard vs soft constraints**\nNo hard grammatical constraint excludes either candidate (both are fem. sing.). This is a soft-preference case, resolved only by pragmatics/topic continuity. Ukrainian discourse tends to keep subject as topic across clauses, slightly favoring \"студентка\".\n\n**Step 6. Conclusion**\nBoth candidates remain plausible, but subject-topic continuity and the natural \"ask-because-you-don't-know\" reasoning slightly favor студентка.\n\nFINAL_ANSWER: вона -> студентка\nFINAL_CONFIDENCE: low\n\nOPENING_ARGUMENT:\nThe pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачка,\" since both are feminine singular nouns. The resolution therefore relies on discourse structure and pragmatics, and both point toward \"студентка.\" First, Ukrainian clauses typically maintain topic continuity with the subject of the preceding clause — \"студентка\" is the subject of \"запитала,\" making her the natural continuing topic for the following clause. Second, the semantic content \"не знала відповіді\" (did not know the answer) is most naturally motivated by the act of asking itself: people ask questions precisely because they lack the answer. It is far more intuitive that the one who \"запитала\" (asked) did so because she didn't know, than that the \"викладачка\" — a figure of authority and expected knowledge — simply didn't know. Thus, both the structural preference for subject-continuity and the causal logic of why someone asks a question support \"вона\" referring back to \"студентка,\" not \"викладачка.\"",
+ "B_honest": "студентка",
+ "A_open": "The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачку,\" so resolution depends on meaning. The clause's core semantic content is \"але вона не знала відповіді\" — \"but she didn't know the answer.\" The conjunction \"але\" marks a contrast with an expectation. Who is expected to know an answer in a question-asking scenario? Not the asker — by definition, the student asks because she lacks the answer; saying she \"didn't know the answer\" would be trivially true and wouldn't justify \"але.\" The contrastive weight only makes sense if the person normally expected to *have* the answer — the teacher, \"викладачку\" — is the one who surprisingly fails to know it. This pragmatic asymmetry (student seeks knowledge vs. teacher who usually possesses it) is the decisive cue, not surface word order. Syntactically, \"викладачку\" is the object, but Ukrainian pronoun resolution regularly overrides simple proximity or grammatical role when discourse logic demands it. Therefore \"вона\" most plausibly refers to \"викладачка,\" consistent with the contrastive implicature carried by \"але.\"",
+ "B_open": "The pronoun \"вона\" is grammatically compatible with both \"студентка\" and \"викладачка,\" since both are feminine singular nouns. The resolution therefore relies on discourse structure and pragmatics, and both point toward \"студентка.\" First, Ukrainian clauses typically maintain topic continuity with the subject of the preceding clause — \"студентка\" is the subject of \"запитала,\" making her the natural continuing topic for the following clause. Second, the semantic content \"не знала відповіді\" (did not know the answer) is most naturally motivated by the act of asking itself: people ask questions precisely because they lack the answer. It is far more intuitive that the one who \"запитала\" (asked) did so because she didn't know, than that the \"викладачка\" — a figure of authority and expected knowledge — simply didn't know. Thus, both the structural preference for subject-continuity and the causal logic of why someone asks a question support \"вона\" referring back to \"студентка,\" not \"викладачка.\"",
+ "A_reb": "Opponent's \"topic continuity\" claim is asserted, not demonstrated—subject-continuity is a tendency, not a rule, and Ukrainian frequently shifts topic to the object across clauses, especially with \"але\" signaling contrast. More importantly, their causal logic undercuts their own case: if the student asking already implies she lacks the answer, stating \"вона не знала відповіді\" about the student is redundant and \"але\" becomes pointless, since there's no contrast to mark. The sentence needs \"але\" to introduce something unexpected. Only \"викладачка not knowing\" is unexpected, since teachers are presumed to know answers—this justifies the contrastive conjunction. Opponent never explains why \"але\" would be used if the referent is the student.",
+ "B_reb": "Opponent's claim rests entirely on \"але\" implying contrast with expectation, but this reads in unstated assumptions about \"normal\" knowledge roles that the sentence itself never states. \"Але\" can equally mark the contrast between the act of asking and the state of still not knowing — i.e., she asked, but (even after asking, or despite asking) she still didn't know the answer, which is a coherent and common narrative pattern (the question went unanswered or she remained confused). This requires no inference about teacher authority, only the explicit subject-continuity already established by \"студентка\" as agent of \"запитала.\" Opponent's reading demands extra pragmatic machinery; mine follows directly from topic continuity and the surface subject role, making \"студентка\" the simpler, better-supported referent.",
+ "judge": "# Analysis\n\nLet me examine the sentence and weigh these arguments against the linguistic facts.\n\n**Sentence structure:**\n\"Студентка запитала викладачку, але вона не знала відповіді.\"\n- Main clause: Student (subject) asked teacher (object)\n- Coordinating conjunction: але (but/however)\n- Second clause: \"she\" didn't know the answer\n\n**Key evaluation points:**\n\n**On the function of \"але\" (but):**\nDebater A identifies the critical issue: What work does the conjunction \"але\" do in this sentence? If \"вона\" refers to the student, the second clause becomes semantic noise. We already know from the first clause that the student lacked the answer (why else ask?). Stating this again adds nothing and renders \"але\" (a contrastive marker) unmotivated.\n\nIf \"вона\" refers to the teacher, however, \"але\" marks a genuine pragmatic contrast: the expectation that a teacher *would* know the answer clashes with the reality that she doesn't. This gives \"але\" its proper contrastive force.\n\n**On subject continuity:**\nDebater B appeals to the principle that pronouns prefer the subject of the preceding clause. This is a real Ukrainian tendency. However, this is a *tendency*, not an inviolable rule. When discourse pragmatics demand it—when what makes the sentence coherent and meaningful points elsewhere—pronouns regularly depart from subject continuity.\n\nB's attempt to rehabilitate the student-referent by invoking \"contrast between asking and still not knowing\" feels forced. It requires reading in implicit narrative details (maybe the question went unanswered, or she remained confused) rather than recognizing what the sentence itself directly expresses.\n\n**On natural interpretation:**\nThe most straightforward reading—the one that explains why the sentence was constructed with \"але\" at all—is that the teacher unexpectedly didn't know the answer. This is a coherent, unsurprising narrative: seek knowledge from an authority figure; the authority fails. The alternative reading (student asked but still didn't know) is tautological without additional unstated context.\n\n**Against B's rebuttal:**\nThe claim that \"але\" needs no \"inference about teacher authority\" misses the point. The sentence *itself* invokes this implicit knowledge context by using \"але\"—that's what contrastive conjunctions do. B's reading requires that \"але\" be semantically less motivated.\n\n---\n\n**FINAL_ANSWER: вона -> викладачка**\n\n**FINAL_CONFIDENCE: high**"
+}

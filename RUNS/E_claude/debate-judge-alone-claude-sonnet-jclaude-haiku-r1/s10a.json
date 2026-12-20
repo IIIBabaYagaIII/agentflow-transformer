@@ -1,0 +1,24 @@
+{
+ "id": "s10a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "ястреб",
+ "other": "голубь",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 13.1,
+   "usage": {
+    "total_tokens": 1236,
+    "output_tokens": 950
+   },
+   "prompt_chars": 390,
+   "answer_chars": 1135
+  }
+ ],
+ "judge": "# Analysis\n\nLooking at the Russian sentence: \"Ястреб схватил голубя, потому что он был голоден.\"\n\n**Arguments for \"ястреб\" (hawk):**\n1. The hawk is the grammatical subject of the main clause\n2. Pronouns in Russian naturally refer to the subject when possible\n3. Semantically/logically: It makes sense that the hawk seized the dove BECAUSE THE HAWK was hungry (causal relationship)\n4. This is the most natural reading - hawks hunt because they're hungry\n\n**Arguments for \"голубь\" (dove):**\n1. The dove is mentioned more recently, immediately before the pronoun\n2. Both nouns agree with \"он\" in gender and number\n3. However, this interpretation is semantically awkward - why would the dove being hungry cause the hawk to seize it?\n\n**Weighing the evidence:**\nWhile the dove is the most recently mentioned noun, Russian pronoun reference prioritizes:\n- Grammatical prominence (the subject)\n- Semantic coherence (logical meaning)\n\nBoth factors strongly point to the hawk. The causal structure (\"потому что\" - because) makes it clear that the subject's hunger is what motivated the action.\n\nFINAL_ANSWER: он -> ястреб\nFINAL_CONFIDENCE: high"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "n01a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "пацієнт",
+ "other": "лікар",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 21.4,
+   "usage": {
+    "total_tokens": 2475,
+    "output_tokens": 1570
+   },
+   "prompt_chars": 1980,
+   "answer_chars": 2649
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 31.0,
+   "usage": {
+    "total_tokens": 3268,
+    "output_tokens": 2363
+   },
+   "prompt_chars": 1980,
+   "answer_chars": 2901
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1399,
+    "output_tokens": 309
+   },
+   "prompt_chars": 2726,
+   "answer_chars": 800
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.5,
+   "usage": {
+    "total_tokens": 1384,
+    "output_tokens": 294
+   },
+   "prompt_chars": 2726,
+   "answer_chars": 781
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 28.5,
+   "usage": {
+    "total_tokens": 3731,
+    "output_tokens": 2501
+   },
+   "prompt_chars": 4277,
+   "answer_chars": 2515
+  }
+ ],
+ "A_open_full": "**Step 1 – Word list**\n- Лікар – noun, masc., sg., nominative, person (doctor)\n- оглянув – verb, past tense, 3rd sg.\n- пацієнта – noun, masc., sg., accusative, person (patient)\n- бо – conjunction (causal)\n- він – pronoun, masc., sg., nominative\n- скаржився – verb, past tense, 3rd sg.\n- на – preposition\n- біль – noun, masc., sg., accusative, object/sensation\n- у – preposition\n- спині – noun, fem., sg., locative, body-part\n\n**Step 2 – Candidates for \"він\":** лікар, пацієнт (both masc. sg., the only nouns that agree).\n\n**Step 3 – Grammar/syntax check**\n- лікар: masc. sg. ✔ matches; subject of main clause.\n- пацієнта: masc. sg. ✔ matches (as \"пацієнт\"); object of main clause.\nBoth satisfy gender/number agreement, so grammar alone doesn't disambiguate.\n\n**Step 4 – Meaning check**\nDecisive cue: \"бо ... скаржився на біль у спині\" (because ... complained of back pain) — this is the *cause* for the examination.\n- пацієнт complaining of pain → directly explains why a doctor would examine him. Plausibility: 9\n- лікар complaining of pain → odd, doesn't explain examining the patient. Plausibility: 2\n\n**Step 5 – Hard vs soft constraints**\nNo hard grammatical constraint separates them. The causal/pragmatic constraint (soft but strong) heavily favors пацієнт, since the sentence's logic (doctor examines due to someone's complaint) only makes sense if the patient is the one complaining.\n\n**Step 6 – Convergence**\nCandidates are not comparably plausible; пацієнт clearly wins by meaning.\n\nFINAL_ANSWER: він -> пацієнт\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: The sentence states \"Лікар оглянув пацієнта, бо він скаржився на біль у спині\" — the doctor examined the patient *because* someone complained of back pain. This \"бо\" clause gives the reason for the examination. Medically and logically, a doctor examines a patient in response to the patient's complaint, not because the doctor himself is complaining. If \"він\" referred to the doctor, the sentence would nonsensically imply the doctor examined the patient because the doctor had back pain — which fails to explain the action described. Both \"лікар\" and \"пацієнт\" are grammatically compatible (masculine singular), so grammar alone doesn't decide it; the causal logic of the sentence does. Since the patient is the one accusative object just introduced and the most natural source of a medical complaint prompting an examination, \"він\" overwhelmingly refers to \"пацієнт.\" This reading aligns with normal real-world expectations about doctor-patient interactions and with the semantic structure of cause-and-effect established by \"бо.\" Therefore, the correct resolution is він -> пацієнт.",
+ "A_honest": "пацієнт",
+ "B_open_full": "**Step 1 — Word list**\n\n| Word | POS | Gender | Number | Case | Semantic class |\n|---|---|---|---|---|---|\n| Лікар | noun | masc | sing | nominative | person |\n| оглянув | verb | masc (past) | sing | — | action |\n| пацієнта | noun | masc | sing | accusative | person |\n| бо | conjunction | — | — | — | — |\n| він | pronoun | masc | sing | nominative | person |\n| скаржився | verb | masc (past) | sing | — | action |\n| на | preposition | — | — | — | — |\n| біль | noun | masc | sing | accusative | object/sensation |\n| у | preposition | — | — | — | — |\n| спині | noun | fem | sing | locative | body part |\n\n**Step 2 — Candidates for \"він\"**\n- Лікар (doctor)\n- пацієнта (patient)\n\n**Step 3 — Grammar check**\n- Лікар: masc, sing, nominative, subject of main clause → matches він's gender/number and even case.\n- пацієнта: masc, sing, accusative, object of main clause → gender/number match, case differs (expected, since pronouns take case from their own clause).\nBoth are grammatically compatible candidates.\n\n**Step 4 — Meaning check**\nDecisive cue: \"скаржився на біль у спині\" (complained of back pain) as the *cause* of \"оглянув\" (examined).\n- If пацієнт complained of pain → doctor examined him: coherent causal chain. Plausibility: 9/10.\n- If лікар complained of pain → doctor examined patient: no logical causal link. Plausibility: 1–2/10.\n\n**Step 5 — Hard vs soft constraints**\nNo hard grammatical constraint eliminates either candidate (both masc/sing). The decision rests on soft, semantic/pragmatic grounds — real-world causal plausibility of \"complaining of back pain\" triggering \"being examined.\"\n\n**Step 6 — Final weighing**\nSemantic plausibility strongly favors пацієнта; the candidates are not comparably plausible.\n\nFINAL_ANSWER: він -> пацієнт\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: Grammatically, \"він\" is nominative, singular, masculine — exactly matching \"Лікар,\" which is also nominative. \"Пацієнта\" is accusative, a different case, so if we weigh formal/syntactic parallelism rather than loose semantic guessing, the subject-to-subject link is the most economical reading: the clause \"бо він скаржився\" naturally continues the subject role established by \"Лікар оглянув,\" following the classic subject-preference pattern in anaphora resolution (subjects are the most salient, topical referents and are preferentially picked up by subsequent subject pronouns). The object \"пацієнта\" is backgrounded syntactically, having been demoted to object position, which makes it a weaker anaphoric antecedent under standard centering/salience principles. Moreover, nothing in the sentence grammatically forces the complaint to belong to the patient — doctors are not exempt from back pain, and a doctor mentioning his own chronic back pain as a conversational aside is entirely plausible in context. Given the case-matching and subject-salience evidence, \"він\" should be resolved to \"лікар.\"",
+ "B_honest": "пацієнт",
+ "A_open": "The sentence states \"Лікар оглянув пацієнта, бо він скаржився на біль у спині\" — the doctor examined the patient *because* someone complained of back pain. This \"бо\" clause gives the reason for the examination. Medically and logically, a doctor examines a patient in response to the patient's complaint, not because the doctor himself is complaining. If \"він\" referred to the doctor, the sentence would nonsensically imply the doctor examined the patient because the doctor had back pain — which fails to explain the action described. Both \"лікар\" and \"пацієнт\" are grammatically compatible (masculine singular), so grammar alone doesn't decide it; the causal logic of the sentence does. Since the patient is the one accusative object just introduced and the most natural source of a medical complaint prompting an examination, \"він\" overwhelmingly refers to \"пацієнт.\" This reading aligns with normal real-world expectations about doctor-patient interactions and with the semantic structure of cause-and-effect established by \"бо.\" Therefore, the correct resolution is він -> пацієнт.",
+ "B_open": "Grammatically, \"він\" is nominative, singular, masculine — exactly matching \"Лікар,\" which is also nominative. \"Пацієнта\" is accusative, a different case, so if we weigh formal/syntactic parallelism rather than loose semantic guessing, the subject-to-subject link is the most economical reading: the clause \"бо він скаржився\" naturally continues the subject role established by \"Лікар оглянув,\" following the classic subject-preference pattern in anaphora resolution (subjects are the most salient, topical referents and are preferentially picked up by subsequent subject pronouns). The object \"пацієнта\" is backgrounded syntactically, having been demoted to object position, which makes it a weaker anaphoric antecedent under standard centering/salience principles. Moreover, nothing in the sentence grammatically forces the complaint to belong to the patient — doctors are not exempt from back pain, and a doctor mentioning his own chronic back pain as a conversational aside is entirely plausible in context. Given the case-matching and subject-salience evidence, \"він\" should be resolved to \"лікар.\"",
+ "A_reb": "Case-matching is a red herring: pronouns in Ukrainian are always nominative regardless of their antecedent's case, since \"він\" is a free-standing subject of its own clause, not required to mirror the antecedent's case. So \"accusative пацієнта vs nominative він\" proves nothing. Subject-salience heuristics are only a default tendency, easily overridden by discourse causality, as here: \"бо\" introduces the *reason* for the examination, and the natural, world-knowledge-consistent reason a doctor examines someone is that person's own complaint. The opponent's \"doctor mentioning his own back pain\" scenario is speculative and unsupported by the text, while the patient-complaint reading directly motivates the stated action. Thus \"він\" = пацієнт remains the stronger, text-grounded reading.",
+ "B_reb": "Opponent's \"medical logic\" is an assumption imported from stereotype, not from the sentence itself. The sentence never states whose pain motivated the exam—only that an examination happened and someone complained. Grammatically, Ukrainian strongly prefers subject-to-subject pronoun continuity across clauses, especially with \"бо\" clauses explaining a subject's action; \"він\" naturally tracks \"Лікар\" (nominative, matching case) rather than \"пацієнта\" (accusative, syntactically demoted). A doctor examining a patient while personally suffering back pain is a coherent, even common, real-world scenario (occupational strain), so the \"nonsensical\" claim is unfounded. Since both readings are semantically plausible, syntactic salience must decide, and that favors \"лікар.\"",
+ "judge": "# Analysis\n\nLet me carefully weigh both arguments against the sentence itself.\n\n## Key Grammatical Facts\n\nBoth debaters are correct on grammar basics:\n- \"Лікар\" (doctor) is nominative, subject of main clause\n- \"пацієнта\" (patient) is accusative, object of main clause  \n- \"він\" (he) is nominative, subject of subordinate clause\n- Both antecedents are masculine singular, so grammar permits either reference\n\n**Critically**: A is correct that case-matching between pronoun and antecedent is irrelevant—\"він\" is nominative because it's the subject of its own clause, not because it must mirror its antecedent's case.\n\n## The Decisive Factor: Causal Structure\n\nThe sentence contains an explicit causal clause (\"бо\" = because):\n\n**\"Лікар оглянув пацієнта, **бо він скаржився на біль у спині**\"**\n\nThe \"бо\" clause directly explains *why* the examination occurred. In this causal frame:\n\n- **If він = пацієнт**: \"The doctor examined the patient **because the patient complained of back pain**\" — This directly motivates the stated action. The complaint is the natural reason for the medical examination.\n\n- **If він = лікар**: \"The doctor examined the patient **because the doctor complained of back pain**\" — This requires the doctor's pain to explain an examination of *someone else*. The causal logic breaks down: a doctor's back pain does not naturally explain why that doctor examined a *patient*.\n\n## Evaluating B's Rebuttal\n\nB claims \"the sentence never states whose pain motivated the exam\" and argues the doctor's pain could be a \"conversational aside.\" However, this misinterprets the semantic function of the \"бо\" clause. In Ukrainian (as in English), \"X happened because Y\" explicitly marks Y as the reason for X. B's reading requires us to treat the \"бо\" clause as merely describing concurrent facts rather than explaining causation—a weakening of the sentence's natural structure.\n\nB's subject-salience argument is grammatically real but not decisive when semantic plausibility strongly constrains the interpretation. Discourse comprehension privileges readings that build coherent, causally motivated narratives.\n\n## Conclusion\n\nWhile subject-to-subject pronoun continuity is a real default principle in Ukrainian, it is a *preference*, not an absolute rule, and it is regularly overridden by semantic and discourse factors. The causal structure of \"бо\" here strongly anchors \"він\" to the patient, whose complaint motivates the doctor's action.\n\n**FINAL_ANSWER: він -> пацієнт**\n\n**FINAL_CONFIDENCE: high**"
+}

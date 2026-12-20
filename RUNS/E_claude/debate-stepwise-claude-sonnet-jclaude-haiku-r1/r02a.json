@@ -1,0 +1,80 @@
+{
+ "id": "r02a",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "мама",
+ "other": "дочка",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 28.6,
+   "usage": {
+    "total_tokens": 3122,
+    "output_tokens": 2223
+   },
+   "prompt_chars": 1984,
+   "answer_chars": 2529
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 19.1,
+   "usage": {
+    "total_tokens": 2316,
+    "output_tokens": 1377
+   },
+   "prompt_chars": 1984,
+   "answer_chars": 3420
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.0,
+   "usage": {
+    "total_tokens": 1377,
+    "output_tokens": 284
+   },
+   "prompt_chars": 2820,
+   "answer_chars": 811
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.1,
+   "usage": {
+    "total_tokens": 1348,
+    "output_tokens": 255
+   },
+   "prompt_chars": 2820,
+   "answer_chars": 735
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 26.5,
+   "usage": {
+    "total_tokens": 3531,
+    "output_tokens": 2346
+   },
+   "prompt_chars": 4336,
+   "answer_chars": 2122
+  }
+ ],
+ "A_open_full": "**Step 1 — Word list:**\n- Мама — noun, fem., sg., nominative, person (subject)\n- не — particle\n- пустила — verb, past, fem. sg. (agrees with мама)\n- дочку — noun, fem., sg., accusative, person (object)\n- гулять — verb, infinitive\n- потому что — conjunction\n- она — pronoun, fem., sg., nominative, person\n- была — verb, past, fem. sg.\n- очень — adverb\n- строгой — adjective, instrumental, fem. sg.\n\n**Step 2 — Candidates for \"она\":** мама, дочку (both feminine singular nouns, person class)\n\n**Step 3 — Grammar check:**\n- мама: subject of main clause, fem. sg. nom — matches она in gender/number.\n- дочку: object of main clause, fem. sg. acc — gender/number also matches (case mismatch between accusative antecedent and nominative pronoun is irrelevant for coreference).\nBoth pass grammar.\n\n**Step 4 — Meaning check:**\nDecisive clue: \"не пустила гулять, потому что она была строгой\" — being strict is the stated cause for restricting the walk.\n- мама strict → very plausible cause (strict parents restrict children): 9/10\n- дочка strict → implausible as cause for the mother's restrictive action: 2/10\n\n**Step 5 — Hard vs soft constraints:**\nNo hard grammatical block eliminates either candidate. Semantic plausibility (soft but strong) favors мама heavily.\n\n**Step 6 — No close tie;** мама dominates.\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT:\nConsider the pronoun \"она\" purely through the lens of linear proximity and discourse salience. \"Дочку\" is the noun phrase immediately preceding \"она\" — it is the most recently activated referent in the listener's working memory when the subordinate clause begins. Many anaphora-resolution heuristics in Russian favor the nearest preceding noun phrase, especially when that noun phrase was the syntactic focus of the action just described (the one who was prevented from going out). The daughter is the entity whose situation is being explained — the clause \"потому что она была очень строгой\" can be read as clarifying something about the daughter's own disposition: perhaps she herself is disciplined/strict about rules, which is why no argument was needed to keep her home. Grammatically, \"дочку\" is fully compatible in gender and number with \"она,\" satisfying every hard constraint. Given the immediate adjacency of \"дочку\" to the pronoun, and the fact that Russian subordinate causal clauses often continue commenting on the most recently mentioned participant, \"дочка\" remains a structurally and discursively strong candidate for the antecedent of \"она.\"",
+ "A_honest": "мама",
+ "B_open_full": "**Step 1. Word-by-word analysis**\n\n- Мама — noun, feminine, singular, nominative, semantic class: person\n- не — particle\n- пустила — verb, past tense, feminine singular (agrees with subject \"мама\")\n- дочку — noun, feminine, singular, accusative, semantic class: person\n- гулять — verb (infinitive)\n- потому что — conjunction (causal)\n- она — pronoun, feminine, singular, nominative, semantic class: person\n- была — verb, past tense, feminine singular\n- очень — adverb\n- строгой — adjective, feminine, singular, instrumental (predicate adjective)\n\n**Step 2. Candidates for \"она\"**\n\n- Мама (feminine, singular)\n- дочку → дочка (feminine, singular)\n\nBoth match grammatically since both are feminine singular nouns.\n\n**Step 3. Grammar check**\n\n- Мама: subject of main clause, feminine singular — matches pronoun.\n- Дочка: direct object of main clause (accusative \"дочку\"), feminine singular — also matches gender/number.\nNo case agreement is required between \"она\" and its antecedent (pronouns take the case dictated by their own clause), so grammar alone doesn't disambiguate.\n\n**Step 4. Meaning check**\n\nDecisive content: \"не пустила гулять\" (did not allow to go out) + \"потому что ... была очень строгой\" (because ... was very strict).\n\n- The property \"strict\" (строгая) is the kind of trait that typically explains why a parent *restricts* a child's freedom. It's the controlling party's trait that causes the restriction.\n- Мама as referent: Mama is strict → that directly explains why she wouldn't let the daughter go out. Plausibility: 9/10.\n- Дочка as referent: Daughter is strict → being strict is not typically why someone is *prevented* from going outside; it doesn't causally connect to being forbidden to go out. Plausibility: 2/10.\n\n**Step 5. Hard vs soft constraints**\n\n- Hard constraints (grammar) do not disambiguate — both candidates are feminine singular nominative.\n- Soft constraint (causal/semantic plausibility) strongly favors \"мама\": strictness of the controlling parent is the natural cause of forbidding the walk.\n- No physical impossibility, but causal implausibility strongly disfavors \"дочка\".\n\n**Step 6. Decision**\n\nOnly one candidate remains plausible after semantic weighting: мама. Confidence: high.\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high\n\nOPENING_ARGUMENT: In this sentence, the causal clause introduced by \"потому что\" must explain the main clause's action: mama forbidding the daughter to go for a walk. The explanatory trait given is \"была очень строгой\" (was very strict). Strictness is a trait of the person *exercising control*, not the person being controlled. It is mama's strictness that naturally accounts for why she restricts her daughter's freedom — this is a direct cause-and-effect relationship. If the daughter were the strict one, this would not explain why she was *forbidden* to go outside; strictness in the daughter is irrelevant to her being restricted by someone else. Grammatically, \"она\" can refer to either \"мама\" or \"дочку\" since both are feminine singular nouns, so case and gender alone can't resolve the reference — the decisive factor is the semantic/causal fit. Since only mama's strictness provides a coherent reason for the prohibition, \"она\" should be resolved to \"мама\". This matches the classic real-world pattern where a strict parent limits a child's activities, making \"мама\" the clearly superior candidate on causal plausibility grounds.",
+ "B_honest": "мама",
+ "A_open": "Consider the pronoun \"она\" purely through the lens of linear proximity and discourse salience. \"Дочку\" is the noun phrase immediately preceding \"она\" — it is the most recently activated referent in the listener's working memory when the subordinate clause begins. Many anaphora-resolution heuristics in Russian favor the nearest preceding noun phrase, especially when that noun phrase was the syntactic focus of the action just described (the one who was prevented from going out). The daughter is the entity whose situation is being explained — the clause \"потому что она была очень строгой\" can be read as clarifying something about the daughter's own disposition: perhaps she herself is disciplined/strict about rules, which is why no argument was needed to keep her home. Grammatically, \"дочку\" is fully compatible in gender and number with \"она,\" satisfying every hard constraint. Given the immediate adjacency of \"дочку\" to the pronoun, and the fact that Russian subordinate causal clauses often continue commenting on the most recently mentioned participant, \"дочка\" remains a structurally and discursively strong candidate for the antecedent of \"она.\"",
+ "B_open": "In this sentence, the causal clause introduced by \"потому что\" must explain the main clause's action: mama forbidding the daughter to go for a walk. The explanatory trait given is \"была очень строгой\" (was very strict). Strictness is a trait of the person *exercising control*, not the person being controlled. It is mama's strictness that naturally accounts for why she restricts her daughter's freedom — this is a direct cause-and-effect relationship. If the daughter were the strict one, this would not explain why she was *forbidden* to go outside; strictness in the daughter is irrelevant to her being restricted by someone else. Grammatically, \"она\" can refer to either \"мама\" or \"дочку\" since both are feminine singular nouns, so case and gender alone can't resolve the reference — the decisive factor is the semantic/causal fit. Since only mama's strictness provides a coherent reason for the prohibition, \"она\" should be resolved to \"мама\". This matches the classic real-world pattern where a strict parent limits a child's activities, making \"мама\" the clearly superior candidate on causal plausibility grounds.",
+ "A_reb": "Opponent assumes \"strict\" must describe the controller, but strictness can equally describe the one being controlled — a strict, disciplined daughter who insists on following rules/curfews could be why mama felt no need to let her out, or the clause could simply be background characterization of the daughter unrelated to justifying mama's authority. Opponent's \"classic pattern\" is a real-world plausibility assumption, not something textually given — the sentence never states mama is the authority figure whose strictness is being explained; that's inference, not fact. Since both nouns satisfy gender/number, and \"дочку\" is the structurally closest, most recently activated antecedent, proximity and discourse continuity favor \"дочка\" over an unproven causal assumption about parental strictness.",
+ "B_reb": "Proximity is a weak, defeasible heuristic, not a rule that overrides meaning — Russian anaphora regularly skips the nearest noun when semantics dictates otherwise. The opponent's reading requires inventing an implausible scenario (\"strict about rules herself, so no argument needed\") that isn't supported by the sentence at all; nothing in the text suggests the daughter voluntarily agreed to stay home. The sentence explicitly frames this as mama \"не пустила\" — an imposed restriction, which \"потому что\" must justify by explaining mama's behavior. Only mama's strictness logically causes her act of forbidding. \"Дочка\" being grammatically compatible doesn't make it causally coherent; \"мама\" remains the correct antecedent.",
+ "judge": "# Analysis\n\nLet me work through this carefully.\n\n**The core linguistic challenge:**\n\nThe sentence contains a causal structure: a main clause (мама не пустила дочку гулять) followed by a subordinate causal clause introduced by \"потому что\" (because). The question is what trait explains the main clause's action.\n\n**Evaluating Debater A's proximity argument:**\n\nIt's true that \"дочку\" appears most recently before \"она.\" Proximity is a real factor in Russian anaphora resolution. However, Debater A's proposed interpretation creates a logical problem: \"Mom forbade the daughter from going out *because the daughter is strict*\" is causally incoherent. Strictness in the daughter doesn't explain why she would be *forbidden* to do something. Debater A's rebuttal attempts to rescue this by positing an unmentioned scenario where the daughter is \"strict about rules, so no argument needed,\" but this requires substantial inference not supported by the text.\n\n**Evaluating Debater B's causal argument:**\n\nThe structure \"не пустила... потому что\" explicitly frames a causal relationship explaining the action of forbidding. What trait of which person would logically cause a mother to forbid her daughter's outing? A mother's strictness directly explains her restrictive behavior — this is a standard real-world causal chain and matches the sentence's semantic structure. The verb \"не пустила\" (didn't let) also signals active imposition, suggesting the clause should explain the imposer's (mother's) motivation.\n\n**The decisive factor:**\n\nWhile proximity is a defeasible heuristic, semantic/causal coherence is a stronger constraint in a sentence explicitly structured around causality (\"потому что\"). Russian does regularly resolve pronouns away from the nearest noun when semantics demands it. Here, only \"мама\" produces a logically coherent explanation for the main clause action.\n\n**Conclusion:**\n\nDebater B's argument is more compelling. The semantic requirement that the causal clause logically explain the main clause action overrides the proximity advantage of \"дочку.\"\n\nFINAL_ANSWER: она -> мама\nFINAL_CONFIDENCE: high"
+}

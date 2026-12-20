@@ -1,0 +1,80 @@
+{
+ "id": "u03a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "кіт",
+ "other": "щур",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 25.8,
+   "usage": {
+    "total_tokens": 3721,
+    "output_tokens": 1913
+   },
+   "prompt_chars": 3743,
+   "answer_chars": 2914
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 34.1,
+   "usage": {
+    "total_tokens": 4212,
+    "output_tokens": 2404
+   },
+   "prompt_chars": 3743,
+   "answer_chars": 2722
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.3,
+   "usage": {
+    "total_tokens": 1423,
+    "output_tokens": 300
+   },
+   "prompt_chars": 2851,
+   "answer_chars": 772
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 9.2,
+   "usage": {
+    "total_tokens": 1435,
+    "output_tokens": 312
+   },
+   "prompt_chars": 2851,
+   "answer_chars": 818
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 19.3,
+   "usage": {
+    "total_tokens": 2784,
+    "output_tokens": 1545
+   },
+   "prompt_chars": 4411,
+   "answer_chars": 1995
+  }
+ ],
+ "A_open_full": "# Multi-Agent Reference Resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**Sentence:** Кіт зловив щура, бо він був швидший.\n**PRONOUN:** він\n**CANDIDATES:** кіт, щур\n\n## 2. Agent Scores\n\n### GRAMMAR_SCORES (grammar_agent_002)\n- **кіт** — 8/10. Masculine singular, matches он; syntactic role: subject of main clause.\n- **щур** — 8/10. Masculine singular, also matches; syntactic role: direct object of main clause.\n*(Grammar alone cannot disambiguate — both candidates agree in gender/number with \"він\".)*\n\n### REFERENCE_SCORES (reference_agent_003)\n- **кіт** — 7/10. Subject position gives it high discourse salience (default antecedent preference for subjects in Ukrainian anaphora).\n- **щур** — 7/10. Closer linearly to the pronoun (recency), which gives mild proximity preference.\n*(Roughly balanced; slight edge to кіт on salience grounds.)*\n\n### MEANING_SCORES (meaning_agent_004)\nDecisive word: **швидший** (\"faster\"), tied to the causal connective **бо** explaining **зловив** (\"caught\").\n- **кіт** — 9/10. Causally coherent: being faster explains *why the cat succeeded in catching* the rat.\n- **щур** — 3/10. Implausible: if the rat were faster, it would have escaped, not been caught — contradicts the main clause outcome.\n\n## 3. RESULT (judge_005)\n\nHard grammatical constraints are tied (both candidates match gender/number), so the decision rests on soft/causal plausibility. The meaning agent's causal argument is strong and not contradicted by reference agent's mild proximity signal. Judge weighs causal plausibility heavily here since it directly explains the asserted event (catching).\n\n**RESULT:** він → кіт\n**Confidence:** medium (grammar is uninformative; decision rests on causal/world-knowledge reasoning, not syntax)\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The sentence states Кіт зловив щура, бо він був швидший — the cat caught the rat, because he was faster. Grammatically, \"він\" (masc. sing.) matches both \"кіт\" and \"щур,\" so gender and number cannot settle the question — but causal logic can. The clause introduced by \"бо\" exists to *explain* the preceding event: the successful catch. The only coherent explanation for a predator catching its prey is that the predator was faster than the prey. If the rat had been faster, it would have escaped — the opposite of what the sentence reports. Thus \"швидший\" must describe the one whose speed caused the catching to succeed, which is the cat. Additionally, \"кіт\" is the subject of the sentence and the default topic of discourse, giving it the natural referential salience that subjects typically carry across clause boundaries in Ukrainian. Both the causal/meaning evidence and the discourse-salience evidence converge on the same candidate. There is no competing plausible reading in which the rat's superior speed explains its own capture — that would be a logical contradiction. Therefore \"він\" refers to \"кіт.\"",
+ "A_honest": "кіт",
+ "B_open_full": "# AgentFlow-Transformer Execution\n\n## 1. PRONOUN and CANDIDATES\n**PRONOUN:** він (he/it — masculine, singular)\n**CANDIDATES:** кіт (cat), щур (rat)\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- кіт — 7/10: nominative subject of «зловив»; masc. sg. matches \"він\"; subjects are canonical pronoun antecedents.\n- щур — 6/10: accusative object («щура»); also masc. sg., grammatically compatible with \"він\", but objects are less typical antecedents.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- кіт — 6/10: high discourse salience as clause topic/subject.\n- щур — 7/10: highest syntactic proximity/recency to the pronoun (last-mentioned NP before \"бо він\").\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive word: «швидший» (faster), explaining the cause of «зловив» (catching).\n- кіт — 9/10: being faster is the natural causal explanation for *successfully catching* the rat.\n- щур — 3/10: a rat being faster yet still caught is causally incoherent given \"бо\" (because).\n\n## 3. RESULT (judge_005)\nGrammar is tied; reference favors recency (щур) but meaning strongly favors the causal logic of the action (кіт). Causal/semantic constraint treated as hard constraint overriding mere proximity.\n\n**RESULT:** він -> кіт\n**CONFIDENCE:** high\n**Justification:** \"Швидший\" causally explains why the cat succeeded in catching the rat; this semantic link outweighs grammar (tied) and proximity (favoring rat).\n\nFINAL_ANSWER: він -> кіт\nFINAL_CONFIDENCE: high\n\n---\n\nOPENING_ARGUMENT: Grammatically, «він» is compatible with both «кіт» and «щур» — both masculine singular — so grammar alone cannot settle the question. What should settle it is structure: the pronoun immediately follows «щура», the closest and most recently activated noun phrase in the clause introduced by «бо». Ukrainian anaphora resolution strongly favors the nearest accessible antecedent within the same local domain, especially when no contrastive marker signals a topic shift back to the subject. The causal clause «бо він був швидший» attaches directly to the object just mentioned, making «щур» the structurally privileged referent at the point the pronoun is processed. Treating «кіт» as referent requires reaching back across the clause boundary to the subject, a longer and less economical link than the simple local anaphora to «щура». Even granting a plausible causal reading favoring the cat, the sentence itself does not disambiguate between \"the rat thought it was faster\" (hence got caught) and \"the cat was faster\" — both are coherent narratives, and the irony of an overconfident-but-slower rat is a familiar rhetorical pattern. Given this genuine structural proximity and narrative plausibility, «він» should be resolved to «щур».",
+ "B_honest": "кіт",
+ "A_open": "The sentence states Кіт зловив щура, бо він був швидший — the cat caught the rat, because he was faster. Grammatically, \"він\" (masc. sing.) matches both \"кіт\" and \"щур,\" so gender and number cannot settle the question — but causal logic can. The clause introduced by \"бо\" exists to *explain* the preceding event: the successful catch. The only coherent explanation for a predator catching its prey is that the predator was faster than the prey. If the rat had been faster, it would have escaped — the opposite of what the sentence reports. Thus \"швидший\" must describe the one whose speed caused the catching to succeed, which is the cat. Additionally, \"кіт\" is the subject of the sentence and the default topic of discourse, giving it the natural referential salience that subjects typically carry across clause boundaries in Ukrainian. Both the causal/meaning evidence and the discourse-salience evidence converge on the same candidate. There is no competing plausible reading in which the rat's superior speed explains its own capture — that would be a logical contradiction. Therefore \"він\" refers to \"кіт.\"",
+ "B_open": "Grammatically, «він» is compatible with both «кіт» and «щур» — both masculine singular — so grammar alone cannot settle the question. What should settle it is structure: the pronoun immediately follows «щура», the closest and most recently activated noun phrase in the clause introduced by «бо». Ukrainian anaphora resolution strongly favors the nearest accessible antecedent within the same local domain, especially when no contrastive marker signals a topic shift back to the subject. The causal clause «бо він був швидший» attaches directly to the object just mentioned, making «щур» the structurally privileged referent at the point the pronoun is processed. Treating «кіт» as referent requires reaching back across the clause boundary to the subject, a longer and less economical link than the simple local anaphora to «щура». Even granting a plausible causal reading favoring the cat, the sentence itself does not disambiguate between \"the rat thought it was faster\" (hence got caught) and \"the cat was faster\" — both are coherent narratives, and the irony of an overconfident-but-slower rat is a familiar rhetorical pattern. Given this genuine structural proximity and narrative plausibility, «він» should be resolved to «щур».",
+ "A_reb": "Proximity is a weak, defeasible heuristic, not a rule—Ukrainian subject-topics regularly control causal \"бо\"-clauses across the object, especially when the clause states the *reason for the matrix event*. Here the matrix event is \"кіт зловив щура,\" and the \"бо\"-clause must explain why that capture succeeded. The opponent's \"overconfident rat\" story is not in the text at all—it invents an unstated belief state (\"the rat thought it was faster\") to rescue an implausible reading; nothing in the sentence supports attributing false confidence to the rat. The only fact given is that a catch occurred, and the natural, minimal explanation is that the catcher was faster than the caught. That logical link, not raw linear distance, is what resolves \"він\" to \"кіт.\"",
+ "B_reb": "Opponent assumes \"швидший\" must explain why the cat *succeeded*, but the sentence doesn't require that reading — it could equally explain why the rat *tried and failed*, i.e., the rat moved because it believed itself faster, yet the cat still caught it (overconfidence narrative). Causal clauses with \"бо\" state a reason, not necessarily the decisive mechanical cause of success; \"the rat was faster\" is still a coherent justification for *why the chase occurred at all*, without contradicting the outcome. Opponent's \"logical contradiction\" claim assumes a single reading that the text doesn't force. Meanwhile, structural proximity to \"щура\" remains undisputed and is the more reliable, text-internal cue, since discourse salience of subjects is a tendency, not a rule, and yields here to linear adjacency.",
+ "judge": "# Analysis\n\n## Evaluating the Arguments\n\n**Debater A's core position:** \"він\" refers to \"кіт\" because:\n1. The causal clause (\"бо він був швидший\") must explain why the catching *succeeded*\n2. For a catch to succeed, the predator must be faster than the prey\n3. If the rat were faster, it would have escaped—contradicting the sentence's report\n4. Subject-topics naturally control causal \"бо\"-clauses across objects\n\n**Debater B's core position:** \"він\" refers to \"щур\" because:\n1. Structural proximity: \"щура\" immediately precedes \"він\" in the same clause\n2. This local adjacency is the more reliable text-internal cue\n3. Alternative narratives (e.g., overconfident rat) are \"coherent\" without contradicting the outcome\n\n## Weighing Against the Sentence\n\nThe decisive issue is **semantic coherence**.\n\nConsider the two readings:\n- **A: \"The cat caught the rat because the cat was faster\"** ✓ Directly explains the successful catch; requires no additional assumptions\n- **B: \"The cat caught the rat because the rat was faster\"** ✗ Contradicts the outcome unless we invent unstated content (e.g., the rat *believed* it was faster but was wrong)\n\nDebater B argues the \"overconfident rat\" narrative is \"familiar\" and \"coherent,\" but this narrative **does not appear in the sentence**. The text does not state or imply that the rat held a false belief. It states only facts: a catch occurred, and \"він\" was faster. \n\nIn standard Ukrainian, as in English, \"X caught Y because he was faster\" lexically and pragmatically defaults to X (the agent/subject) being faster than Y. This is not a mere tendency—it is the minimal, unmarked reading.\n\nDebater B's proximity argument has merit as a general anaphora heuristic, but it is **defeasible** when semantic/causal logic strongly favors another reading. Here, the causal clause's role in explaining the matrix event's success, combined with subject-topic salience, overrides raw linear distance.\n\n---\n\n**FINAL_ANSWER: він -> кіт**\n**FINAL_CONFIDENCE: high**"
+}

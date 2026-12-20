@@ -1,0 +1,24 @@
+{
+ "id": "r02b",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "дочка",
+ "other": "мама",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 11.1,
+   "usage": {
+    "total_tokens": 1150,
+    "output_tokens": 861
+   },
+   "prompt_chars": 400,
+   "answer_chars": 1155
+  }
+ ],
+ "judge": "# Analysis\n\n**Sentence:** \"Мама не пустила дочку гулять, потому что она сильно кашляла.\"\n(Mom didn't let daughter go for a walk because she was coughing heavily.)\n\n**Grammatical Considerations:**\nBoth candidates are grammatically possible since both \"мама\" and \"дочка\" are feminine singular nouns that agree with the feminine pronoun \"она.\"\n\n**Semantic Logic:**\nThe sentence provides a causal relationship: X didn't allow Y to go for a walk BECAUSE she was coughing. The logical reason for restricting someone's activity (going for a walk) is that the person wanting to go is sick. Therefore:\n\n- If \"она\" = \"дочка\": The daughter is coughing → she shouldn't go for a walk. ✓ Logical and natural.\n- If \"она\" = \"мама\": The mother is coughing → she won't let the daughter go for a walk. ✗ Less natural; the mother's illness doesn't directly explain restricting the child's activity.\n\n**Proximity Principle:**\nThe pronoun \"она\" immediately follows \"дочку,\" which is the nearest feminine singular antecedent.\n\n**Conclusion:**\nAll factors (grammar, logic, proximity, and commonsense) point to the same referent.\n\nFINAL_ANSWER: она -> дочка\nFINAL_CONFIDENCE: high"
+}

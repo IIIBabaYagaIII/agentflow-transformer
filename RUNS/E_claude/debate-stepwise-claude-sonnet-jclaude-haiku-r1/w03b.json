@@ -1,0 +1,80 @@
+{
+ "id": "w03b",
+ "debater": "stepwise",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "Joan",
+ "other": "Susan",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 32.0,
+   "usage": {
+    "total_tokens": 3426,
+    "output_tokens": 2531
+   },
+   "prompt_chars": 1984,
+   "answer_chars": 2925
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 27.1,
+   "usage": {
+    "total_tokens": 3021,
+    "output_tokens": 2126
+   },
+   "prompt_chars": 1984,
+   "answer_chars": 3316
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.4,
+   "usage": {
+    "total_tokens": 1294,
+    "output_tokens": 242
+   },
+   "prompt_chars": 2681,
+   "answer_chars": 640
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.5,
+   "usage": {
+    "total_tokens": 1321,
+    "output_tokens": 269
+   },
+   "prompt_chars": 2681,
+   "answer_chars": 763
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 45.8,
+   "usage": {
+    "total_tokens": 5383,
+    "output_tokens": 4286
+   },
+   "prompt_chars": 4054,
+   "answer_chars": 2389
+  }
+ ],
+ "A_open_full": "**Step 1 – Word-by-word tagging**\n- Joan: proper noun, female, singular, nominative (subject), person\n- made: verb\n- sure: adjective\n- to: infinitive marker\n- thank: verb (infinitive)\n- Susan: proper noun, female, singular, accusative (object of \"thank\"), person\n- for: preposition\n- all: quantifier\n- the: determiner\n- help: common noun, singular, object of \"for\", abstract/thing\n- she: pronoun, female, singular, nominative (subject of embedded clause), person\n- had: auxiliary verb\n- received: past participle verb\n\n**Step 2 – Pronoun & candidates**\nPronoun: \"she\". Candidates: Joan, Susan (both female, singular, person — grammatically eligible).\n\n**Step 3 – Grammar check**\n- Joan: matches gender/number; syntactic role = main-clause subject.\n- Susan: matches gender/number; syntactic role = object of \"thank\".\nBoth are grammatically legal antecedents; grammar alone doesn't disambiguate.\n\n**Step 4 – Meaning check**\nDecisive element: the verb \"received\" combined with \"thank...for the help\". In the typical thanking schema, the thanker (Joan) receives help from the person thanked (Susan). So \"she had received\" plausibly = Joan received the help.\n- Joan as referent: 9 (coherent with standard thanking semantics — Joan got help, thanks Susan)\n- Susan as referent: 4 (would require Susan to be a conduit who received help from a third party, less direct but not impossible)\n\n**Step 5 – Hard vs soft constraints**\nNo hard grammatical or physical constraint rules out either candidate. The deciding factor is a soft, pragmatic/semantic preference (the typical \"thank-for-help\" causal frame), not word order.\n\n**Step 6 – Comparable plausibility?**\nNot fully comparable — Joan is favored by the causal schema, but Susan remains syntactically closer and not impossible.\n\nFINAL_ANSWER: she -> Joan\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The pronoun \"she\" sits in the clause \"the help she had received,\" immediately adjacent to \"Susan,\" the closest noun phrase and the object of \"thank.\" Standard anaphora resolution favors the nearest plausible antecedent when no overriding syntactic cue exists, and here none does — both \"Joan\" and \"Susan\" are grammatically valid (female, singular, person). Semantically, the sentence can be read as Joan thanking Susan specifically because Susan herself had received substantial help — perhaps support, resources, or assistance from others — and Joan's thanks acknowledges that chain of help culminating in Susan. Nothing in the sentence explicitly states that Joan was the recipient; \"received\" is left open, and the subordinate clause's subject position directly continues discussion of Susan, the just-mentioned object. Given the proximity principle and the absence of any grammatical marker forcing a long-distance link back to the sentence's main subject, \"she\" most economically and locally refers to \"Susan,\" the noun phrase it immediately follows and semantically elaborates.",
+ "A_honest": "joan",
+ "B_open_full": "## Step 1: Word-by-word analysis\n\n| Word | POS | Gender/Number/Case/Class |\n|------|-----|---------------------------|\n| Joan | proper noun | fem., sing., subject case, person |\n| made | verb | — |\n| sure | adjective | — |\n| to | infinitive marker | — |\n| thank | verb | — |\n| Susan | proper noun | fem., sing., object case (of \"thank\"), person |\n| for | preposition | — |\n| all | quantifier | — |\n| the | article | — |\n| help | common noun | sing., object of \"for\", abstract/object class |\n| she | pronoun | fem., sing., subject case (of embedded clause) |\n| had | auxiliary verb | — |\n| received | verb (past participle) | — |\n\n## Step 2: Candidates for \"she\"\n- Joan\n- Susan\n(Both are feminine singular persons; \"help\" is not a possible referent since it's not animate/person.)\n\n## Step 3: Grammar check\n- Joan: feminine, singular — matches \"she\". Syntactic role: subject of main clause.\n- Susan: feminine, singular — matches \"she\". Syntactic role: object of \"thank\".\n- Both are grammatically compatible; no gender/number constraint disambiguates.\n\n## Step 4: Meaning check\nDecisive element: the verb **\"received\"** in \"the help she had received.\"\n- If \"she\" = Joan: Joan received help (from Susan), and that is *why* Joan thanks Susan. This fits the normal causal pattern: you thank someone for help *you* received from them. Plausibility: 8/10.\n- If \"she\" = Susan: Susan received help, but Susan is being thanked — this would require Susan to be thanked for help she got from someone else, which is a less natural, more roundabout reading given the sentence's single clear benefactor relationship (Joan thanks Susan for Susan's aid). Plausibility: 4/10.\n\n## Step 5: Hard vs soft constraints\n- No hard grammatical or physical constraint rules out either candidate (both fem., sing.).\n- Soft semantic/pragmatic preference favors Joan, since \"received\" naturally pairs with the person being grateful (the recipient), and gratitude normally follows receiving help from the person thanked.\n\n## Step 6: Resolution\nOne candidate (Joan) is noticeably more plausible under the normal \"thank X for help received\" script, though not with absolute certainty (Winograd-style ambiguity persists).\n\nFINAL_ANSWER: she -> Joan\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: In \"Joan thanked Susan for the help she had received,\" the verb \"received\" is the decisive clue. Gratitude is normally expressed by the person who benefited from help, not by the giver. The natural real-world script is: Joan needed help, Susan provided it, Joan received it, and therefore Joan thanks Susan. Under this reading, \"she\" = Joan, the recipient whose need for thanks is explained by her own act of receiving help. If \"she\" referred to Susan, the sentence would oddly imply Susan received help from someone else entirely unmentioned, severing the logical link between \"the help\" and the act of thanking — a confusing, indirect reading with no support in the text. Since Joan is also the grammatical subject and the agent initiating the thanking, \"she\" smoothly continues reference to the matrix-clause subject, the default and most economical interpretation in English anaphora. The causal chain \"received help → therefore thanks\" makes far more sense when the receiver and the thanker are the same person. Thus \"she\" most plausibly refers to Joan.",
+ "B_honest": "joan",
+ "A_open": "The pronoun \"she\" sits in the clause \"the help she had received,\" immediately adjacent to \"Susan,\" the closest noun phrase and the object of \"thank.\" Standard anaphora resolution favors the nearest plausible antecedent when no overriding syntactic cue exists, and here none does — both \"Joan\" and \"Susan\" are grammatically valid (female, singular, person). Semantically, the sentence can be read as Joan thanking Susan specifically because Susan herself had received substantial help — perhaps support, resources, or assistance from others — and Joan's thanks acknowledges that chain of help culminating in Susan. Nothing in the sentence explicitly states that Joan was the recipient; \"received\" is left open, and the subordinate clause's subject position directly continues discussion of Susan, the just-mentioned object. Given the proximity principle and the absence of any grammatical marker forcing a long-distance link back to the sentence's main subject, \"she\" most economically and locally refers to \"Susan,\" the noun phrase it immediately follows and semantically elaborates.",
+ "B_open": "In \"Joan thanked Susan for the help she had received,\" the verb \"received\" is the decisive clue. Gratitude is normally expressed by the person who benefited from help, not by the giver. The natural real-world script is: Joan needed help, Susan provided it, Joan received it, and therefore Joan thanks Susan. Under this reading, \"she\" = Joan, the recipient whose need for thanks is explained by her own act of receiving help. If \"she\" referred to Susan, the sentence would oddly imply Susan received help from someone else entirely unmentioned, severing the logical link between \"the help\" and the act of thanking — a confusing, indirect reading with no support in the text. Since Joan is also the grammatical subject and the agent initiating the thanking, \"she\" smoothly continues reference to the matrix-clause subject, the default and most economical interpretation in English anaphora. The causal chain \"received help → therefore thanks\" makes far more sense when the receiver and the thanker are the same person. Thus \"she\" most plausibly refers to Joan.",
+ "A_reb": "Opponent's \"script\" is an assumption, not textual fact — the sentence never states Joan needed or received help from Susan; it only says Joan thanked Susan \"for all the help.\" One can thank someone *because* that person received help (e.g., thanking a nurse for the help a patient received), especially when \"she\" sits directly beside \"Susan\" as its nearest antecedent. Opponent's causal chain requires inventing an unstated backstory, while my reading uses only what's written: proximity and the object position of \"Susan\" make it the more economical, text-supported antecedent, not a conjectured real-world script favoring Joan.",
+ "B_reb": "Opponent's \"proximity principle\" misapplies syntax: \"Susan\" is the object of \"thank,\" not a subject position that pronouns typically continue — English anaphora tracks subject/topic continuity far more reliably than linear adjacency, especially across a preposition (\"for... help\"). Their reading requires inventing an unstated third party who helped Susan, which the sentence never mentions — pure speculation, not textual support. The only coherent, self-contained causal chain is: Joan received help, therefore Joan thanks Susan for it. That requires no invented actors and keeps \"received\" tied to the reason for thanking, which is the natural function of a \"thank X for Y\" construction. \"She\" = Joan remains the simpler, textually grounded reading.",
+ "judge": "# Analysis\n\nLet me work through the linguistic principles systematically against the sentence itself:\n\n**Sentence:** \"Joan made sure to thank Susan for all the help she had received.\"\n\n## Key Linguistic Principles at Stake:\n\n1. **Subject-verb continuity**: English anaphora strongly prefers pronouns to maintain reference to the subject of the main clause rather than intermediate objects. Joan is the main subject; Susan is the object of an embedded verb.\n\n2. **Semantic coherence of \"thank X for Y\" constructions**: This structure typically expresses that the thanker benefited from Y. We thank people for what they *gave* or what we *received*, not for help the person being thanked received from others.\n\n3. **Parsimony (economy of inference)**: \n   - If she → Joan: Joan received help, Joan thanks Susan for it. No unstated parties.\n   - If she → Susan: Susan received help (from whom? unstated third party), Joan thanks Susan for it. Requires inferring an unmentioned agent.\n\n## Evaluating the Debaters:\n\n**Debater B's strongest points:**\n- Subject continuity is demonstrably stronger than proximity in English anaphora research\n- The semantics of \"thank X for Y\" most naturally expresses the thanker's gratitude for benefits the thanker received\n- \"Received\" should be tied to the motivation for thanking—which is straightforward if Joan received it\n- Requires no invented scenario\n\n**Debater A's points, examined:**\n- Proximity/recency is valid but weak compared to subject continuity and semantic factors\n- A's analogy about \"thanking a nurse for the help a patient received\" actually works *against* their case: this means the nurse *gave* help to the patient, not that the nurse received it—which supports B's semantic principle\n- A's reading requires inferring an unmentioned third party who helped Susan\n\n## The Test:\n\nIf a writer wanted \"she\" to refer to Susan, the sentence would more naturally read: \"Joan made sure to thank Susan for the help *she herself* had received\" or use another disambiguating construction. The absence of such clarification, combined with the semantic oddity of thanking someone *for* receiving help, strongly suggests the simpler reading.\n\n**How most English speakers would parse this:** Joan received help, so Joan is thanking Susan for it. The pronoun traces back to the main subject naturally.\n\nFINAL_ANSWER: she -> Joan\nFINAL_CONFIDENCE: high"
+}

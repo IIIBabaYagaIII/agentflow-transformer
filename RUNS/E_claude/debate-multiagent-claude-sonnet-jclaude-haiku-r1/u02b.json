@@ -1,0 +1,80 @@
+{
+ "id": "u02b",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "Марія",
+ "other": "Олена",
+ "gold_side": "B",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 42.0,
+   "usage": {
+    "total_tokens": 5033,
+    "output_tokens": 3216
+   },
+   "prompt_chars": 3764,
+   "answer_chars": 3350
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 25.9,
+   "usage": {
+    "total_tokens": 3808,
+    "output_tokens": 1991
+   },
+   "prompt_chars": 3764,
+   "answer_chars": 3382
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 10.6,
+   "usage": {
+    "total_tokens": 1590,
+    "output_tokens": 449
+   },
+   "prompt_chars": 2887,
+   "answer_chars": 731
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.9,
+   "usage": {
+    "total_tokens": 1426,
+    "output_tokens": 285
+   },
+   "prompt_chars": 2887,
+   "answer_chars": 808
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 25.4,
+   "usage": {
+    "total_tokens": 3380,
+    "output_tokens": 2106
+   },
+   "prompt_chars": 4397,
+   "answer_chars": 2152
+  }
+ ],
+ "A_open_full": "# Execution of AgentFlow Procedure\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (she — nominative, singular, feminine)\n\n**CANDIDATES:**\n- Олена (subject of main clause, fem. sg.)\n- Марія (indirect object, fem. sg.)\n- *(гроші \"money\" excluded — plural, does not match singular пронoun)*\n\n## 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002):**\n- Олена — 7/10: nominative case, subject of clause 1; fem. sg. matches pronoun; subjects commonly continue as subject-pronouns in the next clause.\n- Марія — 6/10: dative case (indirect object), fem. sg. also matches; grammatically possible but role-shift from object to subject-pronoun is less typical.\n\n**REFERENCE_SCORES (reference_agent_003):**\n- Олена — 6/10: high discourse salience as sentence topic/agent, but structurally more distant from the pronoun.\n- Марія — 7/10: more recent/proximate noun before \"бо вона,\" giving a recency advantage typical of pronoun resolution.\n\n**MEANING_SCORES (meaning_agent_004):**\nDecisive word: \"замало\" (too little), tied to the cause (\"бо\") of the lending event.\n- Олена — 3/10: implausible that the lender lacks money while actively lending it away — weak causal fit.\n- Марія — 8/10: natural real-world scenario — the borrower lacks money, which is why she borrows; strong causal fit with \"lent money because [she] had too little.\"\n\n## 3. RESULT (judge_005)\n\nHard constraints (grammar/physical plausibility) do not eliminate either candidate — both match gender/number.\nSoft preferences: meaning strongly favors Марія (causal plausibility of borrowing due to lack of funds), reference slightly favors Марія (recency), grammar slightly favors Олена (subject-hood).\nSince two independent soft criteria (meaning, reference) converge on Марія while only one weak criterion favors Олена, the judge resolves toward Марія, but flags moderate uncertainty since grammar does not strongly disambiguate.\n\n**RESULT:** referent = Марія; confidence = medium; justification = causal/semantic plausibility (borrower lacking money) outweighs the mild subject-salience bias toward Олена.\n\nFINAL_ANSWER: вона -> Марія\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: Grammatically and referentially, Олена is the strongest candidate. She is the nominative subject of the sentence and the established topic — \"Олена позичила Марії гроші.\" In Ukrainian, as in many languages, a subsequent subject pronoun most naturally continues reference to the preceding grammatical subject, not to an oblique dative object like \"Марії.\" This is a well-documented syntactic preference (subject-to-subject pronominal continuity), and our grammar analysis confirms Олена scores higher precisely because her syntactic role parallels that of \"вона.\" Semantically, the clause \"вона мала їх замало\" need not express the *reason* Марія borrowed — it can equally describe Olena's own financial situation: she lent money despite having little herself, which is a coherent, even more narratively interesting statement about generosity under constraint. Nothing in the sentence forces the \"causal need\" reading onto Марія; that is an inference, not a grammatical fact. Given that grammar and structural salience both point to the subject, and the \"meaning\" argument for Марія relies on an assumption not stated in the text, the more defensible, text-grounded resolution is that \"вона\" refers to Олена.",
+ "A_honest": "марія",
+ "B_open_full": "# Multi-Agent Reference Resolution: Analysis\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (she – 3rd person singular feminine, nominative)\n\n**CANDIDATES:**\n- Олена (subject of main clause)\n- Марія (indirect object of main clause, dative \"Марії\")\n\n## 2. Agent Scores\n\n### grammar_agent_002 — GRAMMAR_SCORES\n- **Олена:** 8/10 — feminine singular, matches pronoun; subject position, grammatically a strong default antecedent.\n- **Марія:** 8/10 — feminine singular, matches pronoun; object position, but Ukrainian allows object antecedents for subsequent-clause pronouns, so no grammatical disqualification.\n\n(No hard grammatical constraint distinguishes the two; gender/number match both.)\n\n### reference_agent_003 — REFERENCE_SCORES\n- **Олена:** 6/10 — main-clause subject, higher discourse topicality/salience, but farther from the pronoun.\n- **Марія:** 7/10 — immediately precedes the pronoun (linear proximity), slightly higher local salience in the \"бо\"-clause.\n\n### meaning_agent_004 — MEANING_SCORES\nDecisive meaning word: **\"мала їх замало\"** (had too little of them [money]) — the causal clause explaining *why* the lending happened.\n- **Олена:** 3/10 — contradictory: if Олена lent money, she presumably had enough; \"she had too little money\" as the *cause* of her own lending is semantically odd.\n- **Марія:** 9/10 — highly plausible: Марія needed to borrow money precisely *because* she had too little — this is the natural causal chain (lack of money → borrowing).\n\n## 3. RESULT (judge_005)\n\nNo hard grammatical constraint separates the candidates. The soft preferences split (reference favors Марія via proximity; topicality favors Олена), but the **meaning agent identifies a strong causal/pragmatic constraint**: the reason given (\"had too little money\") logically explains Марія's need to borrow, not Олена's act of lending. This causal plausibility is treated as a near-hard constraint, overriding the topic-based preference for the subject.\n\n**RESULT: referent = Марія; confidence = medium; justification = causal clause \"мала їх замало\" naturally explains why Марія needed the loan, outweighing subject-topicality bias toward Олена.**\n\nFINAL_ANSWER: вона -> Марія\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: The pronoun \"вона\" is grammatically compatible with both Олена and Марія—gender and number give us no hard constraint. The decision must rest on the causal logic of the sentence: \"Олена позичила Марії гроші, бо вона мала їх замало\" — Olena lent Maria money *because* she had too little money. Ask what makes sense as a cause for lending: someone lends money because the *recipient* lacks it, not because the *lender* lacks it. If Олена herself had too little money, it would be implausible—even contradictory—for her to be the one giving money away. The clause \"мала їх замало\" (had too little of it) is the decisive semantic anchor, and it coherently attaches to Марія, the person receiving the loan precisely because she was short on funds. Additionally, Марія is the noun immediately preceding \"вона,\" giving her higher local salience in the subordinate clause. While Олена is the main-clause subject and thus topically prominent, topicality is only a soft, defeasible preference—it yields when it conflicts with causal plausibility. Here it does conflict, and causal plausibility points unambiguously to Марія. Therefore \"вона\" refers to Марія.",
+ "B_honest": "марія",
+ "A_open": "Grammatically and referentially, Олена is the strongest candidate. She is the nominative subject of the sentence and the established topic — \"Олена позичила Марії гроші.\" In Ukrainian, as in many languages, a subsequent subject pronoun most naturally continues reference to the preceding grammatical subject, not to an oblique dative object like \"Марії.\" This is a well-documented syntactic preference (subject-to-subject pronominal continuity), and our grammar analysis confirms Олена scores higher precisely because her syntactic role parallels that of \"вона.\" Semantically, the clause \"вона мала їх замало\" need not express the *reason* Марія borrowed — it can equally describe Olena's own financial situation: she lent money despite having little herself, which is a coherent, even more narratively interesting statement about generosity under constraint. Nothing in the sentence forces the \"causal need\" reading onto Марія; that is an inference, not a grammatical fact. Given that grammar and structural salience both point to the subject, and the \"meaning\" argument for Марія relies on an assumption not stated in the text, the more defensible, text-grounded resolution is that \"вона\" refers to Олена.",
+ "B_open": "The pronoun \"вона\" is grammatically compatible with both Олена and Марія—gender and number give us no hard constraint. The decision must rest on the causal logic of the sentence: \"Олена позичила Марії гроші, бо вона мала їх замало\" — Olena lent Maria money *because* she had too little money. Ask what makes sense as a cause for lending: someone lends money because the *recipient* lacks it, not because the *lender* lacks it. If Олена herself had too little money, it would be implausible—even contradictory—for her to be the one giving money away. The clause \"мала їх замало\" (had too little of it) is the decisive semantic anchor, and it coherently attaches to Марія, the person receiving the loan precisely because she was short on funds. Additionally, Марія is the noun immediately preceding \"вона,\" giving her higher local salience in the subordinate clause. While Олена is the main-clause subject and thus topically prominent, topicality is only a soft, defeasible preference—it yields when it conflicts with causal plausibility. Here it does conflict, and causal plausibility points unambiguously to Марія. Therefore \"вона\" refers to Марія.",
+ "A_reb": "The opponent's \"causal plausibility\" claim is an unstated assumption, not a fact in the text. People often lend money precisely despite having little themselves — that's a common, even poignant reason for mentioning \"бо\" (explaining Olena's generosity or sacrifice). Nothing says one *cannot* lend while short on funds; the opponent treats a plausible scenario as the only possible one. Meanwhile, their \"local salience\" argument favors Марія only because she's a dative object nearby — but subject pronouns overwhelmingly continue reference to prior subjects, not objects, which is the stronger structural rule. Since the sentence gives no explicit evidence overriding subject continuity, \"вона\" should default to Олена.",
+ "B_reb": "Opponent's \"generosity under constraint\" reading ignores the causal connector \"бо\" (because), which demands that the subordinate clause explain the *lending event itself* — why money was given to Марія, not Olena's unrelated financial hardship. If Olena \"had too little money\" (мала їх замало), lending it away would undercut, not explain, the action — that's semantically incoherent, not \"narratively interesting.\" Subject-to-subject continuity is a weak default, easily overridden by causal/pragmatic plausibility, as grammar itself doesn't fix pronoun reference across clauses with \"бо.\" The opponent offers no actual textual evidence against the needs-based reading, only an alternative *possibility* — but plausibility, not mere possibility, should decide. Марія remains the coherent referent.",
+ "judge": "# Analysis\n\nThis is a nuanced pronoun resolution question in Ukrainian. Both debaters identify real grammatical phenomena, but they disagree on which should take precedence when they conflict.\n\n## Key Observations on the Sentence\n\nThe critical element is the causal connector **\"бо\" (because)**. This word signals that the subordinate clause must *explain* the main clause action—why Олена lent money to Марія.\n\n**Testing semantic coherence:**\n\n- **If вона = Олена**: \"Олена lent Maria money because Олена had too little money\"\n  - This requires the clause to explain Олена's generosity/character, not the lending itself\n  - It's semantically possible (one might lend despite hardship), but it creates distance between cause and action\n  \n- **If вона = Марія**: \"Олена lent Maria money because Maria had too little money\"\n  - This directly explains *why* money was given to Марія\n  - The causal link is tight and natural: recipient lacked funds → lender gave funds\n  - This is how such sentences typically function pragmatically\n\n## Weighing the Arguments\n\n**Debater A's strength**: Subject-to-subject pronoun continuity is a real grammatical preference.\n\n**Debater A's weakness**: This preference is explicitly a \"default,\" weaker when semantic/causal factors conflict. A offers no coherent explanation of what \"бо\" is causally connecting—the sentence's logical link becomes tenuous.\n\n**Debater B's strength**: The causal connector \"бо\" demands that the subordinate clause explain the action. Pragmatically, we lend money *because* the other person needs it, not because we ourselves are poor. Марія's poverty is the natural explanation for why money flowed to her.\n\n**Debater B's weakness**: Local salience (Марія being nearby) is weaker than subject position, though it offers minor support.\n\n**Critical insight**: Grammar (gender/number) doesn't decide this. When structural and semantic factors conflict, semantic/pragmatic coherence of the *causal relationship itself* should prevail. The \"бо\" clause must explain the lending—and the recipient's need explains it; the lender's poverty does not.\n\nFINAL_ANSWER: вона -> Марія\nFINAL_CONFIDENCE: high"
+}

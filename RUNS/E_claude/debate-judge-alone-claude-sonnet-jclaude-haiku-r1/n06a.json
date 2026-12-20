@@ -1,0 +1,24 @@
+{
+ "id": "n06a",
+ "debater": "judge-alone",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "мати",
+ "other": "дочка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 41.1,
+   "usage": {
+    "total_tokens": 4562,
+    "output_tokens": 4267
+   },
+   "prompt_chars": 405,
+   "answer_chars": 1505
+  }
+ ],
+ "judge": "# Analysis of Pronoun Reference\n\n**Sentence:** \"Дочка дзвонила матері щодня, бо вона жила сама в далекому селі.\"\n\n**English translation:** \"The daughter called mother every day, because she lived alone in a distant village.\"\n\n## Grammatical Considerations\nBoth candidates are grammatically viable:\n- Both \"дочка\" (daughter) and \"мати\" (mother) are feminine singular nouns\n- \"вона\" (she) agrees with either antecedent\n\n## Competing Linguistic Principles\n\n**Subject antecedent preference:** In Slavic languages, pronouns strongly prefer to refer to the subject of the main clause. \"дочка\" is the main subject → suggests *дочка*\n\n**Recency/Proximity:** The noun \"матері\" (mother, dative case) is mentioned more recently and proximally to the pronoun → suggests *мати*\n\n**Discourse coherence:** The causal relationship in the sentence works more naturally as: \"The daughter called the mother every day **because the mother** lived alone in a distant village.\" This directly explains the daughter's behavior as a response to the mother's solitary situation and need for connection. This is a more typical family scenario and reads more coherently → suggests *мати*\n\n## Conclusion\nWhile both interpretations are grammatically and semantically plausible, the semantic/discourse coherence principle—where the mother's solitude provides direct motivation for the daughter's frequent calls—makes the reference to \"мати\" more natural and contextually appropriate.\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: medium"
+}

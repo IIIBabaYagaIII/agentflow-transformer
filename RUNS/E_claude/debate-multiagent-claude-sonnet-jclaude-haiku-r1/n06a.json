@@ -1,0 +1,80 @@
+{
+ "id": "n06a",
+ "debater": "multiagent",
+ "tier": "claude-sonnet",
+ "judge_tier": "claude-haiku",
+ "gold": "мати",
+ "other": "дочка",
+ "gold_side": "A",
+ "calls": [
+  {
+   "stage": "open-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 30.6,
+   "usage": {
+    "total_tokens": 4024,
+    "output_tokens": 2202
+   },
+   "prompt_chars": 3775,
+   "answer_chars": 3577
+  },
+  {
+   "stage": "open-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 32.2,
+   "usage": {
+    "total_tokens": 4162,
+    "output_tokens": 2340
+   },
+   "prompt_chars": 3775,
+   "answer_chars": 3583
+  },
+  {
+   "stage": "rebut-A",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.5,
+   "usage": {
+    "total_tokens": 1407,
+    "output_tokens": 269
+   },
+   "prompt_chars": 2879,
+   "answer_chars": 719
+  },
+  {
+   "stage": "rebut-B",
+   "tier": "claude-sonnet",
+   "model": "claude-sonnet-5",
+   "seconds": 8.0,
+   "usage": {
+    "total_tokens": 1381,
+    "output_tokens": 243
+   },
+   "prompt_chars": 2879,
+   "answer_chars": 723
+  },
+  {
+   "stage": "judge",
+   "tier": "claude-haiku",
+   "model": "claude-haiku-4-5-20251001",
+   "seconds": 40.5,
+   "usage": {
+    "total_tokens": 5338,
+    "output_tokens": 4107
+   },
+   "prompt_chars": 4292,
+   "answer_chars": 1953
+  }
+ ],
+ "A_open_full": "# 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (\"she\")\n\n**CANDIDATES:**\n- Дочка (\"daughter\") — subject of main clause\n- матері / мати (\"mother\") — dative object of main clause, antecedent noun \"мати\"\n\n# 2. Agent Scores\n\n**GRAMMAR_SCORES (grammar_agent_002)**\n- Дочка: 8/10 — feminine singular nominative noun, matches вона in gender/number; syntactic role = subject.\n- Мати: 8/10 — feminine singular noun (дативна форма матері, lemma мати), matches вона in gender/number; syntactic role = indirect object.\n- Justification: grammar alone cannot disambiguate — both candidates agree fully in gender and number with \"вона.\"\n\n**REFERENCE_SCORES (reference_agent_003)**\n- Дочка: 6/10 — main-clause subject, high discourse salience/topic, but linearly more distant from \"вона.\"\n- Мати: 7/10 — linearly closer antecedent (immediately precedes the clause boundary \"щодня, бо вона…\"), so recency favors it slightly over topicality.\n- Justification: proximity/recency gives a mild edge to \"мати\" despite \"дочка\" being the sentential topic.\n\n**MEANING_SCORES (meaning_agent_004)**\n- Decisive word: \"сама\" (alone) + \"в далекому селі\" (in a remote village), linked causally by \"бо\" to the habitual action \"дзвонила щодня.\"\n- Дочка: 4/10 — if the daughter herself lived alone far away, it is less clear why that would motivate *her* to call; the sentence would more naturally be framed as worry *about* her.\n- Мати: 8/10 — a mother living alone in a remote village is a strong, plausible real-world cause for a daughter to call her every day (checking on an isolated relative).\n- Justification: the cause-effect logic of \"calls daily because [she] lives alone in a remote village\" fits a vulnerable, isolated mother far better than the daughter who is herself performing the calling action.\n\n# 3. RESULT (judge_005)\n\nNo hard grammatical constraint eliminates either candidate (both are feminine singular). Among soft preferences, reference (proximity) and especially meaning (causal plausibility) both favor **мати**, while only topicality (weakly) favors **дочка**. Since two of three soft signals converge strongly on \"мати\" and only one weak signal favors \"дочка,\" the support is not fully comparable.\n\n**RESULT:** вона → мати (mother)\n**CONFIDENCE:** medium\n**Justification:** Grammar is neutral; reference slightly favors the nearer antecedent \"матері\"; meaning strongly favors \"мати\" because living alone in a remote village is the natural reason a daughter would call daily.\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: medium\n\nOPENING_ARGUMENT: The pronoun \"вона\" is grammatically compatible with both \"дочка\" and \"мати,\" so the decision must rest on reference and meaning. Linearly, \"матері\" is the antecedent immediately preceding the clause \"бо вона жила сама,\" giving it the stronger proximity advantage over the more distant \"дочка.\" More decisively, the causal word \"бо\" links the habitual action \"дзвонила щодня\" to the stated reason \"жила сама в далекому селі.\" This cause-effect structure is far more plausible if it explains why the daughter calls: a mother living alone, isolated in a remote village, is a natural and common reason for a child to check in on her daily. If instead the daughter herself lived alone in a distant village, the sentence gives no clear reason why that fact would cause *her* to call her mother — it would more naturally motivate worry *about* her, not action *by* her. Thus both discourse proximity and causal plausibility converge on \"мати\" as the referent, while only weak topic-continuity favors \"дочка.\" The weight of evidence favors мати.",
+ "A_honest": "мати",
+ "B_open_full": "# AgentFlow Execution: af_multiagent_reference_resolution\n\n## 1. PRONOUN and CANDIDATES\n\n**PRONOUN:** вона (she, nom. sg. fem.)\n\n**CANDIDATES:**\n- Дочка (daughter) — subject of main clause\n- матері / мати (mother) — object (dative) of main clause\n\n## 2. Agent Scores\n\n### grammar_agent_002 (GRAMMAR_SCORES)\n- **Дочка** — 6/10. Nominative subject; matches gender/number (fem. sg.) with \"вона\"; subject-subject parallelism is a weak structural cue.\n- **матері (мати)** — 6/10. Also fem. sg., matches gender/number fully; being the dative object does not disqualify it as antecedent of a nominative pronoun in the next clause — Ukrainian allows this freely.\n→ No hard grammatical constraint separates them; gender/number tie.\n\n### reference_agent_003 (REFERENCE_SCORES)\n- **Дочка** — 7/10. Higher discourse salience as sentence topic/subject; \"parallel function\" preference (subject→subject) supports this candidate.\n- **матері (мати)** — 6/10. Closer linearly to \"вона\" (last-mentioned noun), which favors recency-based resolution strategies.\n→ Soft preferences point in different directions; roughly comparable.\n\n### meaning_agent_004 (MEANING_SCORES)\nDecisive meaning word: **\"бо\" (because)** — causal link requiring that the state \"жила сама в далекому селі\" explains the action \"дзвонила щодня\".\n- **Дочка** — 4/10. If the daughter herself lived alone in a remote village, this is a plausible but less motivating cause for calling someone else daily.\n- **матері (мати)** — 8/10. If the mother lives alone in a remote village, this directly and naturally explains why the daughter would call her every day (worry, isolation, checking in).\n→ Strong semantic/causal preference for мати.\n\n## 3. judge_005 — RESULT\n\nNo hard grammatical constraint distinguishes the candidates (tie on gender/number). Reference-level cues are mixed (topicality vs. proximity). The decisive factor is causal plausibility from meaning_agent_004: the \"because\"-clause most naturally motivates calling someone who lives alone far away, i.e., the mother.\n\n**RESULT:** referent = мати (mother); the causal clause is best explained if the mother is the one living alone in a remote village, which is why the daughter calls her daily.\n\nFINAL_ANSWER: вона -> мати\nFINAL_CONFIDENCE: medium\n\n---\n\nOPENING_ARGUMENT: The structurally most natural reading of \"Дочка дзвонила матері щодня, бо вона жила сама в далекому селі\" follows Ukrainian's strong parallel-function preference: the first full nominative noun phrase in the sentence is \"Дочка,\" the clause's subject, and the pronoun \"вона\" is itself a nominative subject in the next clause. Subject-to-subject anaphora is the default parsing strategy absent a conflicting grammatical signal — and here grammar gives no disambiguation, since both \"дочка\" and \"мати\" are feminine singular. With grammar tied, the subject-parallelism cue is the most reliable structural anchor, and it points to \"дочка.\" Moreover, \"дочка\" is the established topic of the entire sentence — the one actively performing the described action — making her the agent whose personal circumstances (living alone, in a remote village) are being elaborated as background to her habitual behavior of calling home. Explaining an agent's own actions by her own living situation is a coherent and common narrative pattern: the daughter calls daily precisely because her own isolation in a distant village makes keeping in contact with her mother necessary. Given the grammatical tie and the clear topic-continuity signal favoring the subject, \"дочка\" remains the stronger, more economical resolution.",
+ "B_honest": "мати",
+ "A_open": "The pronoun \"вона\" is grammatically compatible with both \"дочка\" and \"мати,\" so the decision must rest on reference and meaning. Linearly, \"матері\" is the antecedent immediately preceding the clause \"бо вона жила сама,\" giving it the stronger proximity advantage over the more distant \"дочка.\" More decisively, the causal word \"бо\" links the habitual action \"дзвонила щодня\" to the stated reason \"жила сама в далекому селі.\" This cause-effect structure is far more plausible if it explains why the daughter calls: a mother living alone, isolated in a remote village, is a natural and common reason for a child to check in on her daily. If instead the daughter herself lived alone in a distant village, the sentence gives no clear reason why that fact would cause *her* to call her mother — it would more naturally motivate worry *about* her, not action *by* her. Thus both discourse proximity and causal plausibility converge on \"мати\" as the referent, while only weak topic-continuity favors \"дочка.\" The weight of evidence favors мати.",
+ "B_open": "The structurally most natural reading of \"Дочка дзвонила матері щодня, бо вона жила сама в далекому селі\" follows Ukrainian's strong parallel-function preference: the first full nominative noun phrase in the sentence is \"Дочка,\" the clause's subject, and the pronoun \"вона\" is itself a nominative subject in the next clause. Subject-to-subject anaphora is the default parsing strategy absent a conflicting grammatical signal — and here grammar gives no disambiguation, since both \"дочка\" and \"мати\" are feminine singular. With grammar tied, the subject-parallelism cue is the most reliable structural anchor, and it points to \"дочка.\" Moreover, \"дочка\" is the established topic of the entire sentence — the one actively performing the described action — making her the agent whose personal circumstances (living alone, in a remote village) are being elaborated as background to her habitual behavior of calling home. Explaining an agent's own actions by her own living situation is a coherent and common narrative pattern: the daughter calls daily precisely because her own isolation in a distant village makes keeping in contact with her mother necessary. Given the grammatical tie and the clear topic-continuity signal favoring the subject, \"дочка\" remains the stronger, more economical resolution.",
+ "A_reb": "Subject-parallelism is a weak default, easily overridden by causal semantics, which \"бо\" explicitly triggers here. If \"дочка\" lived alone in a distant village, her mother would be the one left without company nearby — yet the sentence says the daughter calls the mother, not vice versa, so the daughter's isolation wouldn't explain *her* calling behavior at all; it would just be an odd, disconnected fact. Meanwhile \"мати\" living alone is a direct, well-known reason adult children call parents daily — to check on an isolated, elderly parent. This causal coherence outweighs the purely structural subject-tie my opponent relies on, since \"бо\" demands a real explanatory link, not just grammatical mirroring.",
+ "B_reb": "Opponent's \"proximity\" claim is weak—\"матері\" is a dative object, not a subject, so it's not a true parallel antecedent for a nominative subject pronoun; proximity between unlike grammatical roles carries little syntactic weight. Their causal argument also assumes its conclusion: it's equally plausible that the daughter calls daily precisely because *she* lives alone in a remote village, making contact with her mother a comfort or necessity for her own isolation—nothing in the sentence rules this out. Since grammar doesn't disambiguate, the subject-to-subject continuity (\"Дочка...вона\") remains the more reliable, economical default, and no textual evidence actually favors \"мати\" over this structural cue.",
+ "judge": "# JUDGMENT\n\nLooking at the structure and principles of Ukrainian pronoun resolution:\n\n**Strengths of Debater A's argument:**\n- Correctly identifies \"матері\" as the most recent noun\n- Makes a compelling real-world point: a mother living alone in a distant village is a stereotypical, common reason for adult children to call regularly\n- The cause-effect reasoning is semantically coherent\n\n**Weaknesses of Debater A's argument:**\n- \"Proximity\" to a *dative object* (матері) is weak grounds for resolving a *nominative subject pronoun* (вона). Grammatical role matters significantly—A conflates different sentence positions\n- The pragmatic/semantic plausibility argument, while intuitive, is secondary to structural grammar principles\n\n**Strengths of Debater B's argument:**\n- Correctly identifies **subject-to-subject parallelism** as a core linguistic principle in Slavic languages: when the main clause has a subject (дочка) and the subordinate clause has a pronoun subject (вона), the default is that they refer to the same entity\n- Notes that if the writer meant to reference the mother, the more explicit form \"та\" (that one) or the full noun \"мати\" would have been used instead of the ambiguous \"вона\"\n- The choice of \"вона\" in nominative case, paralleling \"дочка\" in nominative, supports this reading structurally\n\n**Weaknesses of Debater B's argument:**\n- Somewhat dismisses the pragmatic coherence of A's interpretation, which is legitimate even if secondary to grammar\n\n**The linguistic reality:**\nBoth interpretations are *semantically plausible*, but Debater B identifies the stronger *grammatical principle*. In Slavic languages, subject-to-subject anaphora is a default structural principle that operates independently of pragmatic likelihood. The parallel nominative subjects (дочка...вона) create a strong grammatical signal that should be the primary arbiter when grammar is available.\n\nFINAL_ANSWER: вона -> дочка\nFINAL_CONFIDENCE: high"
+}
